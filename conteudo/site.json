@@ -1,0 +1,739 @@
+{
+ "slug": "parrot-copy",
+ "nome": "Parrot.copy",
+ "base": "Parrot",
+ "sufixo": ".copy",
+ "slogan": "Say it. Cut it. Test it.",
+ "slogan_par": {
+  "pt": "Diga. Corte. Teste.",
+  "en": "Say it. Cut it. Test it."
+ },
+ "versao_css": 1,
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "",
+   "en": ""
+  },
+  "linhas": []
+ },
+ "situacao": {
+  "pt": "Próxima leva da Code Fauna, ainda sem número",
+  "en": "Next batch of Code Fauna, no number yet"
+ },
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f7edd3"
+ },
+ "nivel": "Iniciante",
+ "fontes": {
+  "google": "family=Bangers&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700"
+ },
+ "capa_txt": "Um jogo para aprender a escrever textos de tela que as pessoas entendem.",
+ "seo": {
+  "titulo": {
+   "pt": "Curso de UX writing grátis em forma de jogo · Parrot.copy",
+   "en": "Free UX writing course as a game · Parrot.copy"
+  },
+  "desc": {
+   "pt": "Ementa de um jogo grátis para aprender a escrever textos de tela: 10 mundos de botões, rótulos, formulários, mensagens de erro, tom de voz, honestidade e teste de compreensão. Em desenho, em português e inglês.",
+   "en": "Syllabus of a free game to learn how to write screen text: 10 worlds on buttons, labels, forms, error messages, tone of voice, honesty and comprehension testing. In design, in Portuguese and English."
+  },
+  "ensina": [
+   "UX writing",
+   "linguagem simples",
+   "microtexto",
+   "mensagens de erro",
+   "tom de voz",
+   "guia de escrita",
+   "teste de compreensão"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Escrita para telas",
+   "en": "Writing for screens"
+  },
+  "botao": {
+   "pt": "Ver a ementa",
+   "en": "See the syllabus"
+  },
+  "lead": {
+   "pt": "Numa cidade em quadrinhos, cada texto errado causa confusão no quadro seguinte. Com o papagaio Parrot, você escreve botões, avisos e erros que a pessoa certa entende e consegue seguir.",
+   "en": "In a comic-book city, every wrong text causes trouble in the next panel. With Parrot, you write buttons, notices and error messages that the right person understands and can act on."
+  }
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Parrot.copy é um jogo para aprender a escrever textos de tela: botões, rótulos, ajuda, erros e avisos. Você troca uma palavra e vê, no quadro seguinte, o que a pessoa entendeu e fez.",
+   "en": "Parrot.copy is a game to learn how to write screen text: buttons, labels, help, errors and notices. You change a word and see, in the next panel, what the person understood and did."
+  },
+  "publico": {
+   "pt": "Pessoas de design, produto, desenvolvimento, atendimento e comunicação, e quem escreve avisos no trabalho. Não há pré-requisito, nem prova de gramática.",
+   "en": "People in design, product, development, support and communication, and anyone who writes notices at work. No prerequisites, and no grammar exam."
+  },
+  "lugar": {
+   "pt": "Trilha sugerida: Produto e design. Combina com Morpho.ux, que cuida da estrutura da tela, e com Chameleon.product.",
+   "en": "Suggested track: Product and design. It pairs with Morpho.ux, which takes care of the screen’s structure, and with Chameleon.product."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Uma revista em três atos",
+   "en": "A comic book in three acts"
+  },
+  "texto": {
+   "pt": "Primeiro, dizer o necessário. Depois, acompanhar a pessoa do começo ao fim. Por último, manter, testar e publicar. Cada quadro é um mundo.",
+   "en": "First, say what is needed. Then, follow the person from start to finish. Last, maintain, test and publish. Each panel is a world."
+  },
+  "toque": {
+   "pt": "Toque num quadro",
+   "en": "Tap a panel"
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Balão",
+    "en": "Balloon"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Página",
+    "en": "Page"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Edição",
+    "en": "Edition"
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Balloon",
+   "nome_pt": "Balão",
+   "ato": 1,
+   "comp": {
+    "pt": "Leitor, contexto, objetivo e ação; verbo no botão; uma ideia por vez",
+    "en": "Reader, context, goal and action; verbs on buttons; one idea at a time"
+   },
+   "missao": {
+    "pt": "Trocar os “OK” da cidade.",
+    "en": "Replace the city’s “OK” buttons."
+   },
+   "sabe": {
+    "pt": "Escrever um botão que se entende até fora da tela.",
+    "en": "Write a button that makes sense even off the screen."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Eraser",
+   "nome_pt": "Borracha",
+   "ato": 1,
+   "comp": {
+    "pt": "Cortar, ordem direta, voz ativa, palavra comum, frase curta e precisão",
+    "en": "Cutting, direct order, active voice, common words, short sentences and precision"
+   },
+   "missao": {
+    "pt": "Reduzir o aviso do Seu Protocolo sem mudar a regra.",
+    "en": "Shorten Seu Protocolo’s notice without changing the rule."
+   },
+   "sabe": {
+    "pt": "Cortar palavras e preservar obrigação, prazo e exceção.",
+    "en": "Cut words while keeping the duty, the deadline and the exception."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Labels",
+   "nome_pt": "Rótulos",
+   "ato": 1,
+   "comp": {
+    "pt": "Rótulos, termos, siglas, consistência, menus e resultados de busca",
+    "en": "Labels, terms, acronyms, consistency, menus and search results"
+   },
+   "missao": {
+    "pt": "Descobrir por que ninguém acha a segunda via.",
+    "en": "Find out why nobody can find the duplicate bill."
+   },
+   "sabe": {
+    "pt": "Dar à mesma coisa o mesmo nome em toda parte.",
+    "en": "Give the same thing the same name everywhere."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Form",
+   "nome_pt": "Formulário",
+   "ato": 1,
+   "comp": {
+    "pt": "Pergunta, ajuda, exemplo, campo opcional, formato, privacidade e motivo do pedido",
+    "en": "Questions, help, examples, optional fields, formats, privacy and why you ask"
+   },
+   "missao": {
+    "pt": "Reescrever a inscrição que todos abandonam.",
+    "en": "Rewrite the sign-up form everyone abandons."
+   },
+   "sabe": {
+    "pt": "Deixar claro o que pôr e por que se pede.",
+    "en": "Make clear what to enter and why it is asked."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Oops",
+   "nome_pt": "Ops",
+   "ato": 2,
+   "comp": {
+    "pt": "Erros: o que houve, o que fazer, sem culpa e sem código sozinho",
+    "en": "Errors: what happened, what to do, no blame and no bare codes"
+   },
+   "missao": {
+    "pt": "Transformar “erro 422” em ajuda.",
+    "en": "Turn “error 422” into help."
+   },
+   "sabe": {
+    "pt": "Dizer a causa e a saída, sem perder o que foi digitado.",
+    "en": "State the cause and the way out, without losing what was typed."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Moments",
+   "nome_pt": "Momentos",
+   "ato": 2,
+   "comp": {
+    "pt": "Tela vazia, espera, sucesso, confirmação, ação sem volta, notificação e silêncio",
+    "en": "Empty screens, waiting, success, confirmation, irreversible actions, notifications and silence"
+   },
+   "missao": {
+    "pt": "Impedir que alguém apague tudo sem querer.",
+    "en": "Keep someone from deleting everything by accident."
+   },
+   "sabe": {
+    "pt": "Contar a consequência antes e dar opções claras.",
+    "en": "State the consequence first and give clear options."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Voice",
+   "nome_pt": "Voz",
+   "ato": 2,
+   "comp": {
+    "pt": "Voz e tom, assunto sensível, inclusão, texto alternativo, título e link",
+    "en": "Voice and tone, sensitive topics, inclusion, alt text, headings and links"
+   },
+   "missao": {
+    "pt": "Dar uma notícia ruim com respeito.",
+    "en": "Deliver bad news with respect."
+   },
+   "sabe": {
+    "pt": "Ajustar o tom ao momento e escrever links que se entendem sozinhos.",
+    "en": "Match the tone to the moment and write links that stand on their own."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Honest",
+   "nome_pt": "Honesto",
+   "ato": 3,
+   "comp": {
+    "pt": "Consentimento, preço, cancelamento, urgência falsa, culpa e padrão enganoso",
+    "en": "Consent, price, cancellation, fake urgency, guilt and deceptive patterns"
+   },
+   "missao": {
+    "pt": "Tirar a armadilha de uma tela de assinatura.",
+    "en": "Take the trap out of a subscription screen."
+   },
+   "sabe": {
+    "pt": "Dar o mesmo destaque a cada escolha e mostrar o que é essencial.",
+    "en": "Give each choice the same weight and show what is essential."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Second Edition",
+   "nome_pt": "Segunda edição",
+   "ato": 3,
+   "comp": {
+    "pt": "Guia de escrita, glossário, variáveis, plural, tradução e teste de compreensão",
+    "en": "Style guide, glossary, variables, plurals, translation and comprehension testing"
+   },
+   "missao": {
+    "pt": "Fazer cinco pessoas escreverem com uma voz só.",
+    "en": "Get five people to write with a single voice."
+   },
+   "sabe": {
+    "pt": "Criar regras que outra pessoa consegue usar.",
+    "en": "Create rules someone else can use."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Front Page",
+   "nome_pt": "Primeira página",
+   "ato": 3,
+   "comp": {
+    "pt": "Projeto final: reescrever um serviço completo",
+    "en": "Final project: rewrite a complete service"
+   },
+   "missao": {
+    "pt": "Publicar a edição especial da cidade.",
+    "en": "Publish the city’s special edition."
+   },
+   "sabe": {
+    "pt": "Testar o antes e o depois e justificar cada decisão.",
+    "en": "Test before and after, and justify each decision."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Ver",
+    "en": "See"
+   },
+   "desc": {
+    "pt": "Quem lê, onde está e o que quer fazer.",
+    "en": "Who is reading, where, and what they want to do."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "O que a pessoa vai entender do texto atual.",
+    "en": "What the person will make of the current text."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Escrever",
+    "en": "Write"
+   },
+   "desc": {
+    "pt": "A nova versão, e cortar o que sobra.",
+    "en": "The new version, and cut the excess."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Rodar",
+    "en": "Play"
+   },
+   "desc": {
+    "pt": "A tira continua com o que Lia fez.",
+    "en": "The strip goes on with what Lia did."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Ajustar",
+    "en": "Adjust"
+   },
+   "desc": {
+    "pt": "Comparar versões e explicar a escolha.",
+    "en": "Compare versions and explain the choice."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "Cancelar o cancelamento",
+   "en": "Cancel the cancellation"
+  },
+  "cena": {
+   "pt": "Lia quer encerrar uma assinatura. A tela pergunta se ela tem certeza de que deseja cancelar e mostra dois botões: Cancelar e OK. Ela toca em Cancelar e, no mês seguinte, é cobrada.",
+   "en": "Lia wants to end a subscription. The screen asks whether she is sure she wants to cancel, and shows two buttons: Cancel and Continue. She taps Cancel and, a month later, she is charged."
+  },
+  "acao": {
+   "pt": "Você diz o que cada botão faz, acha a palavra com dois sentidos, descarta o conserto fácil e reescreve a tela com o objeto e a consequência.",
+   "en": "You say what each button does, find the word with two meanings, rule out the easy fix and rewrite the screen with the object and the consequence."
+  },
+  "criterio": {
+   "pt": "Cada botão faz sentido sozinho, a consequência aparece antes da ação, e nenhuma escolha é escondida nem envergonha a pessoa.",
+   "en": "Each button makes sense on its own, the consequence comes before the action, and no choice is hidden or shames the person."
+  },
+  "transferencia": {
+   "pt": "E se, num formulário, aparecer “Erro 422: dados inválidos”? Trocar os botões não ajuda. Falta dizer qual campo, o que houve e como corrigir.",
+   "en": "What if a form shows “Error 422: invalid data”? Changing the buttons won’t help. It must say which field, what happened and how to fix it."
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem aparece nos quadrinhos",
+  "en": "Who shows up in the comic"
+ },
+ "personagens": [
+  {
+   "nome": "Parrot",
+   "arte": "p-parrot",
+   "cor": "#a8321f",
+   "papel": {
+    "pt": "Guia · papagaio-verdadeiro",
+    "en": "Guide · turquoise-fronted amazon"
+   },
+   "desc": {
+    "pt": "Lápis atrás da asa, fala muito e está aprendendo a cortar. Pergunta sempre: se você lesse só isto, o que faria?",
+    "en": "Pencil behind his wing, he talks a lot and is learning to cut. He always asks: if you read only this, what would you do?"
+   }
+  },
+  {
+   "nome": "Lia",
+   "arte": "p-lia",
+   "cor": "#a8321f",
+   "papel": {
+    "pt": "Leitora · cutia",
+    "en": "Reader · agouti"
+   },
+   "desc": {
+    "pt": "Usa os serviços da cidade com pressa, celular rachado e internet ruim. Se ela não entendeu, o texto ainda não está pronto.",
+    "en": "She uses the city’s services in a hurry, with a cracked phone and bad internet. If she didn’t get it, the text isn’t ready."
+   }
+  },
+  {
+   "nome": "Seu Protocolo",
+   "arte": "p-protocolo",
+   "cor": "#a8321f",
+   "papel": {
+    "pt": "Balcão da prefeitura · tatu",
+    "en": "City hall desk · armadillo"
+   },
+   "desc": {
+    "pt": "Acha que texto difícil parece sério, e tem medo real de ser impreciso. Com ele, você corta palavras sem cortar a regra.",
+    "en": "He thinks difficult text sounds serious, and is truly afraid of being imprecise. With him, you cut words without cutting the rule."
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Edição especial",
+   "en": "Special edition"
+  },
+  "texto": {
+   "pt": "Você escolhe um serviço pequeno, fictício ou público, e reescreve o percurso inteiro: entrada, formulário, erro, espera, confirmação e uma mensagem difícil. Entrega antes e depois, um guia de uma página, uma versão curta em inglês e o resultado de um teste de compreensão. No meio do trabalho, uma regra do serviço muda.",
+   "en": "You choose a small service, fictional or public, and rewrite the whole journey: entry, form, error, waiting, confirmation and a difficult message. You deliver before and after, a one-page guide, a short version in Portuguese or another language and the results of a comprehension test. Midway, one of the service’s rules changes."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Clareza",
+    "en": "Clarity"
+   },
+   "ev": {
+    "pt": "A pessoa sabe o que houve e o que fazer.",
+    "en": "The person knows what happened and what to do."
+   },
+   "peso": 35
+  },
+  {
+   "nome": {
+    "pt": "Honestidade",
+    "en": "Honesty"
+   },
+   "ev": {
+    "pt": "A regra continua exata e nada fica escondido.",
+    "en": "The rule stays exact and nothing is hidden."
+   },
+   "peso": 25
+  },
+  {
+   "nome": {
+    "pt": "Voz",
+    "en": "Voice"
+   },
+   "ev": {
+    "pt": "Consistência, tom e guia.",
+    "en": "Consistency, tone and guide."
+   },
+   "peso": 20
+  },
+  {
+   "nome": {
+    "pt": "Teste",
+    "en": "Testing"
+   },
+   "ev": {
+    "pt": "Teste e resposta ao que foi observado.",
+    "en": "Testing and responding to what was observed."
+   },
+   "peso": 20
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Proposta de certificado: missões essenciais dos 10 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre.",
+  "en": "Proposed certificate: the essential missions of all 10 worlds and a project with at least 75% on the rubric. It is a free-course completion certificate."
+ },
+ "principios_titulo": {
+  "pt": "Texto bom é o que funciona",
+  "en": "Good text is text that works"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "A tira responde",
+    "en": "The strip answers"
+   },
+   "d": {
+    "pt": "Textos diferentes levam a finais diferentes. Quem avalia é a ação da pessoa, e não uma regra decorada.",
+    "en": "Different texts lead to different endings. The judge is what the person does, not a memorized rule."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem truque",
+    "en": "No tricks"
+   },
+   "d": {
+    "pt": "O jogo não ensina a empurrar nem a esconder. As escolhas têm o mesmo destaque.",
+    "en": "The game does not teach pushing or hiding. Choices get equal weight."
+   }
+  },
+  {
+   "t": {
+    "pt": "Dois idiomas, dois textos",
+    "en": "Two languages, two texts"
+   },
+   "d": {
+    "pt": "Português e inglês são escritos separados: cada confusão nasce de um jeito em cada língua.",
+    "en": "Portuguese and English are written separately: each language gets confusing in its own way."
+   }
+  },
+  {
+   "t": {
+    "pt": "Livre na natureza",
+    "en": "Free in the wild"
+   },
+   "d": {
+    "pt": "O papagaio-verdadeiro é alvo do tráfico de animais. O jogo terá uma página sobre como denunciar.",
+    "en": "This parrot is a target of wildlife trafficking. The game will have a page on how to report it."
+   }
+  }
+ ],
+ "enquanto": {
+  "slug": "morpho-ux",
+  "nome": "Morpho.ux",
+  "texto": {
+   "pt": "O Morpho.ux já está no ar e é gratuito: aprenda a pesquisar, estruturar e desenhar a experiência inteira.",
+   "en": "Morpho.ux is already live and free: learn to research, structure and design the whole experience."
+  }
+ },
+ "pergunta": {
+  "tipo": "rodadas",
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "arte_fim": "leitura-1b",
+    "situacao": {
+     "pt": "Lia quer encerrar a assinatura. A tela pergunta e mostra dois botões. Com pressa, ela toca em Cancelar.",
+     "en": "Lia wants to end her subscription. The screen asks and shows two buttons. In a hurry, she taps Cancel."
+    },
+    "situacao_fim": {
+     "pt": "A tela fechou, e a assinatura continuou. No mês seguinte veio a cobrança.",
+     "en": "The screen closed, and the subscription stayed. Next month, the charge came."
+    },
+    "pergunta": {
+     "pt": "O que aconteceu com a assinatura?",
+     "en": "What happened to the subscription?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Foi encerrada",
+       "en": "It ended"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Era o que Lia queria. Mas, nesse tipo de janela, o que o botão Cancelar costuma fazer?",
+       "en": "That is what Lia wanted. But in this kind of window, what does the Cancel button usually do?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Continuou ativa",
+       "en": "It stayed active"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Aquele botão cancelou o cancelamento.",
+       "en": "That’s it. That button canceled the cancellation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficou em pausa",
+       "en": "It went on hold"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Ninguém falou em pausa. A tela só fechou, sem fazer nada.",
+       "en": "Nobody mentioned a pause. The screen just closed and did nothing."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "arte_fim": "leitura-2b",
+    "situacao": {
+     "pt": "Alguém sugere um conserto rápido: trocar os botões por Sim e Não.",
+     "en": "Someone suggests a quick fix: change the buttons to Yes and No."
+    },
+    "situacao_fim": {
+     "pt": "Fora da pergunta, Sim e Não não dizem nada. Um leitor de tela pode anunciar só o botão.",
+     "en": "Away from the question, Yes and No say nothing. A screen reader may announce only the button."
+    },
+    "pergunta": {
+     "pt": "O que ainda pode dar errado?",
+     "en": "What can still go wrong?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: agora ficou claro",
+       "en": "Nothing: it is clear now"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Fica claro para quem lê a pergunta inteira. E para quem lê só os botões?",
+       "en": "It is clear if you read the whole question. What if you read only the buttons?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os botões ficam curtos demais",
+       "en": "The buttons are too short"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Curto não é problema. O problema é não dizer a ação.",
+       "en": "Short is not the problem. Not naming the action is."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quem lê só os botões não sabe o que vai acontecer",
+       "en": "People who read only the buttons can’t tell what will happen"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Um bom botão faz sentido sozinho.",
+       "en": "That’s it. A good button makes sense on its own."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "arte_fim": "leitura-3b",
+    "situacao": {
+     "pt": "O título agora diz o objeto, e uma frase conta a consequência. Faltam os botões.",
+     "en": "The title now names the object, and a sentence tells the consequence. Only the buttons are missing."
+    },
+    "situacao_fim": {
+     "pt": "Cada botão diz o que faz, e os dois têm o mesmo destaque. Lia encerrou, e sabe até quando pode usar.",
+     "en": "Each button says what it does, and both get equal weight. Lia ended it, and knows until when she can use it."
+    },
+    "pergunta": {
+     "pt": "Qual par de botões completa a tela?",
+     "en": "Which pair of buttons completes the screen?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Voltar / Confirmar",
+       "en": "Back / Confirm"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Confirmar o quê? A pessoa precisa voltar ao título para descobrir.",
+       "en": "Confirm what? People have to go back to the title to find out."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manter assinatura / Encerrar assinatura",
+       "en": "Keep subscription / End subscription"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Verbo e objeto nos dois, sem palavra de dois sentidos.",
+       "en": "That’s it. A verb and an object on both, with no double meaning."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quero continuar ganhando / Perder tudo",
+       "en": "Keep my perks / Lose everything"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Isso é empurrão com culpa. A escolha tem que ser livre e sem vergonha.",
+       "en": "That is pushing with guilt. The choice must be free, with no shaming."
+      }
+     }
+    ]
+   }
+  ],
+  "amigo": "p-lia",
+  "nome_rodada": {
+   "pt": "Quadro",
+   "en": "Panel"
+  },
+  "aviso": {
+   "pt": "O celular da Lia",
+   "en": "Lia’s phone"
+  },
+  "convite": {
+   "pt": "Lia só queria encerrar uma assinatura. Descubra a palavra culpada e reescreva a tela.",
+   "en": "Lia only wanted to end a subscription. Find the word to blame and rewrite the screen."
+  },
+  "comeco": {
+   "pt": "Se você lesse só isto, o que faria?",
+   "en": "If you read only this, what would you do?"
+  },
+  "certo": {
+   "pt": "Boa! Olhe o quadro seguinte.",
+   "en": "Nice! Look at the next panel."
+  },
+  "acabou": {
+   "pt": "Pronto: Lia resolveu e seguiu a vida.",
+   "en": "Done: Lia sorted it out and moved on."
+  },
+  "errado": {
+   "pt": "Ainda não. Leia o motivo e tente outra.",
+   "en": "Not yet. Read why and try another."
+  },
+  "fim": {
+   "titulo": {
+    "pt": "Final feliz",
+    "en": "Happy ending"
+   },
+   "texto": {
+    "pt": "Você achou a palavra de dois sentidos, descartou o remendo e escreveu botões que se explicam. No jogo, a tira muda de final conforme o seu texto.",
+    "en": "You found the word with two meanings, ruled out the patch and wrote buttons that explain themselves. In the game, the strip’s ending changes with your text."
+   }
+  }
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 5, do botão à mensagem de erro, com tiras que mudam de final.",
+   "en": "The first slice brings worlds 1 to 5, from the button to the error message, with strips that change their endings."
+  },
+  "mundos": [
+   "Balloon",
+   "Eraser",
+   "Labels",
+   "Form",
+   "Oops"
+  ]
+ }
+}

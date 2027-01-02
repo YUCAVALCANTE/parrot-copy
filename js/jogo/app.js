@@ -66,8 +66,9 @@ function abrirAjustes() {
   // apagar não tem volta: a pergunta abre com o foco na saída segura, longe do lugar do primeiro toque
   const desistir = h('button', { type: 'button', class: 'btn tinta', onclick: () => { certeza.hidden = true; apagar.hidden = false; apagar.focus(); } }, L('Manter meu progresso', 'Keep my progress'));
   const certeza = h('div', { class: 'aj-certeza', hidden: true, role: 'group', 'aria-labelledby': 'aj-q' }, h('p', { id: 'aj-q' }, h('b', {}, t('apagarQ')), ' ', t('apagarTx')),
-    h('p', { class: 'acoes' }, desistir, h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => { E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota(); } }, L('Apagar tudo', 'Delete everything'))));
-  const apagar = h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => { apagar.hidden = true; certeza.hidden = false; desistir.focus(); desistir.scrollIntoView({ block: 'nearest' }); } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
+    h('p', { class: 'acoes' }, desistir, h('button', { type: 'button', class: 'btn vazado perigo apaga-tudo', onclick: () => { E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota(); } }, L('Apagar tudo', 'Delete everything'))));
+  const apagar = h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => { apagar.hidden = true; certeza.hidden = false; const tudo = certeza.querySelector('.apaga-tudo'); tudo.disabled = true; setTimeout(() => { tudo.disabled = false; }, 900); desistir.focus(); // o segundo toque de um toque duplo nunca cai em "Apagar tudo"
+    desistir.scrollIntoView({ block: 'nearest' }); } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),

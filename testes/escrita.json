@@ -65,7 +65,9 @@
 "~fic*",
 "~peg*",
 "~aceit* & porteir*",
-"~fica*"
+"~fica*",
+"assin*",
+"fal* & porteir*"
 ],
 "en": [
 "keep",
@@ -78,7 +80,9 @@
 "~take",
 "~accept* & doorman",
 "~accept*",
-"~pass"
+"~pass",
+"sign",
+"ask"
 ]
 }
 },
@@ -520,7 +524,8 @@
 "fila",
 "lugar",
 "perde*",
-"passa para"
+"passa para",
+"de novo & fila"
 ],
 "en": [
 "place",
@@ -528,7 +533,9 @@
 "waiting list",
 "waitlist",
 "lose*",
-"list"
+"list",
+"queue*",
+"join & again"
 ]
 }
 },
@@ -874,6 +881,29 @@
 "onde": "m01c.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"nao +para +mais +na +rua",
+"nao +para +na +rua",
+"nao +passa +na +rua",
+"nao +passa +mais +na +rua"
+],
+"en": [
+"not +stop +on +flores",
+"longer +stops +on +flores",
+"not +stop +at +flores",
+"longer +stops +at +flores"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "O 12 para, sim, na rua das Flores. O aviso está dizendo o contrário.",
+"en": "The 12 does stop on Flores Street. The notice says the opposite."
+}
+},
+{
 "id": "linha",
 "tipo": "quer",
 "erro": "falta",
@@ -983,7 +1013,10 @@
 "caminh*",
 "nao para mais",
 "fica +na",
-"fica +em"
+"fica +em",
+"ate la",
+"volta & parar",
+"enquanto isso"
 ],
 "en": [
 "mov*",
@@ -1004,7 +1037,9 @@
 "no longer",
 "head to",
 "get it",
-"pick it up"
+"pick it up",
+"until then",
+"meanwhile"
 ]
 }
 },
@@ -1151,12 +1186,16 @@
 "pt": [
 "idosos +pagam",
 "idoso +paga",
-"so +quem +tem"
+"so +quem +tem",
+"pagam +o +dobro",
+"paga +o +dobro"
 ],
 "en": [
 "seniors +pay",
 "only +over",
-"only +people +over"
+"only +people +over",
+"pay +double",
+"pay +more"
 ]
 },
 "erro": "inventa",
@@ -1500,11 +1539,16 @@
 "pt": [
 "equipe +nao",
 "nao +vamos",
-"nao +vem"
+"nao +vem",
+"ninguem +precisa",
+"nao +precisa +ter"
 ],
 "en": [
 "team +wont",
-"not +coming"
+"not +coming",
+"nobody +needs",
+"no +one +needs",
+"no +need +to +be"
 ]
 },
 "erro": "inventa",
@@ -1537,7 +1581,8 @@
 "nossa*",
 "a gente",
 "instalador*",
-"encanador*"
+"encanador*",
+"trocaremos"
 ],
 "en": [
 "technician*",
@@ -1553,7 +1598,8 @@
 "were",
 "plumber*",
 "someone",
-"a fitter"
+"a fitter",
+"getting a new"
 ]
 }
 },
@@ -1640,7 +1686,11 @@
 "ter & adulto",
 "adulto & abrir",
 "tenha & adulto",
-"deix* & adulto"
+"deix* & adulto",
+"#18 anos",
+"alguem & receb*",
+"maior de #18",
+"precisa & receb*"
 ],
 "en": [
 "adult",
@@ -1655,7 +1705,9 @@
 "adult* & home",
 "someone & in",
 "let us in",
-"someone at home"
+"someone at home",
+"open the door",
+"let them in"
 ]
 }
 },
@@ -2056,7 +2108,9 @@
 "conta de novo",
 "minha conta",
 "emitir & conta",
-"pegar & conta"
+"pegar & conta",
+"reimprim*",
+"reemit*"
 ],
 "en": [
 "copy & bill",
@@ -2074,7 +2128,8 @@
 "copies & bill*",
 "past bill*",
 "my bill",
-"bill again"
+"bill again",
+"resend & bill"
 ]
 }
 },
@@ -3977,6 +4032,38 @@
 "onde": "m05a.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"cpf +tem +10"
+],
+"en": [
+"number +has +8",
+"number +is +8"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Parece que o certo são 10 números. Diga quantos o CPF tem, ou que falta um.",
+"en": "It sounds as if 8 is the right length. Say how many it should have, or that one is missing."
+},
+"ex": {
+"pt": [
+"falt*",
+"#11",
+"onze",
+"a menos"
+],
+"en": [
+"missing",
+"#9",
+"nine",
+"short"
+]
+}
+},
+{
 "id": "cod",
 "tipo": "evita",
 "erro": "falta",
@@ -4255,13 +4342,20 @@
 "~foi +cobrado",
 "~foi +cobrada",
 "~nao +devolvemos",
-"cancelou"
+"cancelou",
+"nao +conseguimos +guardar",
+"nao +deu +para +guardar",
+"perdeu +a +vaga",
+"perdeu +sua +vaga"
 ],
 "en": [
 "~we +charged",
 "~been +charged",
 "~was +charged",
-"~were +charged"
+"~were +charged",
+"couldnt +hold",
+"couldnt +keep",
+"lost +your +place"
 ]
 },
 "erro": "inventa",
@@ -4407,14 +4501,18 @@
 "#1 hora",
 "1h",
 "uma hora",
-"#60 min*"
+"#60 min*",
+"proxima hora",
+"durante 1 hora"
 ],
 "en": [
 "#1 hour",
 "1h",
 "one hour",
 "an hour",
-"#60 min*"
+"#60 min*",
+"next hour",
+"60 minutes"
 ]
 }
 },
@@ -5630,12 +5728,18 @@
 "p": {
 "pt": [
 "~cancelad*",
-"sem +documento"
+"sem +documento",
+"nao +precisa +levar",
+"nao +precisa +de +documento",
+"nao +precisa +trazer"
 ],
 "en": [
 "~cancelled",
 "~canceled",
-"without +id"
+"without +id",
+"no +need +to +bring",
+"dont +need +id",
+"dont +need +to +bring"
 ]
 },
 "erro": "inventa",
@@ -6007,7 +6111,10 @@
 "fica para",
 "nao & mais amanha",
 "sera na",
-"sexta & em vez"
+"sexta & em vez",
+"sai quinta",
+"entra sexta",
+"no lugar de quinta"
 ],
 "en": [
 "mov*",
@@ -6025,7 +6132,8 @@
 "friday this week",
 "instead",
 "friday & not",
-"not & thursday"
+"not & thursday",
+"swap*"
 ]
 }
 },
@@ -6316,7 +6424,8 @@
 "quando voltar",
 "visita",
 "balcao",
-"quando puder"
+"quando puder",
+"quando passar"
 ],
 "en": [
 "next",
@@ -6324,7 +6433,9 @@
 "visit",
 "desk",
 "counter",
-"when you can"
+"when you can",
+"next time",
+"whenever"
 ]
 }
 },
@@ -6536,7 +6647,9 @@
 "vai ate",
 "acab*",
 "para em",
-"vai acabar"
+"vai acabar",
+"adeus",
+"despedida"
 ],
 "en": [
 "end*",
@@ -6551,7 +6664,8 @@
 "last",
 "is ending",
 "runs until",
-"only until"
+"only until",
+"goodbye"
 ]
 }
 },
@@ -6631,7 +6745,10 @@
 "pouco us*",
 "poucos us*",
 "demanda",
-"pouc* pessoas"
+"pouc* pessoas",
+"menos gente",
+"pouco uso",
+"menos passageir*"
 ],
 "en": [
 "passenger*",
@@ -6642,7 +6759,10 @@
 "almost nobody",
 "demand",
 "not enough people",
-"rarely used"
+"rarely used",
+"fewer",
+"not many",
+"hardly used"
 ]
 }
 },
@@ -6973,7 +7093,10 @@
 "sua barraca",
 "ser feirante",
 "particip* & feira",
-"trabalh* & feira"
+"trabalh* & feira",
+"pedir & barraca",
+"quero & barraca",
+"ter & barraca"
 ],
 "en": [
 "stallholder*",
@@ -6988,7 +7111,10 @@
 "your stall",
 "become a",
 "run a stall",
-"trade"
+"trade",
+"start selling",
+"get & stall",
+"ask & stall"
 ]
 }
 },
@@ -7172,10 +7298,16 @@
 "p": {
 "pt": [
 "#300 +para +#900",
-"#300 +a +#900"
+"#300 +a +#900",
+"de +#300",
+"#300 +em +janeiro",
+"#900 +em +julho"
 ],
 "en": [
-"#300 +to +#900"
+"#300 +to +#900",
+"from +#300",
+"#300 +in +january",
+"#900 +in +july"
 ]
 },
 "erro": "inventa",
@@ -7233,7 +7365,10 @@
 "encolh*",
 "so +#300",
 "apenas +#300",
-"perdeu"
+"perdeu",
+"de +#900 para #300",
+"de +#900 & para +#300",
+"#900 & foram #300"
 ],
 "en": [
 "fell",
@@ -7250,7 +7385,8 @@
 "shrank",
 "shrink*",
 "plummet*",
-"sank"
+"sank",
+"from +#900"
 ]
 }
 },
@@ -8777,12 +8913,20 @@
 "remov* +some +para",
 "remov* +some +de",
 "apag* +so +sai",
-"apag* +so +tira"
+"apag* +so +tira",
+"remov* quando +some",
+"remov* quando +nao +volta",
+"remov* quando +nao +tem +volta",
+"apag* quando +so"
 ],
 "en": [
 "remov* +is +gone",
 "delet* +only +takes",
-"delet* +just +takes"
+"delet* +just +takes",
+"remov* when +it +is +gone",
+"remov* when +its +gone",
+"delet* when +it +just",
+"delet* when +it +only"
 ]
 },
 "erro": "inventa",
@@ -8948,7 +9092,10 @@
 "perd*",
 "recuper*",
 "assust*",
-"susto"
+"susto",
+"a gente",
+"voce",
+"eu"
 ],
 "en": [
 "people",
@@ -8963,7 +9110,11 @@
 "afraid",
 "scare*",
 "anyone",
-"nobody"
+"nobody",
+"somebody",
+"no one",
+"you",
+"we"
 ]
 }
 },
@@ -10588,7 +10739,10 @@
 "so esperar",
 "ja recebemos",
 "ja foi",
-"nao precisa & de novo"
+"nao precisa & de novo",
+"chegou",
+"esta com a gente",
+"temos sua"
 ],
 "en": [
 "weve got",
@@ -10610,7 +10764,11 @@
 "already have",
 "dont press",
 "just wait",
-"no need to press"
+"no need to press",
+"we got your",
+"is in",
+"we have it",
+"nothing else to do"
 ]
 }
 },
@@ -11252,7 +11410,11 @@
 "agora",
 "nao mais",
 "em vez de",
-"e nao +mais"
+"e nao +mais",
+"ficou para",
+"fica para",
+"sera na terca",
+"foi para"
 ],
 "en": [
 "postpon*",
@@ -11264,7 +11426,10 @@
 "moves",
 "moving",
 "move",
-"instead"
+"instead",
+"new day",
+"is on tuesday",
+"will be on tuesday"
 ]
 }
 },
@@ -12187,6 +12352,27 @@
 {
 "onde": "projeto.3",
 "regras": [
+{
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"pelo +menos +#2",
+"pelo +menos +duas",
+"no +minimo +#2",
+"no +minimo +duas"
+],
+"en": [
+"at +least +#2",
+"at +least +two"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Duas é o máximo, não o mínimo.",
+"en": "Two is the maximum, not the minimum."
+}
+},
 {
 "id": "cod",
 "tipo": "evita",
@@ -13777,11 +13963,16 @@
 "p": {
 "pt": [
 "depois +de +19/8",
-"depois +de +#19"
+"depois +de +#19",
+"partir +de +#19",
+"partir +de +19/8",
+"partir +do +dia +#19"
 ],
 "en": [
 "after +19",
-"after +august"
+"after +august",
+"from +#19",
+"from +august +#19"
 ]
 },
 "erro": "inventa",

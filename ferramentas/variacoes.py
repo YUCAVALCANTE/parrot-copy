@@ -42,8 +42,28 @@ MAIS = {
    "nao2": (["so esper*", "basta esperar", "espere & mensagem", "nao faca", "nao peca", "duas reservas", "reservar & duas"], ["twice", "just wait", "please wait", "double book*", "do not reserve", "dont reserve", "please dont"])},
  "projeto.8": {"pq": (["outro jeito", "diferente*", "leit*", "le* & errado"], ["different*", "elsewhere", "read & other", "other places", "two ways", "abroad"])},
 }
+# terceira leva: 121 respostas novas do QA
+for _o, _rs in {
+ "m01a.1": {"acao": (["assin*", "fal* & porteir*"], ["sign", "ask"])},
+ "m01b.2": {"perde": (["de novo & fila"], ["queue*", "join & again"])},
+ "m01c.2": {"muda": (["ate la", "volta & parar", "enquanto isso"], ["until then", "meanwhile"])},
+ "m02b.2": {"fazer": (["#18 anos", "alguem & receb*", "maior de #18", "precisa & receb*"], ["open the door", "let them in"]), "quem": (["trocaremos"], ["getting a new"])},
+ "m03a.2": {"a": (["reimprim*", "reemit*"], ["resend & bill"])},
+ "m05b.2": {"prazo": (["proxima hora", "durante 1 hora"], ["next hour", "60 minutes"])},
+ "m06c.2": {"am": (["sai quinta", "entra sexta", "no lugar de quinta", "troc*"], ["swap*"])},
+ "m07a.2": {"como": (["quando passar", "quando vier", "quando puder"], ["next time", "whenever"])},
+ "m07b.2": {"fim": (["adeus", "despedida"], ["goodbye"]), "mot": (["menos gente", "pouco uso", "menos passageir*"], ["fewer", "not many", "hardly used"])},
+ "m07c.2": {"f": (["pedir & barraca", "quero & barraca", "ter & barraca"], ["start selling", "get & stall", "ask & stall"])},
+ "m07c.4": {"queda": (["de +#900 para #300", "de +#900 & para +#300", "#900 & foram #300"], ["from +#900"])},
+ "m09a.2": {"quem": (["a gente", "voce", "eu"], ["somebody", "no one", "you", "we"])},
+ "m10b.2": {"ja": (["chegou", "esta com a gente", "temos sua"], ["we got your", "is in", "we have it", "nothing else to do"])},
+ "m10c.2": {"mud": (["ficou para", "fica para", "sera na terca", "foi para"], ["new day", "is on tuesday", "will be on tuesday"])},
+}.items():
+    for _r, (_p, _e) in _rs.items():
+        a, b = MAIS.setdefault(_o, {}).get(_r, ([], [])); MAIS[_o][_r] = ([*a, *_p], [*b, *_e])
 # exercício: {regra que evita: (padrões que saem, {padrões que entram}, frases que liberam a regra)}
 AJUSTE = {
+ "m05a.2": {"contra": ([], [[], []], [["falt*", "#11", "onze", "a menos"], ["missing", "#9", "nine", "short"]])},
  "m08a.2": {"mes": ([], [[], []], [["358,80 ano 29,90"], ["358.80 year 29.90", "358.80 annual* 29.90"]])},
  "m08b.2": {"exp": ([], [[], []], [["nao & piora", "igual", "nada muda"], ["same", "nothing changes"]])},
  "m08c.2": {"drama": (["perder", "perdera", "lose", "losing"], [["~perder", "~perdera"], ["~lose", "~losing"]], [[], []])},
@@ -53,22 +73,27 @@ AJUSTE = {
 }
 # frases que dizem o contrário da notícia: exercício: [(id, tipo de erro, português, inglês, mensagem pt, mensagem en)]
 CONTRA = {
+ "m01c.2": [("contra", "inventa", ["nao +para +mais +na +rua", "nao +para +na +rua", "nao +passa +na +rua", "nao +passa +mais +na +rua"], ["not +stop +on +flores", "longer +stops +on +flores", "not +stop +at +flores", "longer +stops +at +flores"], "O 12 para, sim, na rua das Flores. O aviso está dizendo o contrário.", "The 12 does stop on Flores Street. The notice says the opposite.")],
+ "m05a.2": [("contra", "inventa", ["cpf +tem +10"], ["number +has +8", "number +is +8"], "Parece que o certo são 10 números. Diga quantos o CPF tem, ou que falta um.", "It sounds as if 8 is the right length. Say how many it should have, or that one is missing.")],
+ "projeto.3": [("contra", "inventa", ["pelo +menos +#2", "pelo +menos +duas", "no +minimo +#2", "no +minimo +duas"], ["at +least +#2", "at +least +two"], "Duas é o máximo, não o mínimo.", "Two is the maximum, not the minimum.")],
  "m01b.2": [("contra", "inventa", ["vaga +fica +guardada", "vaga +continua", "nao +perde"], ["place +is +saved", "keep +your +place", "wont +lose"], "Quem sai do curso perde a vaga. O aviso está dizendo o contrário.", "People who leave the course lose their place. The notice says the opposite.")],
- "m02a.2": [("contra", "inventa", ["idosos +pagam", "idoso +paga", "so +quem +tem"], ["seniors +pay", "only +over", "only +people +over"], "Quem tem mais de 65 anos não paga. Do jeito que está, parece que só essa pessoa paga.", "People over 65 don't pay. As written, it sounds as if only they do.")],
- "m02b.2": [("contra", "inventa", ["equipe +nao", "nao +vamos", "nao +vem"], ["team +wont", "not +coming"], "A equipe vai, sim, na quinta. O aviso está dizendo o contrário.", "The team is coming on Thursday. The notice says the opposite.")],
+ "m02a.2": [("contra", "inventa", ["idosos +pagam", "idoso +paga", "so +quem +tem", "pagam +o +dobro", "paga +o +dobro"], ["seniors +pay", "only +over", "only +people +over", "pay +double", "pay +more"], "Quem tem mais de 65 anos não paga. Do jeito que está, parece que só essa pessoa paga.", "People over 65 don't pay. As written, it sounds as if only they do.")],
+ "m02b.2": [("contra", "inventa", ["equipe +nao", "nao +vamos", "nao +vem", "ninguem +precisa", "nao +precisa +ter"], ["team +wont", "not +coming", "nobody +needs", "no +one +needs", "no +need +to +be"], "A equipe vai, sim, na quinta. O aviso está dizendo o contrário.", "The team is coming on Thursday. The notice says the opposite.")],
  "m03b.3": [("contra", "inventa", ["negad*", "recusad*", "equipe +nao", "nao +aprovad*"], ["denied", "rejected", "turned +down", "team +wont", "not +approved"], "O pedido foi aceito e a equipe vai. O aviso está dizendo o contrário.", "The request was accepted and the team is going. The notice says the opposite.")],
- "m05b.2": [("contra", "inventa", ["~cobramos", "~foi +cobrado", "~foi +cobrada", "~nao +devolvemos", "cancelou"], ["~we +charged", "~been +charged", "~was +charged", "~were +charged"], "Nada foi cobrado, e a vaga está guardada. O aviso está dizendo outra coisa.", "Nothing was charged, and the place is held. The notice says something else.")],
- "m06b.3": [("contra", "inventa", ["~cancelad*", "sem +documento"], ["~cancelled", "~canceled", "without +id"], "A consulta está marcada, e o documento é obrigatório. O aviso está dizendo outra coisa.", "The appointment is booked and ID is required. The notice says something else.")],
+ "m05b.2": [("contra", "inventa", ["~cobramos", "~foi +cobrado", "~foi +cobrada", "~nao +devolvemos", "cancelou", "nao +conseguimos +guardar", "nao +deu +para +guardar", "perdeu +a +vaga", "perdeu +sua +vaga"], ["~we +charged", "~been +charged", "~was +charged", "~were +charged", "couldnt +hold", "couldnt +keep", "lost +your +place"], "Nada foi cobrado, e a vaga está guardada. O aviso está dizendo outra coisa.", "Nothing was charged, and the place is held. The notice says something else.")],
+ "m06b.3": [("contra", "inventa", ["~cancelad*", "sem +documento", "nao +precisa +levar", "nao +precisa +de +documento", "nao +precisa +trazer"], ["~cancelled", "~canceled", "without +id", "no +need +to +bring", "dont +need +id", "dont +need +to +bring"], "A consulta está marcada, e o documento é obrigatório. O aviso está dizendo outra coisa.", "The appointment is booked and ID is required. The notice says something else.")],
  "m06c.2": [("contra", "inventa", ["~para +quinta", "~para +amanha", "~virou +quinta"], ["~to +thursday", "~to +tomorrow"], "A aula sai de quinta e vai para sexta. O aviso trocou os dias.", "The class moves from Thursday to Friday. The notice swapped the days.")],
  "m07b.2": [("contra", "inventa", ["nao +vai +mais +acabar", "nao +acaba", "nao +vai +acabar"], ["not +ending", "wont +end", "wont +stop"], "A linha 31 vai acabar. O aviso está dizendo o contrário.", "Bus 31 is ending. The notice says the opposite.")],
- "m07c.4": [("contra", "inventa", ["#300 +para +#900", "#300 +a +#900"], ["#300 +to +#900"], "Os números estão trocados: eram 900 e ficaram 300.", "The numbers are swapped: it was 900 and became 300.")],
- "m09a.2": [("contra", "inventa", ["remov* +some +para", "remov* +some +de", "apag* +so +sai", "apag* +so +tira"], ["remov* +is +gone", "delet* +only +takes", "delet* +just +takes"], "Os dois verbos estão trocados: “Apagar” é o que não tem volta.", "The two verbs are swapped: “Delete” is the one that can't be undone.")],
+ "m07c.4": [("contra", "inventa", ["#300 +para +#900", "#300 +a +#900", "de +#300", "#300 +em +janeiro", "#900 +em +julho"], ["#300 +to +#900", "from +#300", "#300 +in +january", "#900 +in +july"], "Os números estão trocados: eram 900 e ficaram 300.", "The numbers are swapped: it was 900 and became 300.")],
+ "m09a.2": [("contra", "inventa", ["remov* +some +para", "remov* +some +de", "apag* +so +sai", "apag* +so +tira", "remov* quando +some", "remov* quando +nao +volta", "remov* quando +nao +tem +volta", "apag* quando +so"], ["remov* +is +gone", "delet* +only +takes", "delet* +just +takes", "remov* when +it +is +gone", "remov* when +its +gone", "delet* when +it +just", "delet* when +it +only"], "Os dois verbos estão trocados: “Apagar” é o que não tem volta.", "The two verbs are swapped: “Delete” is the one that can't be undone.")],
  "projeto.5": [("contra", "inventa", ["devol* +em +5/8", "devol* +ate +5/8", "retir* +em +12/8", "retir* +dia +12"], ["return +by +5", "collect* +on +12", "pick +up +on +12"], "As datas estão trocadas: retira em 5 de agosto e devolve até 12.", "The dates are swapped: pick up on 5 August, return by 12.")],
  "projeto.7": [("contra", "inventa", ["nao +tem +outra", "nao +ha +outra", "sem +outra"], ["no +other", "isnt +another", "not +another"], "Há outra furadeira na Vila Nova. O aviso está dizendo o contrário.", "There is another drill at Vila Nova. The notice says the opposite.")],
- "projeto.11": [("contra", "inventa", ["depois +de +19/8", "depois +de +#19"], ["after +19", "after +august"], "O dia 19 é o último dia, não o primeiro.", "The 19th is the last day, not the first.")],
+ "projeto.11": [("contra", "inventa", ["depois +de +19/8", "depois +de +#19", "partir +de +#19", "partir +de +19/8", "partir +do +dia +#19"], ["after +19", "after +august", "from +#19", "from +august +#19"], "O dia 19 é o último dia, não o primeiro.", "The 19th is the last day, not the first.")],
 }
 def aplicar(onde, regras, fim):
     """Acrescenta as formas novas às regras de um exercício (uma vez só, na geração do conteúdo)."""
+    for cid, erro, pt, en, mpt, men in CONTRA.get(onde, []):
+        regras.insert(0, {**{k: v for k, v in fim.items()}, "id": cid, "tipo": "evita", "p": {"pt": pt, "en": en}, "erro": erro, "msg": {"pt": mpt, "en": men}})
     R = {r["id"]: r for r in regras}
     for rid, (pt, en) in MAIS.get(onde, {}).items():
         assert R[rid]["tipo"] == "quer", (onde, rid)
@@ -77,5 +102,3 @@ def aplicar(onde, regras, fim):
         assert R[rid]["tipo"] == "evita", (onde, rid)
         R[rid]["p"] = {l: [*[x for x in R[rid]["p"][l] if x not in sai], *entra[i]] for i, l in enumerate(("pt", "en"))}
         if any(livra): R[rid]["ex"] = {"pt": livra[0], "en": livra[1]}
-    for cid, erro, pt, en, mpt, men in CONTRA.get(onde, []):
-        regras.insert(0, {**{k: v for k, v in fim.items()}, "id": cid, "tipo": "evita", "p": {"pt": pt, "en": en}, "erro": erro, "msg": {"pt": mpt, "en": men}})

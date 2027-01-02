@@ -1,7 +1,7 @@
 name: Testes
 
-# Roda em todo pull request e na main: arquivos gerados em dia, todo o Python do conteúdo, sintaxe, e o jogo inteiro no Chromium
-# (36 missões com o Python rodando, projeto, conta com Supabase simulado e acessibilidade no computador, no iPhone e em 320 px).
+# Roda em todo pull request e na main: arquivos gerados em dia, as respostas dos exercícios de escrita, sintaxe, e o jogo inteiro no Chromium
+# (30 missões, projeto, oficina, conta com Supabase simulado e acessibilidade no computador, no iPhone e em 320 px).
 on:
   push:
     branches: [main]
@@ -18,20 +18,16 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - name: Arquivos gerados em dia, respostas bem distribuídas, código e bancadas que rodam
+      - name: Arquivos gerados em dia, respostas bem distribuídas e textos conferidos
         run: |
-          python3 -m pip install --quiet --break-system-packages scikit-learn==1.8.0 nltk==3.9.4
           python3 ferramentas/gerar_conteudo.py --conferir
           python3 ferramentas/gerar_paginas.py --conferir
-          python3 ferramentas/gerar_cadernos.py --conferir
-          python3 ferramentas/gerar_medidas.py --conferir
           python3 ferramentas/conferir_respostas.py
-          python3 ferramentas/conferir_codigo.py
-          node ferramentas/conferir_exercicios.mjs
+          node --experimental-default-type=module testes/escrita.mjs
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js testes/*.mjs; do node --experimental-default-type=module --check "$f"; done
       - name: Manifest, ruleset e conteúdo são JSON válido
-        run: for f in manifest.webmanifest docs/github/ruleset-parrot-copy.json conteudo/jogo.json conteudo/medidas.json conteudo/site.json cadernos/*.ipynb; do python3 -m json.tool "$f" > /dev/null; done
+        run: for f in manifest.webmanifest docs/github/ruleset-parrot-copy.json conteudo/jogo.json conteudo/site.json testes/escrita.json; do python3 -m json.tool "$f" > /dev/null; done
       - name: Tabela, código e certificado iguais aos do esquema.sql
         run: node testes/esquema.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)

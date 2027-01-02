@@ -7,7 +7,7 @@ const DIFICEIS = {
 const bate = (p, k) => (k.endsWith('*') ? p.startsWith(k.slice(0, -1)) : p === k);
 export function medir(texto, l, termos = []) {
   const s = String(texto || '').trim(), pal = s ? s.split(/\s+/) : [], frases = s.split(/(?<=[.!?])\s+|\n+/).map(f => f.trim()).filter(Boolean), limpas = palavras(s), dif = [];
-  for (const p of limpas) for (const [k, v] of Object.entries(DIFICEIS[l] || {})) if (v && bate(p, k) && !dif.some(d => d.p === p)) dif.push({ p, v });
+  for (const bruta of pal) { const p = palavras(bruta)[0], vista = bruta.toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''); if (p) for (const [k, v] of Object.entries(DIFICEIS[l] || {})) if (v && bate(p, k) && !dif.some(d => d.p === vista)) dif.push({ p: vista, v }); }
   const longa = frases.reduce((m, f) => Math.max(m, f.split(/\s+/).length), 0);
   const mudou = termos.filter(t => (t.evitar?.[l] || t.evitar || []).some(k => limpas.some(p => bate(p, k)))).map(t => ({ certo: t.certo?.[l] ?? t.certo, usado: (t.evitar?.[l] || t.evitar).find(k => limpas.some(p => bate(p, k))).replace('*', '') }));
   return { caracteres: [...s].length, palavras: pal.length, frases: frases.length, longa, dificeis: dif, termos: mudou };

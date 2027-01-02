@@ -54,7 +54,7 @@ const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label
 // ---------- tira ----------
 export function tira(ex) {
   const fim = painelFinal(ex.leitor), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
-  let vezes = 0, travado = false; const confirmadas = new Set();
+  let vezes = ex.segunda ? 1 : 0, travado = false; const confirmadas = new Set();
   const tela = montarTela(ex.tela), previas = (ex.previas || []).map(p => ({ p, el: h('span', {}) }));
   const pinta = () => { const x = v(); tela.atualizar(x); previas.forEach(({ p, el }) => { let s = x[p.campo] || ''; for (const [k, w] of Object.entries(p.vars || {})) s = s.replaceAll(`{${k}}`, tx(w)); el.textContent = s || '—'; }); guarda?.(x); };
   const guardado = ex.rascunho?.ler?.(), guarda = ex.rascunho && (x => ex.rascunho.guardar(x));
@@ -74,19 +74,19 @@ export function tira(ex) {
       const pend = pendentes(ex.regras, x, l, confirmadas);
       if (!pend.length) {
         fim.mostrar('ok', ex.fimOk);
-        return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)) };
+        return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)), valores: x };
       }
       const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer');
       fim.mostrar(r.erro, r.fim || r.msg);
       const lista = h('ul', { class: 'pendencias' }, juntar(pend));
       const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já diz isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already says this, you have the last word.')),
         h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
-      return { ok: false, quase: pend.length === 1, extra: h('div', {}, lista, duvida), detalhe: `pendentes ${pend.map(p => p.id).join(',')}` };
+      return { ok: false, quase: pend.length === 1, extra: h('div', {}, lista, duvida), detalhe: `pendentes ${pend.map(p => p.id).join(',')}`, valores: x, pend: pend.map(p => p.id) };
     },
     travar() { travado = true; campos.forEach(c => { c.inp.readOnly = true; }); } };
 }
 // pendências do mesmo tipo saem debaixo de um título só
-const juntar = pend => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span')])); });
+export const juntar = pend => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span')])); });
 const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
 
 // ---------- montar ----------
@@ -152,8 +152,8 @@ export function achar(ex) {
 export function banca(ex) {
   const nq = novoId('bq'), nc = novoId('bc'); let q = null, c = null;
   const respostas = h('div', { class: 'bn-resp', role: 'status' }), conclui = h('fieldset', { class: 'mt-parte', hidden: true }, h('legend', {}, L('2. O que essas respostas permitem dizer?', '2. What do these answers let you say?')), ex.conclusoes.map((o, i) => { const id = novoId('bo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nc, id, onchange: () => { c = i; } }), rico(o.t, 'span')); }));
-  const LEITORES = ex.leitores || [['Lia', '24'], ['Ivo', '67'], ['Jana', '41'], ['Téo', '15'], ['Nair', '58']];
-  const roda = h('button', { type: 'button', class: 'btn mini', disabled: true, onclick: () => { respostas.replaceChildren(h('p', { class: 'q-tit' }, L('O que cinco pessoas responderam', 'What five people answered')), h('ul', {}, ex.perguntas[q].r.map((r, i) => h('li', {}, h('b', {}, `${LEITORES[i][0]}, ${LEITORES[i][1]} ${L('anos', '')}`.trim()), h('span', { class: 'bn-balao' }, tx(r)))))); conclui.hidden = false; rodou = q; } }, L('Chamar os cinco leitores', 'Call in the five readers'));
+  const LEITORES = [['Lia', '24'], ['Ivo', '67'], ['Jana', '41'], ['Téo', '15'], ['Nair', '58']];
+  const roda = h('button', { type: 'button', class: 'btn mini', disabled: true, onclick: () => { respostas.replaceChildren(h('p', { class: 'q-tit' }, ex.leitores ? L(`O que responderam ${tx(ex.leitores)}`, `What ${tx(ex.leitores)} answered`) : L('O que cinco pessoas responderam', 'What five people answered')), h('ul', {}, ex.perguntas[q].r.map((r, i) => h('li', {}, h('b', {}, `${LEITORES[i][0]}, ${LEITORES[i][1]} ${L('anos', '')}`.trim()), h('span', { class: 'bn-balao' }, tx(r)))))); conclui.hidden = false; rodou = q; } }, L('Chamar os cinco leitores', 'Call in the five readers'));
   let rodou = null;
   const el = h('div', { class: 'banca' }, ex.tela ? montarTela(ex.tela).el : null, h('div', { class: 'bn-corpo' }, h('fieldset', { class: 'mt-parte' }, h('legend', {}, L('1. Que pergunta você faz depois que a pessoa lê?', '1. What do you ask once the person has read it?')), ex.perguntas.map((p, i) => { const id = novoId('bp'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nq, id, onchange: () => { q = i; roda.disabled = false; if (rodou !== null && rodou !== i) { respostas.replaceChildren(); conclui.hidden = true; } } }), rico(p.t, 'span')); })), roda, respostas, conclui));
   return { el, focar: () => el.querySelector('input'),

@@ -161,13 +161,13 @@ function telaDiario() {
   const feita = id => E.estado().missoes[id]?.concluida, mundos = C.mundos.filter(m => m.missoes.some(feita));
   limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('diario')),
     mundos.length ? mundos.map(m => h('section', { class: 'regra-mundo' }, h('h2', {}, cena(m.numero, 'pronto', 'cena-mini'), `${String(m.numero).padStart(2, '0')} · ${nomeMundo(m.numero)}`), h('ul', {}, m.missoes.filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))))))))
-      : fala('parrot', h('p', {}, L('O caderno ainda está em branco. Cada missão concluída deixa aqui uma regra.', 'The notebook is still blank. Each mission you complete leaves a rule here.')))), rodape()));
+      : fala('parrot', h('p', {}, L('O guia ainda está em branco. Cada missão concluída deixa aqui uma regra.', 'The guide is still blank. Each mission you complete leaves a rule here.')))), rodape()));
   raiz.querySelector('h1').focus();
 }
 
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
-  limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('conquistas')), h('p', { class: 'lead' }, L('Carimbos por coisas que o jogo viu você fazer. Não liberam nada: são só bons de ganhar.', 'Stamps for things the game saw you do. They unlock nothing: they\'re just nice to earn.')),
+  limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('conquistas')), h('p', { class: 'lead' }, L('Adesivos por coisas que o jogo viu você fazer. Não liberam nada: são só bons de ganhar.', 'Stickers for things the game saw you do. They unlock nothing: they\'re just nice to earn.')),
     h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : 'falta' }, selo(c, c.ganha), h('b', {}, tx(c.nome)), h('small', {}, tx(c.desc)), h('small', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))), rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -187,7 +187,7 @@ function rota() {
   else if (tela === 'projeto') telaProjeto(C, raiz);
   else if (tela === 'diario') telaDiario();
   else if (tela === 'conquistas') telaConquistas();
-  else if (tela === 'oficina') telaOficina(raiz);
+  else if (tela === 'oficina') telaOficina(C, raiz);
   else if (tela === 'ave') telaAve(raiz);
   else if (tela === 'fontes') telaFontes(raiz);
   else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.querySelector('h1')?.focus(); }

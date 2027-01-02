@@ -4,18 +4,18 @@ Meta: WCAG 2.2 nível AA no jogo, na ementa, nas aulas e na página 404. Este do
 
 ## Conferido em 02/01/2027
 
-- **Teste automático** (`testes/acessibilidade.mjs`, em todo pull request): axe-core com as regras WCAG 2.0 a 2.2, A e AA, mais boas práticas, em computador (1280 × 900), iPhone 13 emulado e 320 px, em português (com movimento reduzido) e inglês. Passa por início, mundo, caderno, selos, oficina livre, a ave, fontes, certificado, revisão, projeto, cada tipo de pergunta (peças, regex, bancada e Python incluídos), antes de responder, com aviso e com acerto. Resultado: zero problemas.
+- **Teste automático** (`testes/acessibilidade.mjs`, em todo pull request): axe-core com as regras WCAG 2.0 a 2.2, A e AA, mais boas práticas, em computador (1280 × 900), iPhone 13 emulado e 320 px, em português (com movimento reduzido) e inglês. Passa por início, mundo, guia, selos, oficina livre, o papagaio, fontes, certificado, revisão, projeto, edição e cada tipo de exercício, antes de responder, com aviso e com acerto. Resultado: zero problemas.
 - O mesmo teste reprova rolagem lateral e alvo de toque menor que 24 × 24 px.
-- **Jogo inteiro** (`testes/jogo.mjs`): as 36 missões, o projeto, a oficina livre e as falhas de rede com "Tentar de novo".
+- **Jogo inteiro** (`testes/jogo.mjs`): as 30 missões, o projeto, a oficina livre e a falha de rede com "Tentar de novo".
 
 ## O que o jogo faz
 
 - Tudo funciona por teclado; nada exige arrastar. A ordem se muda com botões Subir e Descer.
-- Cortar, fundir e marcar são botões comuns, com nome e estado para leitor de tela. A palavra marcada mostra o rótulo escrito, além da tinta.
-- No padrão de regex, cada linha diz por escrito o que devia pegar e se já pega.
-- Nas bancadas, todo resultado é texto ou tabela; as barras só repetem o número escrito ao lado.
-- O editor de Python é um campo de texto comum: Tab sai do campo, e o recuo tem botão próprio.
-- Acerto, erro e meta cumprida têm símbolo e texto, além da cor.
+- As telas de celular das tiras são texto de verdade, não imagem: o leitor de tela lê, e a letra maior cresce junto.
+- Nos balões, quem fala é dito antes da fala para quem usa leitor de tela.
+- Cada campo de escrita tem nome, limite e contagem ligados a ele. O retorno depois de rodar a tira é anunciado.
+- Trechos cortados são botões com estado, além do risco. Acerto e erro têm símbolo e texto, além da cor.
+- Os desenhos decorativos têm texto alternativo vazio; o que importa na cena está escrito na legenda.
 - Texto maior, mais contraste, animações e sons nos ajustes. "Reduzir movimento" do sistema é respeitado.
 - Sem tempo, ranking ou perda por ficar dias sem jogar.
 - As aulas funcionam sem JavaScript.

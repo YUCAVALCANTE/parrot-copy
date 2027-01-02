@@ -59,7 +59,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       if (passos && passos.total) {
         // um pingo de tinta por passo; atual 0 = ainda na abertura do projeto
         const { atual, total, fim, concluido } = passos;
-        caixa.classList.add('por-passos');
+        caixa.classList.add('por-passos'); caixa.classList.toggle('muitos', total > 6);
         caixa.classList.toggle('concluida', !!fim);
         const palavra = fim ? (concluido || L('Missão concluída', 'Mission complete')) : L('Passo', 'Step');
         if (!fim && atual === 0) {

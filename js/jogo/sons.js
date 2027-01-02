@@ -1,4 +1,4 @@
-// Parrot.copy: os sons do jogo, calculados na hora com Web Audio, sem nenhum arquivo. Tipos que batem na bancada, a prensa que desce e a ave que imita tudo.
+// Parrot.copy: os sons do jogo, calculados na hora com Web Audio, sem nenhum arquivo. Som de gibi: balão que estoura, lápis que risca, página que vira e o papagaio que fala.
 // Dois controles nos ajustes: os sons do jogo e a voz do bicho. Nada toca antes do primeiro toque da pessoa.
 let ligado = true, voz = true, a = null, ultimo = 0;
 export const somLigado = () => ligado;
@@ -24,16 +24,16 @@ const mesa = (a, saida) => {
 };
 const VOLUME = {certo: 0.52, erro: 0.49, pagina: 0.72, fim: 0.27, bicho: 0.37};
 const SONS = {
-  // folha puxada da pilha
-  pagina: ({ sopro }, t) => { sopro(t, .16, .34, 2600, { ate: 5200, q: .7, ataque: .05 }); sopro(t + .13, .07, .3, 900, { q: 1.2, ataque: .004 }); return .26; },
-  // três tipos encaixam no componedor, e o metal responde
-  certo: ({ tom, sopro }, t) => { [0, .09, .18].forEach((d, i) => { sopro(t + d, .03, .5, 1500 + i * 500, { q: 3, ataque: .001 }); tom([330, 415, 494][i], t + d, .16, .22, 'triangle', { ataque: .002 }); }); tom(988, t + .3, .7, .16, 'sine', { ataque: .004 }); tom(1976, t + .3, .4, .05); return 1; },
-  // um tipo cai e rola
-  erro: ({ tom, sopro }, t) => { [0, .13, .22, .28].forEach((d, i) => { sopro(t + d, .03, .5 - i * .1, 900 - i * 120, { q: 2, ataque: .001 }); tom(196 - i * 14, t + d, .12, .24 - i * .05, 'triangle', { ataque: .002 }); }); return .45; },
-  // a prensa: alavanca, batida grave, folha, e a fanfarra
-  fim: ({ tom, sopro }, t) => { sopro(t, .5, .2, 300, { ate: 700, q: 3, ataque: .2 }); tom(92, t + .5, .35, .7, 'sine', { ate: 52, ataque: .004 }); sopro(t + .5, .08, .6, 500, { q: .8, ataque: .002 }); sopro(t + .85, .22, .3, 2400, { ate: 5000, q: .7, ataque: .06 }); [392, 494, 587, 784].forEach((f, i) => tom(f, t + 1.1 + i * .11, .8 - i * .08, .2, 'triangle', { ataque: .01 })); tom(1175, t + 1.55, .9, .1, 'sine', { ataque: .03 }); return 2.5; },
-  // a ave-lira: assobio, estalos de câmera, uma sirene curta e o assobio de volta
-  bicho: ({ tom, sopro }, t) => { tom(2100, t, .22, .3, 'sine', { meio: 3300, ate: 2500, ataque: .03 }); tom(2900, t + .24, .16, .24, 'sine', { ate: 1800 }); [.5, .58].forEach(d => { sopro(t + d, .018, .9, 4200, { q: 1.5, ataque: .001 }); }); sopro(t + .66, .13, .3, 2200, { ate: 3800, q: 2 }); tom(1100, t + .86, .34, .2, 'sine', { meio: 1900, ate: 1100, ataque: .04 }); vezes(6, i => tom(3400 - i * 190, t + 1.24 + i * .055, .05, .24, 'sine', { ate: 2600 - i * 120 })); return 1.65; }
+  // a página do gibi vira
+  pagina: ({ sopro }, t) => { sopro(t, .2, .3, 1800, { ate: 4600, q: .6, ataque: .09 }); sopro(t + .19, .05, .34, 1100, { q: 1, ataque: .003 }); return .3; },
+  // três balões aparecem, cada um mais agudo, e o último brilha
+  certo: ({ tom }, t) => { [0, .1, .2].forEach((d, i) => tom([300, 400, 520][i], t + d, .11, .42, 'sine', { ate: [620, 820, 1060][i], ataque: .004 })); tom(1560, t + .32, .5, .16, 'triangle', { ataque: .005 }); tom(2340, t + .32, .32, .06); return .9; },
+  // o lápis risca e a borracha passa duas vezes
+  erro: ({ sopro, tom }, t) => { sopro(t, .1, .42, 3200, { ate: 1900, q: 2.2, ataque: .02 }); [.16, .31].forEach(d => sopro(t + d, .12, .36, 620, { ate: 420, q: 1.3, ataque: .04 })); tom(233, t + .02, .26, .2, 'triangle', { ate: 174, ataque: .01 }); return .5; },
+  // POW: o estouro, a página que cai pronta e a fanfarra
+  fim: ({ tom, sopro }, t) => { sopro(t, .16, .8, 900, { ate: 300, q: .6, ataque: .002 }); tom(150, t, .3, .7, 'sine', { ate: 58, ataque: .003 }); sopro(t + .32, .2, .3, 2200, { ate: 5200, q: .7, ataque: .07 }); [[523, 0], [523, .13], [659, .26], [784, .42], [1047, .62]].forEach(([f, d]) => { tom(f, t + .55 + d, .34, .24, 'triangle', { ataque: .008 }); tom(f / 2, t + .55 + d, .3, .12, 'sine'); }); tom(1568, t + 1.3, .8, .08, 'sine', { ataque: .03 }); return 2.2; },
+  // o papagaio: dois gritinhos roucos e um “louro” cantado
+  bicho: ({ tom, sopro }, t) => { [0, .2].forEach((d, i) => { tom(900 + i * 160, t + d, .15, .2, 'sawtooth', { meio: 1700 + i * 200, ate: 820, ataque: .012 }); sopro(t + d, .15, .34, 2300, { ate: 1500, q: 1.8, ataque: .015 }); }); tom(620, t + .5, .2, .24, 'triangle', { meio: 980, ate: 760, ataque: .02 }); tom(700, t + .7, .3, .22, 'triangle', { meio: 860, ate: 430, ataque: .02 }); sopro(t + .5, .46, .1, 1300, { ate: 800, q: 3, ataque: .03 }); return 1.1; }
 };
 function tocar(nome) {
   if (document.hidden || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return;

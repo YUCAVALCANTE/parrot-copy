@@ -1,14 +1,13 @@
-// O aluno teimoso: sai do projeto no meio e volta, escreve regex que travaria, para na configuração errada da bancada,
-// erra o Python de várias formas, digita número torto, larga o código sem verificar e abre endereço que não existe.
+// O aluno teimoso: sai do projeto no meio e volta, registra passos errados e refaz, escreve vazio, HTML, texto enorme e sem acento,
+// insiste que o texto já diz aquilo, digita número torto e abre endereço que não existe.
 // Uso: node testes/teimoso.mjs http://localhost:8765/
 import { createRequire } from 'module';
-import { C, CHAVE, responder, botao, cdn } from './ajudante.mjs';
+import { C, CHAVE, ESCRITA, tx, responder, registrarPasso, botao } from './ajudante.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 let falhas = 0, oks = 0;
 const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m); } };
 const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
-await cdn(ctx);
 const feita = { etapas: {}, transf: null, concluida: true, concluidaEm: Date.now(), passo: 0, previsoes: {}, erros: [] };
 await ctx.addInitScript(([k, e]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, { v: 1, xp: 900, missoes: Object.fromEntries(C.ordem.map(i => [i, feita])) }]);
 const p = await ctx.newPage(); p.setDefaultTimeout(10000);
@@ -20,71 +19,51 @@ async function abrir(id, i) {
   await p.goto(`${BASE}?n=${n++}#/missao/${id}`); await p.locator('.foco-corpo h1').waitFor();
   const m = C.missoes[id]; return [...m.etapas, m.transf][i];
 }
-const ver = async () => { await botao(p, 'Verificar').click(); await p.waitForFunction(() => { const r = document.querySelector('.retorno:not([hidden])'); return r && r.textContent; }, null, { timeout: 60000 }); await p.waitForTimeout(150); return p.locator('.retorno').evaluate(e => `${e.className} ${e.textContent}`); };
+const ver = async () => { await p.locator('[data-verificar]').click(); await p.waitForFunction(() => { const r = document.querySelector('.retorno:not([hidden])'); return r && r.textContent; }, null, { timeout: 60000 }); await p.waitForTimeout(150); return p.locator('.retorno').evaluate(e => `${e.className} ${e.textContent}`); };
 
-// projeto final: sair no meio guarda os passos
-const P = C.projeto, passo = () => p.locator('.foco-corpo .kicker').first().textContent();
-async function registrar(k, pior) {
-  const d = P.decisoes[k], antes = await passo();
-  if (d.lab) await responder(p, { ...d.lab, enunciado: d.enunciado }, !pior);
-  else await p.locator('.foco-corpo .fichas label').nth(d.opcoes.reduce((m, o, i) => (pior ? o.pontos < d.opcoes[m].pontos : o.pontos > d.opcoes[m].pontos) ? i : m, 0)).click();
-  await botao(p, 'Registrar').click(); await p.waitForFunction(t => document.querySelector('.foco-corpo .kicker')?.textContent !== t || document.querySelector('.parecer'), antes, { timeout: 60000 });
-}
+// projeto final: sair no meio guarda os passos e os textos
+const P = C.projeto, N = P.decisoes.length, passo = () => p.locator('.foco-corpo .kicker').first().textContent(), titulo = () => p.locator('.foco-corpo h1').textContent();
 await p.goto(`${BASE}#/projeto`); await botao(p, 'Começar').click();
-for (let k = 0; k < 3; k++) await registrar(k);
-const quarto = await passo();
+for (let k = 0; k < 3; k++) await registrarPasso(p, k);
+await p.locator('.campo-tx').first().fill('Meio texto'); const quarto = await passo();
 await p.goto(`${BASE}?n=${n++}#/projeto`);
-await botao(p, 'Continuar do passo 4').click(); ok(await passo() === quarto, 'o projeto continua do passo em que parou');
-for (let k = 3; k < P.decisoes.length; k++) await registrar(k);
-await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await p.locator('.foco-corpo h1').textContent()), 'projeto retomado é aprovado');
-ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 1, 'a aprovação mostra o selo novo');
-const escrever = async v => { for (const [i, k] of v.entries()) await p.locator('.pg-campo').nth(i).locator('input').nth(k).check(); await botao(p, 'Imprimir').click(); };
-const certas = P.pagina.campos.map(c => c.ops.findIndex(o => o.ok));
-await botao(p, 'Escrever a página').click(); await botao(p, 'Imprimir').click(); ok(await p.locator('.retorno.aviso li').count() === 3, 'imprimir sem escolher diz o que falta');
-await escrever([0, 0, certas[2]]); ok(await p.locator('.retorno.nao').count() === 1 && await p.locator('.folha-final').count() === 0, 'o Bento devolve a página com problema');
-await escrever(certas); ok(/13 das 35/.test(await p.locator('.folha-final').textContent()) && !/[{}[\]]/.test(await p.locator('.folha-final').textContent()), 'a folha sai com as três escolhas'); ok(await p.locator('.despedida .fala').count() === 3, 'os três se despedem');
-await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes .btn').first().waitFor(); ok(await botao(p, 'Escrever a página').count() === 1, 'aprovado, dá para voltar à página'); ok(await botao(p, 'Continuar').count() === 0, 'refazer começa do zero'); await botao(p, 'Começar').click();
-for (let k = 0; k < P.decisoes.length; k++) await registrar(k, true);
-await p.locator('.parecer').waitFor(); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
-await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Começar de novo').click(); for (let k = 0; k < P.decisoes.length; k++) await registrar(k, k === 3);
-await p.locator('.parecer').waitFor(); ok(/Quase/.test(await p.locator('.foco-corpo h1').textContent()), 'um essencial errado reprova'); await botao(p, 'Refazer só o passo 4').click(); await registrar(3); await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await p.locator('.foco-corpo h1').textContent()), 'refazer só o passo errado aprova');
+await botao(p, 'Continuar do passo 4').click(); ok(await passo() === quarto, 'o projeto continua do passo em que parou'); ok(await p.locator('.campo-tx').first().inputValue() === 'Meio texto', 'o texto pela metade continua lá');
+for (let k = 3; k < N; k++) await registrarPasso(p, k);
+await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'projeto retomado é aprovado'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 1, 'a aprovação mostra o selo novo');
+await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes .btn').first().waitFor(); ok(await botao(p, 'Ver a minha edição').count() === 1, 'aprovado, dá para voltar à edição'); ok(await botao(p, 'Continuar').count() === 0, 'refazer começa do zero');
+// tudo errado: reprova, guarda a nota antiga e mostra o que faltou em cada passo
+await botao(p, 'Começar').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, false);
+await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && await p.locator('.parecer .parcial').count() === N, 'tudo errado reprova os onze passos'); ok(await p.locator('.parecer .pendencias li').count() >= 8, 'o parecer diz o que faltou em cada texto'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
+ok(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).missoes['projeto-final'].nota, CHAVE) === 100, 'a melhor nota continua valendo');
+// só o essencial errado também reprova; ao refazer, o jogo diz na hora o que falta
+await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Começar de novo').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, k !== 3);
+await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && /90 de 100/.test(await p.locator('.fim-xp').textContent()), 'um essencial errado reprova, mesmo com 90 pontos');
+await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Continuar do passo 4').click(); ok(await p.locator('.pj-volta').count() === 1, 'quem sai do parecer volta só ao que faltou');
+await p.locator('[data-verificar]').click(); ok(await p.locator('.retorno.nao').isVisible(), 'na volta, o retorno aparece antes de registrar'); ok(await botao(p, 'Deixar assim').count() === 1, 'dá para seguir sem acertar');
+await registrarPasso(p, 3); await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'refazer só o passo que voltou aprova');
 
-// regex que travaria a página, longa demais, e a certa depois
-const rx = await abrir('m01c', 0), campo = p.locator('.rx-campo');
-for (const r of ['(.|\\w)*@', '((.+))+x', '.*.*.*.*.*.*.*.*x']) {
-  await campo.fill(r); const t = Date.now(); await p.evaluate(() => 1); ok(Date.now() - t < 700, `a página responde com ${r}`);
-  await p.waitForFunction(() => !document.querySelector('.rx-linhas.velha'), null, { timeout: 5000 });
-  ok(/retorno aviso|dica|erro|quase/.test(await ver()), `${r} recebe retorno`);
-}
-for (const ms of [50, 400]) { // troca o padrão lento pelo certo antes de o teste acabar, com e sem Verificar no meio
-  await campo.fill('(.|\\w)*@'); await p.waitForTimeout(ms); await responder(p, rx);
-  await p.waitForFunction(() => document.querySelectorAll('.rx-linhas .passou').length === document.querySelectorAll('.rx-linhas li').length, null, { timeout: 3000 }).catch(() => ok(false, `padrão certo ${ms} ms depois de um lento`));
-  await campo.fill('(.|\\w)*@'); await campo.press('Enter'); await p.waitForTimeout(ms); await campo.fill('zzz'); await p.waitForTimeout(400); ok(await botao(p, 'Verificar').isEnabled(), 'mexer durante a verificação não prende o botão');
-}
-await campo.fill('a'.repeat(201)); await p.locator('.cp-conta', { hasText: '200 caracteres' }).waitFor(); ok(true, 'padrão longo tem aviso próprio');
-await responder(p, rx); ok(/retorno ok/.test(await ver()), 'depois do susto, o padrão certo passa');
-
-// bancada: a configuração final tem de atender ao pedido
-for (const [id, i] of C.ordem.flatMap(id => [...C.missoes[id].etapas, C.missoes[id].transf].map((e, i) => [id, i, e])).filter(([, , e]) => e.metas?.some(m => m.com)).map(([id, i]) => [id, i])) {
-  const ex = await abrir(id, i), m = ex.metas.find(m => m.com), [k, vs] = Object.entries(m.com)[0], outra = ex.campos.find(c => c.id === k).ops.find(o => !vs.includes(o.v)).v;
-  await responder(p, { ...ex, solucao: [...ex.solucao, { ...ex.solucao.at(-1), [k]: outra }] }); ok(!/retorno ok/.test(await ver()), `${id}: terminar em ${k}=${outra} não passa`);
+// escrita: vazio, original, HTML, texto enorme, sem acento e em maiúsculas
+const tira = C.missoes.m02a.etapas[1], e = ESCRITA.find(x => x.onde === 'm02a.2').pt; await abrir('m02a', 1);
+const campos = tira.campos.map(c => p.getByLabel(tx(c.rot), { exact: true })), por = async v => { for (const [i, c] of tira.campos.entries()) await campos[i].fill(v[c.id]); };
+ok(/aviso/.test(await ver()), 'o texto original não roda'); await campos[0].fill('   '); ok(/aviso/.test(await ver()), 'espaço em branco não roda');
+await campos[0].fill('<img src=x onerror=alert(1)> <b>oi</b>'); ok(/retorno nao/.test(await ver()) && await p.locator('.celular img').count() === 0 && (await p.locator('.celular').first().textContent()).includes('<b>oi</b>'), 'HTML aparece como texto');
+await campos[0].fill('palavra '.repeat(800)); ok(/retorno nao/.test(await ver()) && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'texto enorme não quebra a tela');
+await campos[0].fill('🦜🦜🦜'); ok(/retorno nao/.test(await ver()), 'só emoji não passa');
+await por(Object.fromEntries(Object.entries(e.boas[0]).map(([k, v]) => [k, v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()]))); ok(/retorno ok/.test(await ver()), 'sem acento e em maiúsculas também vale');
+// a palavra final é da pessoa, mas só quando falta uma ideia, e nunca na primeira tentativa
+for (const [id, i, ex] of C.ordem.flatMap(id => C.missoes[id].etapas.map((x, i) => [id, i, x])).filter(([, , x]) => x.tipo === 'tira').slice(0, 4)) {
+  const l = ESCRITA.find(x => x.onde === ex.onde).pt, quer = l.ruins.find(([, r]) => ex.regras.find(g => g.id === r)?.tipo === 'quer'); if (!quer) continue;
+  await abrir(id, i); for (const c of ex.campos) await p.getByLabel(tx(c.rot), { exact: true }).fill(quer[0][c.id]);
+  await ver(); ok(await p.locator('.duvida').count() === 0, `${id}: na primeira tentativa não há atalho`); await ver(); const ha = await p.locator('.duvida button').count(); if (ha) { await p.locator('.duvida button').click(); await p.locator('.retorno.ok').waitFor(); ok(await p.locator('.retorno .exemplos li').count() >= 1, `${id}: “Meu texto já diz isso” mostra exemplos para comparar`); }
 }
 
 // número torto
-await abrir('m03b', 0); const num = p.locator('input.num-campo');
+const [nid, ni] = C.ordem.flatMap(id => C.missoes[id].etapas.map((x, i) => [id, i, x])).find(([, , x]) => x.tipo === 'numero'), nx = await abrir(nid, ni), num = p.locator('input.num-campo');
 for (const v of ['300abc', '1/2', '--3']) { await num.fill(v); ok(/aviso/.test(await ver()), `“${v}” pede um número`); }
-await num.fill(String(C.missoes.m03b.etapas[0].resposta).replace('.', ',')); await num.press('Enter'); await p.locator('.retorno.ok').waitFor(); ok(true, 'Enter verifica o número');
-
-// Python: erro explicado em português e código guardado
-await abrir('m01b', 1); const ed = p.locator('.ed-area'), ini = await ed.inputValue(), def = ini.match(/def .*:/)[0];
-for (const [c, r] of [['    import re\n    return re.findall("[", "a")', /não conseguiu ler este padrão/], ['    return input()', /não há teclado/], ['    import panda', /não está instalado/], ['    exit()', /pediu para sair/], ['    x = x + 1\n    return x', /antes de receber um valor/]]) {
-  await ed.fill(`${def}\n${c}\n`); const t = await ver(); ok(r.test(t) || r.test(await p.locator('.foco-corpo').textContent()), `explica em português: ${c.trim().split('\n').at(-1)}`);
-}
-await abrir('m01b', 1); ok(/x = x \+ 1/.test(await ed.inputValue()), 'o código sem verificar volta ao reabrir');
-await responder(p, C.missoes.m01b.etapas[1]); ok(/retorno ok/.test(await ver()), 'e a solução passa'); await abrir('m01b', 1); ok(await ed.inputValue() === ini, 'depois de acertar, o rascunho some');
+await num.fill(String(nx.resposta).replace('.', ',')); await num.press('Enter'); await p.locator('.retorno.ok').waitFor(); ok(true, 'Enter verifica o número');
 
 // endereço que não existe no "Já sei um pouco"
-for (const a of ['9', '5', 'x']) { await p.goto(`${BASE}?n=${n++}#/diagnostico/${a}`); await p.locator('main h1, .foco-corpo h1').first().waitFor(); ok((await p.locator('body').innerText()).length > 200, `diagnostico/${a} não fica vazio`); }
+for (const a of ['9', '4', 'x']) { await p.goto(`${BASE}?n=${n++}#/diagnostico/${a}`); await p.locator('main h1, .foco-corpo h1').first().waitFor(); ok((await p.locator('body').innerText()).length > 200, `diagnostico/${a} não fica vazio`); }
 
 ok(!erros.length, `erros no console: ${erros.slice(0, 3).join(' | ')}`);
-await b.close(); console.log(`${oks} verificações passaram, ${falhas} falharam.`); process.exit(falhas ? 1 : 0);
+await b.close(); console.log(`teimoso: ${oks} verificações certas, ${falhas} falhas`); process.exit(falhas ? 1 : 0);

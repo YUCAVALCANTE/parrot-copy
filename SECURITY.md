@@ -5,9 +5,9 @@ Encontrou uma falha? Não abra uma issue pública. Use **Security → Report a v
 ## O que o jogo faz para se proteger
 
 - **Conta a partir da segunda missão.** Sem conta, o progresso fica só no navegador (`parrot-copy:v1`) e nada de login é carregado. Com conta (Supabase, PKCE), cada pessoa só lê e grava a própria linha em `progresso_copy` (RLS).
-- **Os seus textos não saem do aparelho.** O que se cola ou abre na oficina livre é lido e contado no navegador, nunca enviado nem guardado.
-- **O Python da pessoa roda em um worker**, no próprio navegador, com limite de 8 segundos. O Pyodide, o scikit-learn e o NLTK vêm do jsDelivr em versão fixa.
-- **Certificado conferido no servidor**: o código `CF-PRT-…` exige as 36 missões e o projeto final (mínimo 37).
+- **Os seus textos não saem do aparelho.** O que se escreve nas missões, no projeto e na oficina é conferido no navegador. Os rascunhos ficam só no aparelho (`parrot-copy:rascunho`) e não sobem para a conta.
+- **Texto da pessoa nunca vira HTML.** Tudo entra na página como texto puro.
+- **Certificado conferido no servidor**: o código `CF-PRT-…` exige as 30 missões e o projeto final (mínimo 31).
 - **Métricas anônimas**: só eventos, nunca o que a pessoa digita. Dá para desligar; Do Not Track e Global Privacy Control são respeitados.
 - **Content Security Policy** em todas as páginas, sem script ou estilo inline.
 - **Biblioteca de login versionada** e conferida por SHA-256 no CI.

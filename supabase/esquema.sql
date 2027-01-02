@@ -52,8 +52,8 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Parrot.copy guarda as missões como objeto { id: { concluida: true, ... } }
---    em dados.missoes; o curso fecha com as 36 missões dos 12 mundos e o projeto final aprovado (nota mínima 75),
---    que entra em dados.missoes como "projeto-final": { concluida: true, nota }. Mínimo = 36 + 1 = 37.
+--    em dados.missoes; o curso fecha com as 30 missões dos 10 mundos e o projeto final aprovado (nota mínima 75),
+--    que entra em dados.missoes como "projeto-final": { concluida: true, nota }. Mínimo = 30 + 1 = 31.
 --    Missão pulada no "Já sei um pouco" não conta: precisa ser jogada (concluida = true).
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela só aceita tabelas conhecidas. A lista é refeita somando progresso_copy às tabelas já cadastradas, para nunca derrubar a linha de outro jogo.
@@ -67,13 +67,13 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('copy', 'PRT', 'Parrot.copy · Processamento de linguagem natural', 'Parrot.copy · Natural language processing', 'progresso_copy', 'missoes', 'concluida', 37)
+values ('copy', 'PRT', 'Parrot.copy · UX writing', 'Parrot.copy · UX writing', 'progresso_copy', 'missoes', 'concluida', 31)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok,
   -- rodar de novo nunca rebaixa um mínimo que já tenha subido
   minimo = greatest(public.certificado_cursos.minimo, excluded.minimo);
--- tempo mínimo entre a primeira gravação e o certificado: carga de 16 horas x 15 = 240 minutos (docs/certificados.md)
-update public.certificado_cursos set minutos_minimos = 240 where jogo = 'copy';
+-- tempo mínimo entre a primeira gravação e o certificado: carga de 14 horas x 15 = 210 minutos (docs/certificados.md)
+update public.certificado_cursos set minutos_minimos = 210 where jogo = 'copy';
 
 ------------------------------------------------------------------------------------------
 -- 4. Métricas anônimas: a tabela eventos (code-fauna-tudo.sql) passa a aceitar jogo = 'copy', sem perder os
@@ -94,5 +94,5 @@ begin
   execute format('alter table public.eventos add constraint eventos_jogo check (jogo in (%s))', lista);
 end $$;
 
--- conferência: uma linha, nlp, PRT, 37, 240
+-- conferência: uma linha: copy, PRT, 31, 210
 select jogo, sigla, minimo, minutos_minimos from public.certificado_cursos where jogo = 'copy';

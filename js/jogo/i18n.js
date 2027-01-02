@@ -91,7 +91,7 @@ const T = {
     apagar: 'Delete my progress on this device', apagarQ: 'Are you sure? Click again to delete.', apagado: 'Progress deleted.', sim: 'On', nao: 'Off', auto: 'Follow the system',
     rodape: 'Parrot.copy is part of Code Fauna. Free and open source. The characters, services and screens are fictional; the problems are real.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'The game didn\'t finish downloading. It may have been the connection.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    oficina: 'Open workshop', oficinaTx: 'Ruler, strips and your guide', fontes: 'Sources and limits', ave: 'The real parrot', quemParrot: 'Parrot', quemTatu: 'Mr Protocol', quemLia: 'Lia', quemGarca: 'Mrs Comma',
+    oficina: 'Open workshop', oficinaTx: 'Ruler, strips and your guide', fontes: 'Sources and limits', ave: 'The real parrot', quemParrot: 'Parrot', quemTatu: 'Seu Protocolo', quemLia: 'Lia', quemGarca: 'Dona Vírgula',
     nivelNome1: 'Reads out loud', nivelNome2: 'Sharp pencil', nivelNome3: 'Cutter', nivelNome4: 'Namer', nivelNome5: 'Error explainer', nivelNome6: 'House voice', nivelNome7: 'Tests with people', nivelNome8: 'Editor\'s eye', nivelNome9: 'Head of the newsroom', nivelNome10: 'Front page legend',
   },
 };

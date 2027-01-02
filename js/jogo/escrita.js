@@ -76,7 +76,7 @@ const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label
 // ---------- tira ----------
 export function tira(ex) {
   const fim = painelFinal(ex), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
-  let vezes = ex.segunda ? 1 : 0, travado = false; const confirmadas = new Set();
+  let vezes = ex.segunda ? 1 : 0, travado = false, ultima = null; const confirmadas = new Set();
   const tela = montarTela(ex.tela), previas = (ex.previas || []).map(p => ({ p, el: h('span', {}) }));
   const pinta = () => { const x = v(); tela.atualizar(x); previas.forEach(({ p, el }) => { let s = x[p.campo] || ''; for (const [k, w] of Object.entries(p.vars || {})) s = s.replaceAll(`{${k}}`, tx(w)); el.textContent = s || '—'; }); guarda?.(x); };
   const guardado = ex.rascunho?.ler?.(), guarda = ex.rascunho && (x => ex.rascunho.guardar(x));
@@ -99,7 +99,7 @@ export function tira(ex) {
         return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)), valores: x };
       }
       const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer' || p.tipo === 'evita');
-      fim.mostrar(r.erro, falaDe(r, x, l));
+      const disse = falaDe(r, x, l); fim.mostrar(r.erro, disse === ultima ? null : disse); ultima = disse === ultima ? null : disse; // a mesma fala não sai duas vezes seguidas
       const lista = h('ul', { class: 'pendencias' }, juntar(pend, p => p.tipo === 'evita' && achado(p, x, l)));
       const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já resolve isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already handles this, you have the last word.')),
         h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
@@ -109,7 +109,7 @@ export function tira(ex) {
 }
 // pendências do mesmo tipo saem debaixo de um título só
 export const juntar = (pend, viu = () => null) => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span'), viu(p) ? L(` O que pesou: “${viu(p)}”.`, ` What triggered this: “${viu(p)}”.`) : null])); });
-const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
+export const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
 
 // ---------- montar ----------
 export function montar(ex) {
@@ -160,7 +160,7 @@ export function achar(ex) {
   const nome = novoId('ac'), varios = ex.tela.partes.filter(p => p.alvo).length > 1, caixas = [];
   const tela = montarTela(ex.tela, { parte(el, p, i) { if (p.fixo) return el; const id = novoId('ap'), inp = h('input', { type: varios ? 'checkbox' : 'radio', name: nome, id, class: 'visualmente-oculto' }); caixas.push({ inp, p, i }); const lab = h('label', { class: 'ac-p', for: id }, inp, el, h('span', { class: 'ac-m', 'aria-hidden': 'true' })); return lab; } });
   tela.el.addEventListener('change', () => caixas.forEach(c => c.inp.parentElement.classList.remove('certa', 'errada')));
-  return { el: h('div', { class: 'achar' }, h('p', { class: 'instrucao' }, ex.instrucao ? tx(ex.instrucao) : varios ? L('Toque em todas as partes da tela que têm o problema.', 'Tap every part of the screen with the problem.') : L('Toque na parte da tela que causa o problema.', 'Tap the part of the screen that causes the problem.')), h('div', { class: 'ac-cena' }, ex.cena ? quadrinho(ex.cena) : null, tela.el)), focar: () => caixas[0].inp,
+  return { el: h('div', { class: 'achar' }, ex.instrucao && !tx(ex.instrucao) ? null : h('p', { class: 'instrucao' }, ex.instrucao ? tx(ex.instrucao) : varios ? L('Toque em todas as partes da tela que têm o problema.', 'Tap every part of the screen with the problem.') : L('Toque na parte da tela que causa o problema.', 'Tap the part of the screen that causes the problem.')), h('div', { class: 'ac-cena' }, ex.cena ? quadrinho(ex.cena) : null, tela.el)), focar: () => caixas[0].inp,
     conferir() {
       const m = caixas.filter(c => c.inp.checked);
       if (!m.length) return { vazio: L('Toque em uma parte da tela antes de verificar.', 'Tap a part of the screen before checking.') };

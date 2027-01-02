@@ -370,7 +370,9 @@
 ["projeto.8","pt","Ponha o dia da semana e escreva o mês por extenso.","05/08 pode ser agosto aqui e maio lá fora, e a pessoa perde a data.","terça, 10 de agosto"],
 ["projeto.8","en","Always include the weekday, and write the month as a word, not a number.","Some countries put the month first, so 05/08 gets read two ways.","Tuesday 10 August"],
 ["projeto.11","pt","Traga a furadeira de volta até quinta, 19 de agosto, às 18h."],
-["projeto.11","en","Return the drill no later than 6 pm on Thursday 19 August."]
+["projeto.11","en","Return the drill no later than 6 pm on Thursday 19 August."],
+["m05c.3","pt","8 caracteres ou mais. Não precisa de um número."],
+["m05a.2","en","The ID number has 8 characters and needs 9. Check it."]
 ],"ruins":[
 ["m01a.1","pt","Não autorizar portaria"],
 ["m01a.1","pt","Recusar na portaria"],
@@ -424,5 +426,11 @@
 ["m10c.1","pt","Castração marcada para 11/3, 8h","Rua das Flores, 200. Dê bastante comida às 22h da véspera."],
 ["projeto.3","pt","Escolha pelo menos 2 ferramentas"],
 ["projeto.4","pt","Sua reserva está confirmada","Não precisa reservar de novo. Avisamos até as 18h."],
-["projeto.11","pt","Devolva a partir de 19 de agosto, às 18h"]
+["projeto.11","pt","Devolva a partir de 19 de agosto, às 18h"],
+["m05c.3","pt","8 caracteres ou mais, com pelo menos um número"],
+["m05c.3","pt","Mínimo de 8 caracteres, um deles número"],
+["m05c.3","pt","8 caracteres ou mais, sendo um número"],
+["m05c.3","pt","8 letras ou mais. Inclua um número."],
+["m05c.3","en","8 characters or more, with at least one number"],
+["m05a.2","en","The ID number has 10 digits and needs 11. Check it."]
 ]}

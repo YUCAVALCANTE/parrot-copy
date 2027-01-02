@@ -39,7 +39,7 @@ python3 ferramentas/conferir_respostas.py
 node testes/escrita.mjs && node testes/esquema.mjs && node testes/niveis.mjs
 mkdir -p code-fauna/js && echo "// vazio" > code-fauna/js/medicao.js
 npm install --no-save playwright axe-core && python3 -m http.server 8765 &
-for t in jogo teimoso conta aparelhos espera porta acessibilidade; do node testes/$t.mjs; done
+for t in jogo teimoso cuidados conta aparelhos espera porta acessibilidade; do node testes/$t.mjs; done
 ```
 
 ## Licenças

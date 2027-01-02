@@ -33,20 +33,20 @@ export function telaDiagnostico(C, raiz, ato) {
   const fila = [0, 1, 2, 3].map(k => mundos[k % mundos.length].missoes[k % 2 ^ (k >= mundos.length && !(mundos.length % 2) ? 1 : 0)]).map(id => ({ id, ex: embaralhar(C.missoes[id].revisao[0]) }));
   let i = 0, certas = 0; const erradas = [];
   function mostrar() {
-    F.progresso(i / fila.length);
+    F.progresso(i / fila.length, { atual: i + 1, total: fila.length });
     const it = fila[i], x = montarExercicio(it.ex);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })} · ${i + 1}/${fila.length}`), rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), x.el);
     dizer(L('Responda o que você acha. Aqui não há dica.', 'Answer what you think. No hints here.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn tinta', onclick: async () => {
       const r = await x.conferir();
       if (r.vazio) { anunciar(r.vazio); dizer(r.vazio); return; }
-      if (r.ok) certas++; else erradas.push(it);
+      if (r.ok) certas++; else erradas.push({ ...it, k: i });
       i++; i < fila.length ? mostrar() : fim();
     } }, t('seguir')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   function fim() {
-    F.progresso(1);
+    F.progresso(1, { atual: fila.length, total: fila.length, fim: true, faltam: erradas.map(e => e.k), concluido: L('Certas', 'Right') });
     const passou = certas >= 3;
     ev('resposta', { licao: `diag-${ato}`, acertou: passou, detalhe: `${certas}/4` });
     if (passou) ids.forEach(id => { if (!E.estado().missoes[id]?.concluida) E.marcarPulada(id); });

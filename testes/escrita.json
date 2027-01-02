@@ -4318,13 +4318,15 @@
 ],
 "en": [
 "number +has +8",
-"number +is +8"
+"number +is +8",
+"#10",
+"#11"
 ]
 },
 "erro": "inventa",
 "msg": {
 "pt": "Parece que o certo são 10 números. Diga quantos o CPF tem, ou que falta um.",
-"en": "It sounds as if 8 is the right length. Say how many it should have, or that one is missing."
+"en": "The situation says 8 typed and 9 needed. Say how many it should have, or that one is missing."
 },
 "ex": {
 "pt": [
@@ -5093,7 +5095,10 @@
 "letra* +e +numero*",
 "com +numero*",
 "ao +menos +um +numero",
-"pelo +menos +um +numero"
+"pelo +menos +um +numero",
+"um +numero",
+"um +deles +numero",
+"#1 +numero"
 ],
 "en": [
 "capital*",
@@ -5129,6 +5134,10 @@
 "optional",
 "no +need"
 ]
+},
+"fim": {
+"pt": "Pus a maiúscula, o número… e nem precisava?",
+"en": "I added the capital, the number… and I didn't need to?"
 }
 },
 {
@@ -10648,12 +10657,10 @@
 },
 "se": {
 "pt": [
-"populacional",
-"controle"
+"populacional"
 ],
 "en": [
-"population",
-"control"
+"population"
 ]
 },
 "fim2": {

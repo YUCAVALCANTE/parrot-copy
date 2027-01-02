@@ -55,7 +55,7 @@ FALA = {
  "m09b.1": {"u1": (["$1 mensagens"], ["$1 messages"], "Chegou uma só. E aqui diz o quê?", "I've got just one. And what does this say?")},
  "m09c.3": {"salvo": (["salvo"], ["automatic*"], "Li duas vezes e não achei a exceção.", "I've read it twice and can't find the exception."),
    "dev": (["reserv*"], ["reserv*"], "E quando é que eu tenho de devolver?", "And when do I have to return it?")},
- "m10a.2": {"cas": (["populacional", "controle"], ["population", "control"], "Isso é para a Pipoca? Não tenho certeza.", "Is this for Popcorn? I'm not sure.")},
+ "m10a.2": {"cas": (["populacional"], ["population"], "Isso é para a Pipoca? Não tenho certeza.", "Is this for Popcorn? I'm not sure.")},
  "m10b.1": {"inv": (["invalid*"], ["invalid*"], "Errei o quê? Só escrevi o peso dela.", "What did I get wrong? I only typed her weight.")},
  "m10b.2": {"proc": (["process*"], ["process*"], "Mais uma tela de espera. Ai, a minha paciência.", "Another waiting screen. Oh, my patience."),
    "nome": (["solicitac*"], ["request*"], "Isso é a minha inscrição ou é outra coisa?", "Is this my sign-up or something else?")},
@@ -87,18 +87,20 @@ PORQUE = {
  "m10a.3": [("a cirurgia é diferente, e a pergunta se explica sozinha", "the surgery is different, and the question explains itself"), ("ninguém soube dizer o que faria com a resposta", "nobody could say what they'd do with the answer"), ("é para a anestesia, mas ninguém adivinha: conte", "it's for the anaesthetic, but nobody would guess: tell them"), ("serve para avisar de mudança: diga isso ao lado", "it's for telling them about changes: say so beside it"), ("a castração não muda com ela", "it changes nothing about the surgery"), ("filhote não pode: a resposta decide a vaga", "kittens and puppies can't have it: the answer decides the slot")],
 }
 # quando o “achar” pede a parte boa, e não a do problema
-INSTRUCAO = {"m05a.1": L("Toque na parte da tela que ajuda.", "Tap the part of the screen that helps.")}
+# fala de regra que nasceu sem uma
+FALA_NOVA = {"m05c.3": {"contra": L("Pus a maiúscula, o número… e nem precisava?", "I added the capital, the number… and I didn't need to?")}}
+INSTRUCAO = {"projeto.6": {"pt": "", "en": ""}, "m05a.1": L("Toque na parte da tela que ajuda.", "Tap the part of the screen that helps.")}
 # notícia ruim bem dada não tem festa: a pessoa entende e segue
 SOBRIO = {"m07b.2", "m10c.2", "projeto.7"}
 # a tirinha que fecha cada ato: o lugar do primeiro dia, com o texto consertado
 TIRINHA = [
- [("onibus", "lia-confusa-1", L("No primeiro dia, todo botão dizia OK.", "On day one, every button said OK."), L("OK… paguei ou apaguei?", "OK… did I pay or delete?")),
+ [("onibus", "lia-maquina-1", L("No primeiro dia, todo botão dizia OK.", "On day one, every button said OK."), L("OK… paguei ou apaguei?", "OK… did I pay or delete?")),
   ("rua", "lia-sobria-1", L("Os botões mudaram. E agora?", "The buttons have changed. Now what?"), L("“Pagar passagem.” “Apagar recibo.” “Sair.”", "“Pay fare.” “Delete receipt.” “Exit.”")),
-  ("onibus", "lia-feliz-1", L("Hoje, na mesma máquina.", "Today, at the same machine."), L("Toquei uma vez. E era isso mesmo!", "I tapped once. And it did just that!"))],
+  ("onibus", "lia-maquina-2", L("Hoje, na mesma máquina.", "Today, at the same machine."), L("Toquei uma vez. E era isso mesmo!", "I tapped once. And it did just that!"))],
  [("quarto", "lia-brava-2", L("Antes, a tela dizia “Erro 422”.", "Before, the screen said “Error 422”."), L("Procurei o campo 422. Não existe!", "I looked for field 422. There isn't one!")),
-  ("banca", "garca-feliz-3", L("A Dona Vírgula circulou o campo.", "Dona Vírgula circled the field."), L("Diga o que houve. Depois, como resolver.", "Say what happened. Then how to fix it.")),
+  ("banca", "garca-feliz-4", L("A Dona Vírgula circulou o campo.", "Dona Vírgula circled the field."), L("Diga o que houve. Depois, como resolver.", "Say what happened. Then how to fix it.")),
   ("quarto", "lia-feliz-2", L("Hoje, na mesma tela.", "Today, on the same screen."), L("“Falta um número no CPF.” Ah! Pronto.", "“One character is missing.” Ah! Done."))],
- [("balcao", "tatu-feliz-2", L("O Seu Protocolo escrevia assim.", "Seu Protocolo used to write like this."), L("“Protocolo 8841-B deferido.” Está claríssimo.", "“Case 8841-B granted.” Perfectly clear.")),
+ [("balcao", "tatu-feliz-2", L("O Seu Protocolo escrevia assim.", "Seu Protocolo used to write like this."), L("“Protocolo deferido.” Está claríssimo.", "“Case granted.” Perfectly clear.")),
   ("rua", "lia-confusa-3", L("Cinco leitores. Cinco respostas.", "Five readers. Five answers."), L("Foi aceito ou foi adiado?", "Was it accepted or postponed?")),
   ("balcao", "tatu-feliz-3", L("Hoje, no mesmo balcão.", "Today, at the same counter."), L("“A cirurgia da Pipoca mudou para terça, 16.” Fui eu que escrevi!", "“Popcorn's surgery has moved to Tuesday 16th.” I wrote that!"))],
 ]
@@ -109,6 +111,7 @@ def aplicar(onde, e):
         r = next(r for r in e["regras"] if r["id"] == rid)
         assert r.get("fim"), (onde, rid)
         r["se"] = {"pt": pt, "en": en}; r["fim2"] = {"pt": fpt, "en": fen}
+    for rid, f in FALA_NOVA.get(onde, {}).items(): next(r for r in e["regras"] if r["id"] == rid)["fim"] = f
     if onde in PORQUE:
         itens = e["itens"]; assert len(itens) == len(PORQUE[onde]), onde
         pq = [{"pt": a, "en": b} for a, b in PORQUE[onde]]

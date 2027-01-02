@@ -113,7 +113,9 @@ function telaInicio() {
   const st = E.estado(), prox = proximaMissao(C), novo = !Object.keys(st.missoes).length, vivo = parrotVivo('no-cartaz');
   setTimeout(() => vivo.reagir(novo ? null : 'feliz'), 500);
   const destino = prox ? [`#/missao/${prox}`, novo ? t('comecar') : t('continuar')] : st.missoes[C.projeto.id]?.concluida ? ['#/certificado', t('certificado')] : ['#/projeto', t('projeto')];
+  const fechada = lerRascunho('fechada'); if (fechada) guardarRascunho('fechada', null);
   const entrada = h('section', { class: 'entrada', 'aria-labelledby': 'titulo' },
+    fechada ? h('p', { class: 'nota-fechada', role: 'status' }, L(`“${fechada}” ainda está fechado: cada missão abre quando você termina a anterior. Siga daqui.`, `“${fechada}” is still locked: each mission opens when you finish the one before. Carry on from here.`)) : null,
     h('div', { class: 'entrada-tx' },
       h('p', { class: 'capa-selo' }, h('span', {}, L('Edição 53', 'Issue 53')), h('span', {}, L('R$ 0,00', 'Free')), h('span', {}, L('Textos de tela', 'UX writing'))),
       h('h1', { id: 'titulo', tabindex: '-1' }, h('img', { src: 'img/logo.webp', alt: 'Parrot.copy', width: 1307, height: 340, fetchpriority: 'high' })),
@@ -168,7 +170,7 @@ function prateleira() {
 // ---------- um mundo: o quadro e as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) guardarRascunho('fechada', nomeMundo(n)); location.hash = '#/'; return; }
   const pronto = feitasNoMundo(m) === m.missoes.length;
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, cena(m.numero, pronto ? 'pronto' : 'traco')),

@@ -83,6 +83,7 @@ def braco_(ombro, cot, m, r0, r1, c1, c2, e=1):
     ang = math.degrees(math.atan2(m[1]-cot[1], m[0]-cot[0])); return J(mao(m[0]+7*math.cos(math.radians(ang)), m[1]+7*math.sin(math.radians(ang)), ang, c2, e), membro([ombro, cot, m], r0, r1, c1))
 POSES = {'celular': ((172,262),(232,250)), 'baixo': ((152,262),(176,302)), 'alto': ((196,240),(238,196)), 'boca': ((206,236),(226,186)), 'aponta': ((196,246),(250,226)), 'guarda': ((214,266),(292,238))}
 def celular_(ok=False):
+    if ok == 'lida': return J(O([(-27,-46,1),(27,-46,1),(27,46,1),(-27,46,1)], '#33323a', 4, 2), S_([(-21,-37,1),(21,-37,1),(21,37,1),(-21,37,1)], '#fffaf0', 2), *[K_([(-14,-25+i*11),(14 if i % 3 else 5,-25+i*11)], 3.4) for i in range(4)], S_([(-15,18,1),(15,18,1),(15,29,1),(-15,29,1)], AZ, 2))
     if ok: return J(O([(-27,-46,1),(27,-46,1),(27,46,1),(-27,46,1)], '#33323a', 4, 2), S_([(-21,-37,1),(21,-37,1),(21,37,1),(-21,37,1)], '#d5ecc0', 2), N_(Lx([(-12,-8,1),(-3,4,1),(13,-20,1)], '#000', 6, n=2)), S_([(-15,16,1),(15,16,1),(15,27,1),(-15,27,1)], VD, 2))
     return J(O([(-27,-46,1),(27,-46,1),(27,46,1),(-27,46,1)], '#33323a', 4, 2), S_([(-21,-37,1),(21,-37,1),(21,37,1),(-21,37,1)], '#d8ecf7', 2), N_(Lx([(6,-37,1),(-2,-18,1),(9,-8,1),(1,10,1)], '#000', 1.8, n=2)+Lx([(9,-8,1),(21,-3,1)], '#000', 1.6, n=2)), S_([(-15,14,1),(15,14,1),(15,26,1),(-15,26,1)], CO, 2))
 def cutia(humor='feliz', celular=True, pose=None, sentada=False, mochila=True, tela_ok=False):
@@ -117,7 +118,7 @@ def cutia(humor='feliz', celular=True, pose=None, sentada=False, mochila=True, t
     else: o.append(L_(boca, 1.5, 1.5, 4.2))
     o.append(L_({'feliz': [(180,105),(195,98),(212,105)], 'neutra': [(180,105),(195,102),(212,107)], 'susto': [(176,99),(196,92),(214,101)], 'triste': [(178,109),(194,100),(210,97)], 'brava': [(180,98),(197,105),(213,116)]}.get(humor, [(178,101),(196,101),(213,111)]), 2, 2, 5))
     for L in ([(250,136),(266,131)], [(248,142),(263,141)]): o.append(L_(L, 1, 1, 2.4))
-    if pose == 'celular': o.append(G(celular_(humor == 'feliz' and tela_ok), 258, 226, 1, 8))
+    if pose == 'celular': o.append(G(celular_(tela_ok if tela_ok == 'lida' else humor == 'feliz' and tela_ok), 258, 226, 1, 8))
     o.append(braco_((154,218), *POSES[pose], 19, 9, P1, P3))
     return J(*o)
 

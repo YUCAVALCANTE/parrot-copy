@@ -8,13 +8,14 @@ import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { guia } from './mascote.js';
 import { falaDoParrot } from './falas.js';
-import { nomeLeitor } from './escrita.js';
+import { nomeLeitor, exemplos } from './escrita.js';
 import { quadrinho } from './tela.js';
 import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
+const TENTAR = ['tira', 'montar', 'cortar', 'banca']; // onde tentar é jogar, errar não tira a marca máxima
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25, BONUS = { marca: 15, desafio: 20 };
 
 const nivelNovo = nv => L(`Nível ${nv.n}: ${t(`nivelNome${nv.n}`)}!`, `Level ${nv.n}: ${t(`nivelNome${nv.n}`)}!`);
@@ -29,7 +30,8 @@ const tirinhaDoAto = (ato, n) => h('section', { class: 'tirinha', 'aria-labelled
 
 export function telaMissao(C, raiz, id) {
   const mi = Object.hasOwn(C.missoes, id || '') && C.missoes[id];
-  if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
+  if (!mi) { location.hash = '#/'; return; }
+  if (!liberada(C, id)) { guardarRascunho('fechada', tx(mi.titulo)); location.hash = '#/'; return; }
   const mundo = C.mundos[mi.mundo - 1], nn = String(mundo.numero).padStart(2, '0');
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'], total = passos.length;
@@ -68,7 +70,7 @@ export function telaMissao(C, raiz, id) {
   function exercicio(ex, transf, indice) {
     const gaveta = `${id}.${transf ? 'T' : indice}`, x = montarExercicio(ex.tipo === 'tira' ? { ...ex, rascunho: { ler: () => lerRascunho(gaveta), guardar: v => guardarRascunho(gaveta, v) } } : ex), lab = ['tira', 'montar', 'banca'].includes(ex.tipo);
     const retorno = h('div', { class: 'retorno', hidden: true });
-    let pista = 0, pedidas = 0, demo = false, resolvido = false, certeza = null;
+    let pista = 0, pedidas = 0, errou = 0, demo = false, resolvido = false, certeza = null;
     const n = ex.pistas.length, leitor = ['tira', 'montar'].includes(ex.tipo) ? nomeLeitor(ex) : null;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
       [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); })), marcou = h('p', { class: 'cz-marcou', hidden: true });
@@ -86,7 +88,7 @@ export function telaMissao(C, raiz, id) {
     const caixaDicas = h('div', { class: 'dicas', role: 'status' }); retorno.before(caixaDicas);
     const bDica = botao(rotDica(), 'vazado', () => {
       if (pista < n) { caixaDicas.append(dica(pista)); pista++; pedidas++; bDica.textContent = rotDica(); }
-      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica))); bDica.disabled = true; caixaDicas.lastElementChild.tabIndex = -1; caixaDicas.lastElementChild.focus({ preventScroll: true }); }
+      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica), ex.tipo === 'tira' ? exemplos(ex, []) : null)); bDica.disabled = true; caixaDicas.lastElementChild.tabIndex = -1; caixaDicas.lastElementChild.focus({ preventScroll: true }); }
       mostrar(caixaDicas.lastElementChild);
     });
     const bVer = botao(['tira', 'montar'].includes(ex.tipo) ? L('Rodar a tira', 'Run the strip') : t('verificar'), 'tinta', conferir); bVer.dataset.verificar = '';
@@ -109,7 +111,7 @@ export function telaMissao(C, raiz, id) {
       if (r.ok) {
         resolvido = true; x.travar(); if (ex.tipo === 'tira') guardarRascunho(gaveta, null);
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
-        E.registrarEtapa(id, indice, { pista: pedidas, demo, transf });
+        E.registrarEtapa(id, indice, { pista: pedidas, demo, transf, erro: errou });
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         retorno.className = 'retorno ok';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica), r.extra || null);
@@ -117,7 +119,7 @@ export function telaMissao(C, raiz, id) {
         limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus({ preventScroll: true });
       } else {
-        E.registrarErro(id, r.detalhe || '');
+        E.registrarErro(id, r.detalhe || ''); if (!TENTAR.includes(ex.tipo)) errou++;
         retorno.className = 'retorno nao';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')), certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
           r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, r.extra || null);

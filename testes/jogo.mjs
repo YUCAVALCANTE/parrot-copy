@@ -43,7 +43,7 @@ ok(await p.locator('.retorno.nao').count() === 1, 'resposta errada mostra o reto
 ok((await p.locator('.balao').textContent()).length > 10, 'o Parrot fala depois do erro');
 for (let k = 0; k < m1.etapas[0].pistas.length; k++) await p.locator('.piso-botoes:not([data-novo]) .btn').first().click();
 await p.locator('.piso-botoes:not([data-novo]) .btn').first().click();
-ok(await p.locator('.foco-corpo .raciocinio .rac-tit').count() === 1 && (await p.locator('.raciocinio').textContent()).length > 40, 'a última dica mostra o raciocínio inteiro na folha');
+ok(await p.locator('.foco-corpo .raciocinio > .rac-tit').count() === 1 && (await p.locator('.raciocinio').textContent()).length > 40, 'a última dica mostra o raciocínio inteiro na folha');
 // sair no meio da missão pede confirmação; "continuar" fica na missão
 await p.locator('.foco-fechar').click();
 ok(await p.locator('dialog.sair-dialogo[open]').count() === 1, 'o ✕ no meio da missão pede confirmação');
@@ -79,7 +79,7 @@ ok(await p.locator('.regra-mundo').count() === 10, 'guia com as regras dos 10 mu
 await fazerProjeto(p, BASE);
 ok(/está na rua/.test(await p.locator('.foco-corpo h1').textContent()) && /100 de 100/.test(await p.locator('.fim-xp').first().textContent()), 'projeto final aprovado com 100');
 ok(await p.locator('.par-cena .qd-fala').count() === 8 && await p.locator('.pj-festa').count() === 1, 'no parecer, a cidade lê cada texto, e a vitória tem festa');
-ok((await p.evaluate(k => JSON.parse(localStorage.getItem(k)).xp, CHAVE)) >= 2200, 'o projeto soma XP e o último nível fica ao alcance');
+ok((await p.evaluate(k => JSON.parse(localStorage.getItem(k)).xp, CHAVE)) >= 2300, 'o projeto soma XP e o último nível fica ao alcance');
 // a regra mudou de 7 para 14 dias: se um texto antigo escapou, o fecho ainda pede a troca
 await p.evaluate(() => { const k = 'parrot-copy:rascunho', r = JSON.parse(localStorage.getItem(k)); r.edicao.t[0].b = 'É grátis, por 7 dias, para quem mora no bairro.'; localStorage.setItem(k, JSON.stringify(r)); });
 await botao(p, 'Ver a minha edição').click(); ok(await p.locator('.foco-corpo textarea').count() === 1, 'antes de fechar, pede para atualizar o prazo antigo');

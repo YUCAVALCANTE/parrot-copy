@@ -8844,6 +8844,7 @@
 "de graca",
 "nao & pag*",
 "sem custo",
+"sem pag*",
 "nao custa"
 ],
 "en": [
@@ -10440,6 +10441,7 @@
 "de graca",
 "nao & pag*",
 "sem custo",
+"sem pag*",
 "nao custa"
 ],
 "en": [
@@ -10999,6 +11001,7 @@
 "remov*",
 "deix*",
 "reserv* & depois",
+"qual fica",
 "retir*",
 "selecion*"
 ],
@@ -11010,7 +11013,7 @@
 "pick",
 "deselect*",
 "take one off",
-"leave one",
+"leave",
 "drop one",
 "select"
 ]

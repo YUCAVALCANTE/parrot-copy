@@ -37,7 +37,7 @@ await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && await 
 ok(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).missoes['projeto-final'].nota, CHAVE) === 100, 'a melhor nota continua valendo');
 // só o essencial errado também reprova; ao refazer, o jogo diz na hora o que falta
 await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Começar de novo').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, k !== 3);
-await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && /90 de 100/.test(await p.locator('.fim-xp').textContent()), 'um essencial errado reprova, mesmo com 90 pontos');
+await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && /90 de 100/.test(await p.locator('.fim-xp').first().textContent()), 'um essencial errado reprova, mesmo com 90 pontos');
 await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Continuar do passo 4').click(); ok(await p.locator('.pj-volta').count() === 1, 'quem sai do parecer volta só ao que faltou');
 await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); ok(await p.locator('.retorno.nao').isVisible(), 'na volta, o retorno aparece antes de registrar'); ok(await tem(p, 'Deixar assim').count() === 1, 'dá para seguir sem acertar');
 await registrarPasso(p, 3); await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'refazer só o passo que voltou aprova');

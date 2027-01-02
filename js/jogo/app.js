@@ -5,6 +5,7 @@ import { h, rico, fala, anunciar, limpar, rodape, cena, bicho } from './ui.js';
 import * as E from './estado.js';
 import { parrotVivo } from './mascote.js';
 import { icone } from './icones.js';
+import { lerRascunho, guardarRascunho } from './rascunho.js';
 import { ligarSons, vozLigada, vozDoBicho } from './sons.js';
 import { andarNoMapa } from './caminho.js';
 import { telaMissao } from './missao.js';
@@ -14,7 +15,7 @@ import { telaProjeto } from './projeto.js';
 import { telaCertificado } from './certificado.js';
 import { telaAve, telaFontes } from './paginas.js';
 import { telaOficina } from './oficina.js';
-import { calcularConquistas, selo } from './conquistas.js';
+import { calcularConquistas, selo, avisoNovas } from './conquistas.js';
 import { fecharFoco } from './foco.js';
 import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
 import { iniciarMetricas } from './metricas.js';
@@ -40,6 +41,14 @@ document.addEventListener('sem-armazenamento', () => {
   if (avisado) return; avisado = true;
   const el = h('div', { class: 'sem-arm', role: 'alert' }, h('p', {}, t('semArmazenamento')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: () => el.remove() }, '✕'));
   document.body.prepend(el);
+});
+
+// um selo ganho fora das missões (baixar a própria tira ou edição) avisa num cartão no canto
+document.addEventListener('selo-novo', e => {
+  const c = C && calcularConquistas(C, E.estado()).find(x => x.id === e.detail); if (!c) return;
+  const el = h('div', { class: 'selo-canto', role: 'status' }, avisoNovas([c]), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: () => el.remove() }, '✕'));
+  document.querySelector('.selo-canto')?.remove(); document.body.append(el); anunciar(`${L('Selo novo', 'New badge')}: ${tx(c.nome)}`);
+  addEventListener('hashchange', () => el.remove(), { once: true });
 });
 
 const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/mesa/lapis.webp', alt: '', width: 260, height: 260 })); // quem anda pelo mapa até o mundo da vez
@@ -100,6 +109,7 @@ function montarTopo() {
 
 // ---------- início: a capa do gibi e três páginas, com um quadro por mundo ----------
 function telaInicio() {
+  recem = lerRascunho('impresso'); if (recem) guardarRascunho('impresso', null);
   const st = E.estado(), prox = proximaMissao(C), novo = !Object.keys(st.missoes).length, vivo = parrotVivo('no-cartaz');
   setTimeout(() => vivo.reagir(novo ? null : 'feliz'), 500);
   const destino = prox ? [`#/missao/${prox}`, novo ? t('comecar') : t('continuar')] : st.missoes[C.projeto.id]?.concluida ? ['#/certificado', t('certificado')] : ['#/projeto', t('projeto')];
@@ -120,6 +130,8 @@ function telaInicio() {
 // cada missão do mundo fica com uma cena diferente na lista, quando a história dela tem mais de uma
 const todasCenas = o => (!o || typeof o !== 'object' ? [] : o.fundo ? [o] : Object.values(o).flatMap(todasCenas));
 const miniatura = (mi, usadas = new Set()) => { const cs = todasCenas(mi), c = cs.find(x => !usadas.has(x.fundo)) || cs.find(x => !usadas.has(x.fundo + x.quem?.[0])) || cs[0] || { fundo: 'raios-am', quem: ['parrot'] }, b = c.quem?.[0]; usadas.add(c.fundo).add(c.fundo + b); return h('span', { class: 'cap-mini', 'aria-hidden': 'true' }, h('img', { src: `img/fundos/${c.fundo}.webp`, alt: '', width: 900, height: 560, loading: 'lazy' }), b ? h('img', { class: 'cm-b', src: `img/bichos/${b}.webp`, alt: '', width: 330, height: 450, loading: 'lazy' }) : null); };
+// o quadro que acabou de ser impresso: o mapa abre nele, e a cor entra na frente da pessoa
+let recem = null;
 function moveis() {
   const prox = proximaMissao(C), tudo = totalFeitas(C) >= C.ordem.length, comecou = Object.keys(E.estado().missoes).length;
   const ato = k => h('li', { class: `ato ato-${k}` }, h('div', { class: 'ato-alto' }, h('h3', { class: 'ato-nome' }, h('span', {}, t('ato', { n: k })), ' ', h('b', {}, tx(C.atos[k - 1].nome)), ' ', h('small', {}, tx(C.atos[k - 1].frase)))),
@@ -129,7 +141,7 @@ function moveis() {
       const corpo = [cena(m.numero, estado), null,
         h('span', { class: 'tr-nome' }, aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`), h('span', { class: 'tr-tema' }, tx(m.tema)),
           h('span', { class: 'tr-riscos', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`))];
-      return h('li', { class: `trecho-mapa ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'tr-in' }, corpo), aqui ? viajante() : null);
+      return h('li', { class: `trecho-mapa ${lib ? estado : 'fechado'}${recem === String(m.numero) ? ' recem' : ''}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'tr-in' }, corpo), aqui ? viajante() : null);
     })));
   return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' }, h('div', { class: 'mapa-tit' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', {}, t('estanteTx'))),
     h('ol', { class: 'atos' }, C.atos.map((_, i) => ato(i + 1))),
@@ -202,7 +214,7 @@ function rota() {
   else if (tela === 'ave') telaAve(raiz);
   else if (tela === 'fontes') telaFontes(raiz);
   else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.querySelector('h1')?.focus(); }
-  else { telaInicio(); if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }
+  else { telaInicio(); const q = recem && raiz.querySelector('.recem > a'); if (q) { rota.vezes++; q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center' }); } else if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }
 }
 rota.vezes = 0;
 

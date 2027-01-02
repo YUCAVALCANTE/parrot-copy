@@ -65,6 +65,7 @@ FINAIS = {
  'lia-confusa-1': lambda: J(so(), L_A('confusa', 'boca'), marca('?', 378, 130, 120, AM, 8)),
  'lia-confusa-2': lambda: J(so(), L_A('confusa', 'celular', r=3), marca('?', 340, 110, 84, AM, -8), marca('?', 400, 160, 60, CO, 12)),
  'lia-confusa-3': lambda: J(so(), L_A('confusa', 'alto', r=-3), rabisco(376, 90, 40)),
+ 'lia-sobria-1': lambda: J(so(), L_A('neutra', 'celular', tela_ok=True)), # notícia ruim bem dada: entendeu e segue
  'lia-neutra-1': lambda: J(so(), sombra(350, 503, 80, 7), rolo_(296, 236), L_A('neutra', 'guarda', -4)),
  'lia-neutra-2': lambda: J(so(), L_A('neutra', 'baixo', r=4), marca('Z', 360, 150, 54, BR, 6), marca('Z', 400, 100, 72, BR, 10)),
  'lia-neutra-3': lambda: J(so(), L_A('neutra', 'celular'), G(relogio(), 380, 96, 1.15, 6)),

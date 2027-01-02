@@ -84,6 +84,18 @@
 "sign",
 "ask"
 ]
+},
+"se": {
+"pt": [
+"porteir*"
+],
+"en": [
+"doorman"
+]
+},
+"fim2": {
+"pt": "Li o botão. Só não sei o que acontece se eu apertar.",
+"en": "I've read the button. I just don't know what happens if I press it."
 }
 },
 {
@@ -291,6 +303,18 @@
 "count me in",
 "i can"
 ]
+},
+"se": {
+"pt": [
+"=sim"
+],
+"en": [
+"=yes"
+]
+},
+"fim2": {
+"pt": "Apertei esse aí. Eu disse que vou ou não disse?",
+"en": "I pressed that one. Did I say I'm going or not?"
 }
 },
 {
@@ -346,6 +370,18 @@
 "not able",
 "unable"
 ]
+},
+"se": {
+"pt": [
+"=nao"
+],
+"en": [
+"=no"
+]
+},
+"fim2": {
+"pt": "E se eu não puder ir? Qual eu toco?",
+"en": "What if I can't make it? Which one do I tap?"
 }
 },
 {
@@ -639,6 +675,18 @@
 "=stay",
 "=keep"
 ]
+},
+"se": {
+"pt": [
+"cancel*"
+],
+"en": [
+"cancel*"
+]
+},
+"fim2": {
+"pt": "Esse aí me deixa no curso ou me tira dele?",
+"en": "Does that one keep me on the course or take me off it?"
 }
 },
 {
@@ -974,6 +1022,25 @@
 "dear",
 "we inform"
 ]
+},
+"se": {
+"pt": [
+"40",
+"anos",
+"comemor*",
+"parabens",
+"aniversario"
+],
+"en": [
+"40",
+"years",
+"celebrat*",
+"anniversary"
+]
+},
+"fim2": {
+"pt": "Quanta cerimônia. E o meu ônibus?",
+"en": "So much ceremony. And my bus?"
 }
 },
 {
@@ -1229,6 +1296,18 @@
 "bin*",
 "refuse"
 ]
+},
+"se": {
+"pt": [
+"taxa"
+],
+"en": [
+"fee"
+]
+},
+"fim2": {
+"pt": "Pagar o quê? Já paguei três coisas este mês.",
+"en": "Pay what? I've paid three things this month."
 }
 },
 {
@@ -1259,6 +1338,18 @@
 "10th mar*",
 "mar* 10th"
 ]
+},
+"se": {
+"pt": [
+"prazo"
+],
+"en": [
+"deadline"
+]
+},
+"fim2": {
+"pt": "Pagar até quando?",
+"en": "Pay by when?"
 }
 },
 {
@@ -1396,7 +1487,19 @@
 "pt": "Chegou cortada: “quem tem mais de…”. Mais de quê?",
 "en": "It arrived cut off: “people over…”. Over what?"
 },
-"n": 130
+"n": 130,
+"se": {
+"pt": [
+"mais de"
+],
+"en": [
+"over"
+]
+},
+"fim2": {
+"pt": "A mensagem chegou cortada. O que vinha no fim?",
+"en": "The message arrived cut off. What was at the end?"
+}
 }
 ],
 "campos": [
@@ -1658,6 +1761,18 @@
 "12pm",
 "8-12"
 ]
+},
+"se": {
+"pt": [
+"quinta"
+],
+"en": [
+"thursday"
+]
+},
+"fim2": {
+"pt": "A que horas? Eu saio às 7h.",
+"en": "At what time? I leave at 7."
 }
 },
 {
@@ -1763,6 +1878,19 @@
 "en": [
 "meter"
 ]
+},
+"se": {
+"pt": [
+"hidr*"
+],
+"en": [
+"replac*",
+"measur*"
+]
+},
+"fim2": {
+"pt": "Vão mexer em quê, mesmo?",
+"en": "They're coming to do what, exactly?"
 }
 },
 {
@@ -1948,6 +2076,18 @@
 "diabet*",
 "blood pressure"
 ]
+},
+"se": {
+"pt": [
+"comorb*"
+],
+"en": [
+"comorb*"
+]
+},
+"fim2": {
+"pt": "Será que isso sou eu? Vou perguntar no balcão.",
+"en": "Is that me? I'll ask at the counter."
 }
 },
 {
@@ -1975,6 +2115,19 @@
 "blood pressure",
 "hypertens*"
 ]
+},
+"se": {
+"pt": [
+"doenca*"
+],
+"en": [
+"illness*",
+"condition*"
+]
+},
+"fim2": {
+"pt": "E a minha asma? Conta?",
+"en": "What about my asthma? Does it count?"
 }
 },
 {
@@ -2189,6 +2342,18 @@
 "power failure",
 "lost power"
 ]
+},
+"se": {
+"pt": [
+"servico*"
+],
+"en": [
+"service*"
+]
+},
+"fim2": {
+"pt": "No escuro, com 8% de bateria… e onde eu toco?",
+"en": "In the dark, 8% battery left… and where do I tap?"
 }
 },
 {
@@ -2242,6 +2407,18 @@
 "new holder",
 "bill & name"
 ]
+},
+"se": {
+"pt": [
+"relaciona*"
+],
+"en": [
+"relationship"
+]
+},
+"fim2": {
+"pt": "Quero pôr a conta no meu nome. Onde é isso?",
+"en": "I want the bill in my name. Where's that?"
 }
 },
 {
@@ -2462,6 +2639,18 @@
 "en": [
 "request*"
 ]
+},
+"se": {
+"pt": [
+"ocorrencia"
+],
+"en": [
+"incident"
+]
+},
+"fim2": {
+"pt": "É do meu pedido ou de outra coisa?",
+"en": "Is this about my request or something else?"
 }
 },
 {
@@ -2818,6 +3007,18 @@
 "query",
 "refine*"
 ]
+},
+"se": {
+"pt": [
+"parametro*"
+],
+"en": [
+"parameter*"
+]
+},
+"fim2": {
+"pt": "Isso é uma busca ou o manual de uma máquina?",
+"en": "Is this a search page or the manual for a machine?"
 }
 },
 {
@@ -3103,6 +3304,20 @@
 "valid*",
 "required"
 ]
+},
+"se": {
+"pt": [
+"corretamente",
+"correto"
+],
+"en": [
+"correctly",
+"correct"
+]
+},
+"fim2": {
+"pt": "Isso eu já imaginava. E o que eu ponho?",
+"en": "I guessed that much. So what do I put?"
 }
 },
 {
@@ -3130,6 +3345,20 @@
 "=__/__/__",
 "=example"
 ]
+},
+"se": {
+"pt": [
+"dd*",
+"dia"
+],
+"en": [
+"dd*",
+"day"
+]
+},
+"fim2": {
+"pt": "É para copiar isso ou é só para olhar?",
+"en": "Do I copy that or just look at it?"
 }
 },
 {
@@ -3455,6 +3684,18 @@
 "no need",
 "leave & blank"
 ]
+},
+"se": {
+"pt": [
+"$*"
+],
+"en": [
+"$*"
+]
+},
+"fim2": {
+"pt": "Sou obrigada a dar? Então tchau.",
+"en": "Do I have to give it? Bye, then."
 }
 },
 {
@@ -3481,6 +3722,18 @@
 "lesson*",
 "cancel*"
 ]
+},
+"se": {
+"pt": [
+"importante"
+],
+"en": [
+"important"
+]
+},
+"fim2": {
+"pt": "E vocês querem o meu número para quê?",
+"en": "And what do you want my number for?"
 }
 },
 {
@@ -3702,6 +3955,19 @@
 "#5",
 "five"
 ]
+},
+"se": {
+"pt": [
+"rapid*"
+],
+"en": [
+"quick",
+"fast"
+]
+},
+"fim2": {
+"pt": "Quanto tempo leva? Meu ponto é daqui a pouco.",
+"en": "How long does it take? My stop's coming up."
 }
 },
 {
@@ -3760,6 +4026,18 @@
 "snap",
 "scan"
 ]
+},
+"se": {
+"pt": [
+"pdf"
+],
+"en": [
+"pdf"
+]
+},
+"fim2": {
+"pt": "Tenho a conta aqui na bolsa. Mando como?",
+"en": "I have the bill in my bag. How do I send it?"
 }
 },
 {
@@ -4084,6 +4362,18 @@
 "invalid*",
 "^error 422"
 ]
+},
+"se": {
+"pt": [
+"invalid*"
+],
+"en": [
+"invalid*"
+]
+},
+"fim2": {
+"pt": "Esse código é para mim ou para quem programa?",
+"en": "Is that code for me or for the developers?"
 }
 },
 {
@@ -4125,6 +4415,19 @@
 "one digit",
 "1 digit"
 ]
+},
+"se": {
+"pt": [
+"cpf"
+],
+"en": [
+"number",
+"id"
+]
+},
+"fim2": {
+"pt": "Errado o quê? Digitei sete coisas.",
+"en": "What's wrong? I typed seven things."
 }
 },
 {
@@ -4454,6 +4757,21 @@
 "our site",
 "our fault"
 ]
+},
+"se": {
+"pt": [
+"dado",
+"dados",
+"verifique"
+],
+"en": [
+"details",
+"check"
+]
+},
+"fim2": {
+"pt": "Foi alguma coisa que eu fiz?",
+"en": "Was it something I did?"
 }
 },
 {
@@ -4514,6 +4832,25 @@
 "next hour",
 "60 minutes"
 ]
+},
+"se": {
+"pt": [
+"guard*",
+"reserv*",
+"sua vaga"
+],
+"en": [
+"held",
+"hold*",
+"sav*",
+"kept",
+"keep*",
+"your place"
+]
+},
+"fim2": {
+"pt": "Até quando eu tenho? Dá tempo de achar o cartão?",
+"en": "How long do I have? Is there time to find my card?"
 }
 },
 {
@@ -4566,6 +4903,20 @@
 "yikes",
 "oopsie"
 ]
+},
+"se": {
+"pt": [
+"ops",
+"oops"
+],
+"en": [
+"oops",
+"whoops"
+]
+},
+"fim2": {
+"pt": "Estão brincando? É o dinheiro do meu aluguel!",
+"en": "Are they joking? That's my rent money!"
 }
 },
 {
@@ -4732,6 +5083,55 @@
 "onde": "m05c.3",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"maiuscula*",
+"simbolo*",
+"caracter* +especia*",
+"letra* +e +numero*",
+"com +numero*",
+"ao +menos +um +numero",
+"pelo +menos +um +numero"
+],
+"en": [
+"capital*",
+"uppercase",
+"special +character*",
+"letters +and +numbers",
+"one +number",
+"a +number",
+"a +symbol",
+"one +symbol"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Essa exigência não existe. A regra são só 8 caracteres ou mais, e você acabou de inventar um erro novo.",
+"en": "That requirement doesn't exist. The only rule is 8 characters or more, and you've just invented a new error."
+},
+"ex": {
+"pt": [
+"valem",
+"vale",
+"pode*",
+"tambem",
+"opciona*",
+"nao +precisa"
+],
+"en": [
+"fine",
+"ok",
+"allowed",
+"can",
+"welcome",
+"optional",
+"no +need"
+]
+}
+},
+{
 "id": "oito",
 "tipo": "quer",
 "erro": "falta",
@@ -4752,6 +5152,18 @@
 "#8",
 "eight"
 ]
+},
+"se": {
+"pt": [
+"forte"
+],
+"en": [
+"strong"
+]
+},
+"fim2": {
+"pt": "Quantas letras tem de ter, afinal?",
+"en": "So how many characters does it need?"
 }
 },
 {
@@ -4974,6 +5386,19 @@
 "recipe*",
 "dish*"
 ]
+},
+"se": {
+"pt": [
+"item",
+"itens"
+],
+"en": [
+"item*"
+]
+},
+"fim2": {
+"pt": "Guardar o quê aqui? Foto? Música?",
+"en": "Save what here? Photos? Songs?"
 }
 },
 {
@@ -5005,6 +5430,18 @@
 "favourit*",
 "favorit*"
 ]
+},
+"se": {
+"pt": [
+"vazi*"
+],
+"en": [
+"empty"
+]
+},
+"fim2": {
+"pt": "Tá. E como eu encho isto?",
+"en": "Right. So how do I fill this up?"
 }
 },
 {
@@ -5264,6 +5701,18 @@
 "remov*",
 "eras*"
 ]
+},
+"se": {
+"pt": [
+"continu*"
+],
+"en": [
+"continue"
+]
+},
+"fim2": {
+"pt": "Pergunta curta. Deve ser coisa pouca.",
+"en": "Short question. Can't be anything big."
 }
 },
 {
@@ -5409,6 +5858,18 @@
 "free*",
 "space"
 ]
+},
+"se": {
+"pt": [
+"cancel*"
+],
+"en": [
+"cancel"
+]
+},
+"fim2": {
+"pt": "Eu só queria espaço. Qual desses faz isso?",
+"en": "I only wanted space. Which of these does that?"
 }
 },
 {
@@ -5439,6 +5900,18 @@
 "=confirm",
 "=proceed"
 ]
+},
+"se": {
+"pt": [
+"continu*"
+],
+"en": [
+"continu*"
+]
+},
+"fim2": {
+"pt": "Toquei nesse aí. Cadê o casamento da minha filha?",
+"en": "I tapped that one. Where's my daughter's wedding?"
 }
 },
 {
@@ -5783,6 +6256,18 @@
 "confirmed",
 "we will see"
 ]
+},
+"se": {
+"pt": [
+"sucesso"
+],
+"en": [
+"success*"
+]
+},
+"fim2": {
+"pt": "Deu certo… o quê, mesmo?",
+"en": "It worked… what did?"
 }
 },
 {
@@ -5805,6 +6290,20 @@
 "tuesday",
 "tue"
 ]
+},
+"se": {
+"pt": [
+"marcad*",
+"agendad*"
+],
+"en": [
+"booked",
+"scheduled"
+]
+},
+"fim2": {
+"pt": "Que bom. E é quando?",
+"en": "Good. And when is it?"
 }
 },
 {
@@ -5830,6 +6329,18 @@
 "9am",
 "nine"
 ]
+},
+"se": {
+"pt": [
+"terca"
+],
+"en": [
+"tuesday"
+]
+},
+"fim2": {
+"pt": "E a que horas eu chego?",
+"en": "And what time should I be there?"
 }
 },
 {
@@ -6135,6 +6646,18 @@
 "not & thursday",
 "swap*"
 ]
+},
+"se": {
+"pt": [
+"~sexta"
+],
+"en": [
+"~friday"
+]
+},
+"fim2": {
+"pt": "E amanhã? Tem aula ou não tem?",
+"en": "And tomorrow? Is there a class or not?"
 }
 },
 {
@@ -6181,7 +6704,19 @@
 "pt": "“A sua aula de cerâmica que seria am…”",
 "en": "“Your pottery class that was going to be tom…”"
 },
-"n": 60
+"n": 60,
+"se": {
+"pt": [
+"seria"
+],
+"en": [
+"was going"
+]
+},
+"fim2": {
+"pt": "A tela cortou o fim. Era importante?",
+"en": "The screen cut off the end. Was it important?"
+}
 }
 ],
 "campos": [
@@ -6667,6 +7202,18 @@
 "only until",
 "goodbye"
 ]
+},
+"se": {
+"pt": [
+"readequ*"
+],
+"en": [
+"readjust*"
+]
+},
+"fim2": {
+"pt": "Ele some, ou só muda de horário?",
+"en": "Is it going for good, or just changing times?"
 }
 },
 {
@@ -7020,6 +7567,18 @@
 "read more",
 "more info"
 ]
+},
+"se": {
+"pt": [
+"clique aqui"
+],
+"en": [
+"click here"
+]
+},
+"fim2": {
+"pt": "“Link, saiba mais.” Mais sobre o quê? Meu tio desistiu.",
+"en": "“Link, learn more.” More about what? My uncle gave up."
 }
 },
 {
@@ -7327,11 +7886,16 @@
 "p": {
 "pt": [
 "visit*",
-"public*"
+"public*",
+"recebeu & pessoas",
+"foram & pessoas"
 ],
 "en": [
 "visit*",
-"attendance"
+"attendance",
+"people came",
+"people & museum",
+"people went"
 ]
 }
 },
@@ -7581,6 +8145,18 @@
 "358.80",
 "#358"
 ]
+},
+"se": {
+"pt": [
+"29,90"
+],
+"en": [
+"29.90"
+]
+},
+"fim2": {
+"pt": "E quanto sai no total? Isso ninguém me contou.",
+"en": "And how much is it in total? Nobody told me that."
 }
 },
 {
@@ -7646,6 +8222,20 @@
 "each year",
 "year"
 ]
+},
+"se": {
+"pt": [
+"#358,80",
+"#358"
+],
+"en": [
+"#358.80",
+"#358"
+]
+},
+"fim2": {
+"pt": "Pago uma vez e pronto? Ou cobram de novo?",
+"en": "I pay once and that's it? Or do they charge again?"
 }
 },
 {
@@ -7705,7 +8295,8 @@
 "de graca",
 "nao & paga*",
 "nao & gasta",
-"custa nada"
+"custa nada",
+"centavo*"
 ],
 "en": [
 "not & charg*",
@@ -7723,7 +8314,9 @@
 "it is free",
 "dont owe",
 "stays free",
-"wont cost"
+"wont cost",
+"penny",
+"pence"
 ]
 }
 },
@@ -7760,6 +8353,18 @@
 "=free",
 "=start free"
 ]
+},
+"se": {
+"pt": [
+"comec*"
+],
+"en": [
+"start*"
+]
+},
+"fim2": {
+"pt": "Toquei. E o que foi que eu aceitei?",
+"en": "I tapped it. So what did I agree to?"
 }
 },
 {
@@ -8046,6 +8651,18 @@
 "same",
 "nothing changes"
 ]
+},
+"se": {
+"pt": [
+"experiencia"
+],
+"en": [
+"experience"
+]
+},
+"fim2": {
+"pt": "Certo. Mas servem para quê, afinal?",
+"en": "Right. But what are they actually for?"
 }
 },
 {
@@ -8184,6 +8801,18 @@
 "no",
 "without cookies"
 ]
+},
+"se": {
+"pt": [
+"gerenci*"
+],
+"en": [
+"manag*"
+]
+},
+"fim2": {
+"pt": "E onde se diz não? Eu só queria ler a notícia.",
+"en": "And where do I say no? I only wanted to read the news."
 }
 },
 {
@@ -8419,6 +9048,20 @@
 "~lose",
 "~losing"
 ]
+},
+"se": {
+"pt": [
+"abandon*",
+"deix*"
+],
+"en": [
+"leav*",
+"abandon*"
+]
+},
+"fim2": {
+"pt": "Quanto drama. Eu tenho uma conta de luz para pagar.",
+"en": "Such drama. I have an electricity bill to pay."
 }
 },
 {
@@ -8636,6 +9279,19 @@
 "=stay",
 "=keep"
 ]
+},
+"se": {
+"pt": [
+"continu*"
+],
+"en": [
+"continu*",
+"keep*"
+]
+},
+"fim2": {
+"pt": "Com esse botão eu saio ou eu fico?",
+"en": "Does that button take me out or keep me in?"
 }
 },
 {
@@ -8964,6 +9620,19 @@
 "common sense",
 "best verb"
 ]
+},
+"se": {
+"pt": [
+"adequad*"
+],
+"en": [
+"appropriate",
+"suitable"
+]
+},
+"fim2": {
+"pt": "Isso é uma regra ou um conselho de avó?",
+"en": "Is that a rule or a grandmother's advice?"
 }
 },
 {
@@ -9067,6 +9736,18 @@
 "=standardisation",
 "=because"
 ]
+},
+"se": {
+"pt": [
+"consisten*"
+],
+"en": [
+"consisten*"
+]
+},
+"fim2": {
+"pt": "Sei. E se eu trocar os dois, quem se machuca?",
+"en": "I see. And if I swap the two, who gets hurt?"
 }
 },
 {
@@ -9482,6 +10163,18 @@
 "one !message",
 "a !message"
 ]
+},
+"se": {
+"pt": [
+"$1 mensagens"
+],
+"en": [
+"$1 messages"
+]
+},
+"fim2": {
+"pt": "Chegou uma só. E aqui diz o quê?",
+"en": "I've got just one. And what does this say?"
 }
 },
 {
@@ -9761,6 +10454,18 @@
 "save for",
 "barring"
 ]
+},
+"se": {
+"pt": [
+"salvo"
+],
+"en": [
+"automatic*"
+]
+},
+"fim2": {
+"pt": "Li duas vezes e não achei a exceção.",
+"en": "I've read it twice and can't find the exception."
 }
 },
 {
@@ -9788,6 +10493,18 @@
 "give it back",
 "take it back"
 ]
+},
+"se": {
+"pt": [
+"reserv*"
+],
+"en": [
+"reserv*"
+]
+},
+"fim2": {
+"pt": "E quando é que eu tenho de devolver?",
+"en": "And when do I have to return it?"
 }
 },
 {
@@ -9928,6 +10645,20 @@
 "desex*",
 "snip"
 ]
+},
+"se": {
+"pt": [
+"populacional",
+"controle"
+],
+"en": [
+"population",
+"control"
+]
+},
+"fim2": {
+"pt": "Isso é para a Pipoca? Não tenho certeza.",
+"en": "Is this for Popcorn? I'm not sure."
 }
 },
 {
@@ -10445,6 +11176,18 @@
 "incorrect*",
 "#422"
 ]
+},
+"se": {
+"pt": [
+"invalid*"
+],
+"en": [
+"invalid*"
+]
+},
+"fim2": {
+"pt": "Errei o quê? Só escrevi o peso dela.",
+"en": "What did I get wrong? I only typed her weight."
 }
 },
 {
@@ -10650,6 +11393,18 @@
 "process*",
 "loading"
 ]
+},
+"se": {
+"pt": [
+"process*"
+],
+"en": [
+"process*"
+]
+},
+"fim2": {
+"pt": "Mais uma tela de espera. Ai, a minha paciência.",
+"en": "Another waiting screen. Oh, my patience."
 }
 },
 {
@@ -10793,6 +11548,18 @@
 "request",
 "submission"
 ]
+},
+"se": {
+"pt": [
+"solicitac*"
+],
+"en": [
+"request*"
+]
+},
+"fim2": {
+"pt": "Isso é a minha inscrição ou é outra coisa?",
+"en": "Is this my sign-up or something else?"
 }
 },
 {
@@ -10977,6 +11744,18 @@
 "en": [
 "granted"
 ]
+},
+"se": {
+"pt": [
+"deferid*"
+],
+"en": [
+"grant*"
+]
+},
+"fim2": {
+"pt": "Aceitaram ou não aceitaram?",
+"en": "Did they accept it or not?"
 }
 },
 {
@@ -11146,6 +11925,18 @@
 "prior",
 "observe"
 ]
+},
+"se": {
+"pt": [
+"observ*"
+],
+"en": [
+"observ*"
+]
+},
+"fim2": {
+"pt": "Antes quanto? Uma hora? Um dia?",
+"en": "Before by how much? An hour? A day?"
 }
 },
 {
@@ -11363,6 +12154,18 @@
 "procedure",
 "undergo"
 ]
+},
+"se": {
+"pt": [
+"forca maior"
+],
+"en": [
+"force majeure"
+]
+},
+"fim2": {
+"pt": "Certo… e a cirurgia vai acontecer ou não?",
+"en": "Right… so is the surgery happening or not?"
 }
 },
 {
@@ -11455,6 +12258,18 @@
 "#16",
 "16/3"
 ]
+},
+"se": {
+"pt": [
+"adiad*"
+],
+"en": [
+"postponed"
+]
+},
+"fim2": {
+"pt": "Mudou para que dia?",
+"en": "What day is it now?"
 }
 },
 {
@@ -11542,6 +12357,20 @@
 "fast*",
 "eat* & until"
 ]
+},
+"se": {
+"pt": [
+"#22",
+"#10 noite"
+],
+"en": [
+"#10",
+"10pm"
+]
+},
+"fim2": {
+"pt": "E a comida dela? Tiro quando?",
+"en": "What about her food? When do I take it away?"
 }
 },
 {
@@ -11750,6 +12579,18 @@
 "tool*",
 "drill*"
 ]
+},
+"se": {
+"pt": [
+"equip*"
+],
+"en": [
+"equip*"
+]
+},
+"fim2": {
+"pt": "Aqui emprestam o quê, mesmo?",
+"en": "What is it they lend here, again?"
 }
 },
 {
@@ -11840,13 +12681,23 @@
 "#7",
 "sete",
 "uma semana",
-"#1 semana"
+"#1 semana",
+"#14",
+"quatorze",
+"catorze",
+"duas semanas",
+"2 semanas"
 ],
 "en": [
 "#7",
 "seven",
 "a week",
-"one week"
+"one week",
+"#14",
+"fourteen",
+"two weeks",
+"2 weeks",
+"fortnight"
 ]
 }
 },
@@ -13160,7 +14011,11 @@
 "#12 agosto",
 "12/8",
 "12/08",
-"devol* & dia #12"
+"devol* & dia #12",
+"#19 agosto",
+"19/8",
+"19/08",
+"devol* & dia #19"
 ],
 "en": [
 "#12 august",
@@ -13169,7 +14024,14 @@
 "#12 aug",
 "aug #12",
 "return* & !12th",
-"back & !12th"
+"back & !12th",
+"#19 august",
+"august #19",
+"19/8",
+"#19 aug",
+"aug #19",
+"return* & !19th",
+"back & !19th"
 ]
 }
 },
@@ -13370,6 +14232,18 @@
 "unavailability",
 "unforeseen"
 ]
+},
+"se": {
+"pt": [
+"operacion*"
+],
+"en": [
+"operational"
+]
+},
+"fim2": {
+"pt": "Bonito. Mas tem furadeira ou não tem?",
+"en": "Lovely. But is there a drill or not?"
 }
 },
 {

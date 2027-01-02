@@ -7,17 +7,25 @@ import { lerRascunho, guardarRascunho } from './rascunho.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { guia } from './mascote.js';
+import { falaDoParrot } from './falas.js';
+import { nomeLeitor } from './escrita.js';
+import { quadrinho } from './tela.js';
 import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25, BONUS = { marca: 15, desafio: 20 };
-const FALAS_OK = [
-  () => L('Isso. E você sabe dizer por quê, que é a parte que conta.', 'That\'s it. And you can say why, which is the part that counts.'),
-  () => L('Boa! Agora a Lia sabe o que fazer.', 'Nice! Now Lia knows what to do.'),
-  () => L('Leia em voz alta. Ficou parecido com alguém falando?', 'Read it out loud. Does it sound like someone talking?'),
-];
+
+const nivelNovo = nv => L(`Nível ${nv.n}: ${t(`nivelNome${nv.n}`)}!`, `Level ${nv.n}: ${t(`nivelNome${nv.n}`)}!`);
+/** A barra do nível no fim da missão e do projeto; quando sobe, o nome do nível aparece em festa. */
+export function barraNivel(nv, subiu) {
+  const xp = E.estado().xp || 0, barra = h('i'), frac = nv.prox ? Math.min(1, (xp - nv.atual) / (nv.prox - nv.atual)) : 1, falta = nv.prox ? L(`Faltam ${nv.prox - xp} XP para o nível ${nv.n + 1}`, `${nv.prox - xp} XP to level ${nv.n + 1}`) : L('Nível máximo', 'Top level');
+  barra.style.width = `${Math.max(3, frac * 100).toFixed(0)}%`;
+  return h('div', { class: `fim-nivel${subiu ? ' subiu' : ''}` }, h('p', { class: 'fn-nome' }, subiu ? nivelNovo(nv) : L(`Nível ${nv.n} · ${t(`nivelNome${nv.n}`)}`, `Level ${nv.n} · ${t(`nivelNome${nv.n}`)}`)), h('div', { class: 'regua', 'aria-hidden': 'true' }, barra), h('p', { class: 'small' }, falta));
+}
+// três quadros que fecham cada ato: o primeiro dia, a mudança e hoje
+const tirinhaDoAto = (ato, n) => h('section', { class: 'tirinha', 'aria-labelledby': 'tirinha-t' }, h('h2', { id: 'tirinha-t' }, L(`Fim do ato ${n}: ${tx(ato.nome)}`, `End of act ${n}: ${tx(ato.nome)}`)), h('div', { class: 'tirinha-qs' }, ato.tirinha.map(q => quadrinho(q))));
 
 export function telaMissao(C, raiz, id) {
   const mi = Object.hasOwn(C.missoes, id || '') && C.missoes[id];
@@ -26,7 +34,7 @@ export function telaMissao(C, raiz, id) {
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'], total = passos.length;
   let passo = Math.min(reg.passo || 0, total - 1), xpGanho = 0;
-  const retomou = passo > 0, ganhasAntes = idsGanhas(C, E.estado());
+  const xpAntes = E.estado().xp || 0, retomou = passo > 0, ganhasAntes = idsGanhas(C, E.estado());
   const F = abrirFoco(raiz, { fechar: `#/mundo/${mundo.numero}` });
   const G = guia(limpar, rico), dizer = G.dizer, reagir = G.reagir;
   const palavras = mi.termos?.length ? h('details', { class: 'palavras' }, h('summary', {}, t('termos')), h('dl', {}, mi.termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null;
@@ -61,7 +69,7 @@ export function telaMissao(C, raiz, id) {
     const gaveta = `${id}.${transf ? 'T' : indice}`, x = montarExercicio(ex.tipo === 'tira' ? { ...ex, rascunho: { ler: () => lerRascunho(gaveta), guardar: v => guardarRascunho(gaveta, v) } } : ex), lab = ['tira', 'montar', 'banca'].includes(ex.tipo);
     const retorno = h('div', { class: 'retorno', hidden: true });
     let pista = 0, pedidas = 0, demo = false, resolvido = false, certeza = null;
-    const n = ex.pistas.length;
+    const n = ex.pistas.length, leitor = ['tira', 'montar'].includes(ex.tipo) ? nomeLeitor(ex) : null;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
       [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); })), marcou = h('p', { class: 'cz-marcou', hidden: true });
     limpar(F.corpo).append(kicker(transf ? t('casoNovo') : null), rico(ex.enunciado, 'h1', { tabindex: '-1' }), transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
@@ -105,7 +113,7 @@ export function telaMissao(C, raiz, id) {
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         retorno.className = 'retorno ok';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica), r.extra || null);
-        dizer(FALAS_OK[((Number(indice) || 0) + (transf ? 2 : 0)) % 3]()); reagir('feliz'); som.certo();
+        dizer(falaDoParrot(true, leitor)); reagir('feliz'); som.certo();
         limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus({ preventScroll: true });
       } else {
@@ -113,8 +121,9 @@ export function telaMissao(C, raiz, id) {
         retorno.className = 'retorno nao';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')), certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
           r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, r.extra || null);
-        dizer(L('Meu balão amassou. Leia o motivo e tente outra versão: todo texto bom já foi ruim.', 'My balloon crumpled. Read the reason and try another version: every good text was once a bad one.')); reagir('preocupa'); som.erro();
+        dizer(falaDoParrot(false, leitor)); reagir('preocupa'); som.erro();
       }
+      if (r.ok && lab && !largo()) x.el.querySelector('.venceu .tq-4')?.append(h('button', { type: 'button', class: 'btn mini vazado tq-pq', onclick: () => { retorno.tabIndex = -1; retorno.focus({ preventScroll: true }); retorno.scrollIntoView({ block: 'start' }); } }, L('Por que funciona?', 'Why does it work?'), h('span', { 'aria-hidden': 'true' }, ' ▼')));
       if (!r.ok && r.alvo && !largo()) r.alvo.scrollIntoView({ block: 'center' }); else mostrar(r.ok && lab && x.el.querySelector('.venceu .tq-4') || retorno);
       anunciar(retorno.innerText);
     }
@@ -133,23 +142,27 @@ export function telaMissao(C, raiz, id) {
     const d = dominio(C, id), bonus = primeira ? [d === 3 && [BONUS.marca, L('marca máxima', 'top mark')], mi.desafio && [BONUS.desafio, L('desafio', 'challenge')]].filter(Boolean) : [];
     if (primeira) { const g = XP_MISSAO + bonus.reduce((s, [v]) => s + v, 0); xpGanho += g; E.ganharXp(g); }
     ev('licao_fim', { licao: id });
+    const nv = E.nivel(), subiu = xpGanho > 0 && nv.n > E.nivel(xpAntes).n;
     F.progresso(1, { atual: total, total, fim: true }); som.fim();
     setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim')) vozDoBicho(); }, 2100); // depois da música, o bicho comemora
+    const r0 = E.missao(id), soNova = d < 3 && r0.transf?.demo && mi.etapas.every((_, i) => r0.etapas[i] && !r0.etapas[i].demo), atoPronto = C.mundos.filter(m => m.ato === mundo.ato).every(m => m.missoes.every(x => E.estado().missoes[x]?.concluida));
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const prox = C.ordem[C.ordem.indexOf(id) + 1], feitas = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
     const pronto = feitas === mundo.missoes.length, falta = mundo.missoes.length - feitas;
+    if (primeira && pronto) guardarRascunho('impresso', String(mundo.numero));
     const quem = mi.quem === 'parrot' ? ['lia', 'tatu'][mundo.numero % 2] : mi.quem;
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('figure', { class: 'fim-cena', 'aria-hidden': 'true' }, cena(mundo.numero, pronto ? 'pronto' : 'traco'), bicho(quem, 'fim-bicho'), h('span', { class: 'pingos' }, [...'PARROTCOPY'].map(x => h('i', {}, x)))),
-      kicker(), h('h1', { tabindex: '-1', class: 'letreiro' }, pronto ? L(`${nomeMundo(mundo.numero)}: impresso!`, `${nomeMundo(mundo.numero)}: printed!`) : t('fimTitulo')),
-      h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.'), bonus.map(([v, r]) => h('small', {}, L(` ${r}: +${v}`, ` ${r}: +${v}`)))), avisoNovas(novas),
+      kicker(), h('h1', { tabindex: '-1', class: 'letreiro' }, pronto ? L(`Quadro impresso: ${nomeMundo(mundo.numero)}`, `Panel printed: ${nomeMundo(mundo.numero)}`) : t('fimTitulo')),
+      h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.'), bonus.map(([v, r]) => h('small', {}, L(` ${r}: +${v}`, ` ${r}: +${v}`)))), xpGanho ? barraNivel(nv, subiu) : null, avisoNovas(novas),
       h('p', {}, pronto ? L('As três missões estão feitas, e o quadro ganhou cor.', 'All three missions are done, and the panel is now in colour.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para este quadro ganhar cor. Por enquanto ele está só no nanquim.`, `${falta} more mission${falta > 1 ? 's' : ''} until this panel gets its colours. For now it is just ink.`)),
-      h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
+      h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, soNova ? L('Você fez as etapas sem abrir o raciocínio; faltou só a situação nova. Refaça sem ele e a marca sobe.', 'You did the steps without opening the worked example; only the new situation needed it. Redo it without and the mark goes up.') : t(`nivelExp${d}`))),
+      primeira && atoPronto ? tirinhaDoAto(C.atos[mundo.ato - 1], mundo.ato) : null));
     if (palavras) palavras.open = false;
     dizer(prox ? L(`A próxima: “${tx(C.missoes[prox].titulo)}”`, `Up next: “${tx(C.missoes[prox].titulo)}”`) : L('Os dez quadros estão coloridos. Falta a edição especial!', 'All ten panels are in colour. Only the special edition is left!')); reagir('feliz');
     limpar(F.botoes).append(botao(t('paraEstante'), 'vazado', () => { location.hash = '#/'; }),
       prox ? botao(t('proxima'), 'tinta', () => { location.hash = `#/missao/${prox}`; }) : C.projeto ? botao(t('projeto'), 'tinta', () => { location.hash = '#/projeto'; }) : null);
-    focarTitulo(); anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''}`);
+    focarTitulo(); anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''}${subiu ? ` ${nivelNovo(nv)}` : ''}`);
   }
   ir(passo);
 }

@@ -100,7 +100,7 @@ const TIPOS = {
         const r = h('input', { type: 'radio', name: nome, id, value: c.id, class: 'visualmente-oculto' });
         return { r, lab: h('label', { class: 'gaveta-op', for: id }, r, h('span', {}, nomeGrupo(c))) };
       });
-      const fs = h('fieldset', { class: `item-cl${radios.length > 3 ? ' muitas' : ''}` }, h('legend', {}, rico(it.texto, 'span')), h('div', { class: 'gavetas-op' }, radios.map(x => x.lab)));
+      const fs = h('fieldset', { class: `item-cl${radios.length > 3 ? ' muitas' : ''}${ex.categorias.reduce((s, c) => s + nomeGrupo(c).length, 0) > 48 ? ' largas' : ''}` }, h('legend', {}, rico(it.texto, 'span')), h('div', { class: 'gavetas-op' }, radios.map(x => x.lab)));
       return { fs, radios, it };
     });
     return {
@@ -118,6 +118,8 @@ const TIPOS = {
         });
         if (!erradas.length) return { ok: true };
         const nomes = erradas.map(g => `“${tx(g.it.texto).replace(/\*/g, '')}”`).join(erradas.length > 2 ? '; ' : L(' e ', ' and '));
+        const porques = h('ul', { class: 'pendencias' }, erradas.map(g => h('li', {}, h('b', {}, `${tx(g.it.texto).replace(/\*/g, '')}: `), rico(g.it.porque, 'span'), '.')));
+        if (erradas.every(g => g.it.porque)) return { ok: false, quase: erradas.length === 1, alvo: erradas[0].fs, msg: L(erradas.length > 1 ? `${erradas.length} itens pedem outra olhada (marcados com ✕):` : 'Só um item pede outra olhada (marcado com ✕):', erradas.length > 1 ? `${erradas.length} items need another look (marked with ✕):` : 'Just one item needs another look (marked with ✕):'), extra: porques, detalhe: `erradas ${erradas.length}` };
         return { ok: false, quase: erradas.length === 1, alvo: erradas[0].fs, msg: L(`${erradas.length > 1 ? `${erradas.length} itens estão com a classificação errada` : 'Um item está com a classificação errada'} (marcado${erradas.length > 1 ? 's' : ''} com ✕): ${nomes}.`, `${erradas.length > 1 ? `${erradas.length} items are` : 'One item is'} in the wrong group (marked with ✕): ${nomes}.`), detalhe: `erradas ${erradas.length}` };
       },
       travar() { grupos.forEach(g => { g.fs.classList.remove('errado'); g.fs.querySelector('.cl-aviso')?.remove(); g.radios.forEach(x => { x.r.disabled = true; }); }); },
@@ -162,7 +164,8 @@ const TIPOS = {
         const fora = ordem.filter((x, i) => x !== i).length;
         if (!fora) return { ok: true };
         const primeira = ordem.findIndex((x, i) => x !== i);
-        return { ok: false, quase: fora === 2, msg: L(primeira ? `${fora} partes estão fora do lugar. Até a posição ${primeira} está certo; reveja a partir da ${primeira + 1}.` : `${fora} partes estão fora do lugar. A primeira não é esta: o que a pessoa precisa saber antes de tudo?`, primeira ? `${fora} parts are out of place. It's right up to position ${primeira}; look again from ${primeira + 1}.` : `${fora} parts are out of place. The first one isn't this: what does the person need to know before anything else?`), detalhe: `fora ${fora}` };
+        const pq = ex.porques && tx(ex.porques[primeira]);
+        return { ok: false, quase: fora === 2, extra: pq ? h('p', {}, h('b', {}, L(`Pista para a posição ${primeira + 1}: `, `Clue for position ${primeira + 1}: `)), `${pq}.`) : null, msg: L(primeira ? `${fora} partes estão fora do lugar. Até a posição ${primeira} está certo; reveja a partir da ${primeira + 1}.` : `${fora} partes estão fora do lugar. A primeira não é esta: o que a pessoa precisa saber antes de tudo?`, primeira ? `${fora} parts are out of place. It's right up to position ${primeira}; look again from ${primeira + 1}.` : `${fora} parts are out of place. The first one isn't this: what does the person need to know before anything else?`), detalhe: `fora ${fora}` };
       },
       travar() { travado = true; pintar(); },
     };

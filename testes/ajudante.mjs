@@ -84,6 +84,14 @@ export async function registrarPasso(p, k, certo = true) {
   await responder(p, d.lab, certo);
   await botao(p, /Registrar|Save this step/).click();
   await p.waitForFunction(t => document.querySelector('.parecer') || document.querySelector('.foco-corpo .kicker')?.textContent !== t, antes, { timeout: 8000 });
+  if (d.lab.tipo === 'achar') await trocarRegra(p);
+}
+// depois da notícia do passo 6, os textos da pessoa com o prazo antigo voltam para a prancheta
+export async function trocarRegra(p) {
+  if (!await p.locator('#pj-r0').count()) return false;
+  for (const a of await p.locator('.foco-corpo textarea').all()) await a.fill('É grátis, por 14 dias, para quem mora no bairro. Devolva até 19 de agosto.');
+  await botao(p, 'Trocar a regra').click(); await p.locator('#pj-r0').waitFor({ state: 'detached' });
+  return true;
 }
 export async function fazerProjeto(p, base) {
   await p.goto(`${base}#/projeto`);

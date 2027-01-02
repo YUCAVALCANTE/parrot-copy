@@ -9,6 +9,9 @@ import { guia } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 
+// a certa não pode cair sempre na mesma letra: as opções giram a cada vez
+function embaralhar(ex) { if (!ex.opcoes) return ex; const o = [...ex.opcoes]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return { ...ex, opcoes: o }; }
+
 export function telaDiagnostico(C, raiz, ato) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o teste', 'Close the test') });
   const vivo = guia(limpar, rico), dizer = vivo.dizer;
@@ -27,8 +30,8 @@ export function telaDiagnostico(C, raiz, ato) {
   const mundos = C.mundos.filter(m => m.ato === ato);
   const ids = mundos.flatMap(m => m.missoes);
   // quatro perguntas espalhadas pelo ato: uma de cada mundo, alternando a missão, e a quarta volta ao primeiro mundo
-  const fila = [0, 1, 2, 3].map(k => mundos[k % mundos.length].missoes[(k + Math.floor(k / mundos.length)) % 2]).map(id => ({ id, ex: C.missoes[id].revisao[0] }));
-  let i = 0, certas = 0;
+  const fila = [0, 1, 2, 3].map(k => mundos[k % mundos.length].missoes[k % 2 ^ (k >= mundos.length && !(mundos.length % 2) ? 1 : 0)]).map(id => ({ id, ex: embaralhar(C.missoes[id].revisao[0]) }));
+  let i = 0, certas = 0; const erradas = [];
   function mostrar() {
     F.progresso(i / fila.length);
     const it = fila[i], x = montarExercicio(it.ex);
@@ -37,7 +40,7 @@ export function telaDiagnostico(C, raiz, ato) {
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn tinta', onclick: async () => {
       const r = await x.conferir();
       if (r.vazio) { anunciar(r.vazio); dizer(r.vazio); return; }
-      if (r.ok) certas++;
+      if (r.ok) certas++; else erradas.push(it);
       i++; i < fila.length ? mostrar() : fim();
     } }, t('seguir')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
@@ -51,7 +54,8 @@ export function telaDiagnostico(C, raiz, ato) {
     passou ? (som.fim(), vivo.reagir('feliz')) : vivo.reagir('preocupa');
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })}`), h('h1', { tabindex: '-1' }, L(`${certas} de 4 certas`, `${certas} of 4 right`)),
       h('p', { class: 'sub' }, passou ? L('As missões desta parte estão abertas. Vá direto ao que parecer novo.', 'This part\'s missions are open. Go straight to whatever looks new.')
-        : L('Melhor fazer as missões desta parte na ordem; elas são curtas no começo.', 'Better to play this part\'s missions in order; they start short.')));
+        : L('Melhor fazer as missões desta parte na ordem; elas são curtas no começo.', 'Better to play this part\'s missions in order; they start short.')),
+      erradas.length ? h('section', { class: 'diag-erradas' }, h('h2', {}, L('O que escapou', 'What slipped by')), h('ul', {}, erradas.map(({ id, ex }) => h('li', {}, rico(ex.enunciado, 'p', { class: 'de-q' }), h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), rico(ex.opcoes.find(o => o.certa).texto, 'span')), rico(ex.explica, 'p'), h('p', { class: 'small' }, L('Quem ensina isto: ', 'Taught in: '), h('b', {}, tx(C.missoes[id].titulo)), ` · ${nomeMundo(C.missoes[id].mundo)}`))))) : null);
     dizer(passou ? L('Pode pular o que já sabe.', 'Skip what you already know.') : L('Sem problema. Vamos juntos.', 'No problem. We\'ll go together.'));
     limpar(F.botoes).append(h('a', { class: 'btn tinta', href: '#/' }, t('paraEstante')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }

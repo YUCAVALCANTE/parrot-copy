@@ -42,6 +42,7 @@ MAIS = {
    "nao2": (["so esper*", "basta esperar", "espere & mensagem", "nao faca", "nao peca", "duas reservas", "reservar & duas"], ["twice", "just wait", "please wait", "double book*", "do not reserve", "dont reserve", "please dont"])},
  "projeto.8": {"pq": (["outro jeito", "diferente*", "leit*", "le* & errado"], ["different*", "elsewhere", "read & other", "other places", "two ways", "abroad"])},
 }
+AJUSTE_EX = {"m05c.3": {"contra": (["valem", "vale", "pode*", "tambem", "opciona*", "nao +precisa"], ["fine", "ok", "allowed", "can", "welcome", "optional", "no +need"])}}
 # terceira leva: 121 respostas novas do QA
 for _o, _rs in {
  "m01a.1": {"acao": (["assin*", "fal* & porteir*"], ["sign", "ask"])},
@@ -54,9 +55,12 @@ for _o, _rs in {
  "m07a.2": {"como": (["quando passar", "quando vier", "quando puder"], ["next time", "whenever"])},
  "m07b.2": {"fim": (["adeus", "despedida"], ["goodbye"]), "mot": (["menos gente", "pouco uso", "menos passageir*"], ["fewer", "not many", "hardly used"])},
  "m07c.2": {"f": (["pedir & barraca", "quero & barraca", "ter & barraca"], ["start selling", "get & stall", "ask & stall"])},
- "m07c.4": {"queda": (["de +#900 para #300", "de +#900 & para +#300", "#900 & foram #300"], ["from +#900"])},
+ "m07c.4": {"visitas": (["recebeu & pessoas", "foram & pessoas"], ["people came", "people & museum", "people went"]), "queda": (["de +#900 para #300", "de +#900 & para +#300", "#900 & foram #300"], ["from +#900"])},
  "m09a.2": {"quem": (["a gente", "voce", "eu"], ["somebody", "no one", "you", "we"])},
  "m10b.2": {"ja": (["chegou", "esta com a gente", "temos sua"], ["we got your", "is in", "we have it", "nothing else to do"])},
+ "m08a.2": {"parar": (["centavo*"], ["penny", "pence"])},
+ "projeto.1": {"sete": (["#14", "quatorze", "catorze", "duas semanas", "2 semanas"], ["#14", "fourteen", "two weeks", "2 weeks", "fortnight"])},
+ "projeto.5": {"dev": (["#19 agosto", "19/8", "19/08", "devol* & dia #19"], ["#19 august", "august #19", "19/8", "#19 aug", "aug #19", "return* & !19th", "back & !19th"])},
  "m10c.2": {"mud": (["ficou para", "fica para", "sera na terca", "foi para"], ["new day", "is on tuesday", "will be on tuesday"])},
 }.items():
     for _r, (_p, _e) in _rs.items():
@@ -73,6 +77,7 @@ AJUSTE = {
 }
 # frases que dizem o contrário da notícia: exercício: [(id, tipo de erro, português, inglês, mensagem pt, mensagem en)]
 CONTRA = {
+ "m05c.3": [("contra", "inventa", ["maiuscula*", "simbolo*", "caracter* +especia*", "letra* +e +numero*", "com +numero*", "ao +menos +um +numero", "pelo +menos +um +numero"], ["capital*", "uppercase", "special +character*", "letters +and +numbers", "one +number", "a +number", "a +symbol", "one +symbol"], "Essa exigência não existe. A regra são só 8 caracteres ou mais, e você acabou de inventar um erro novo.", "That requirement doesn't exist. The only rule is 8 characters or more, and you've just invented a new error.")],
  "m01c.2": [("contra", "inventa", ["nao +para +mais +na +rua", "nao +para +na +rua", "nao +passa +na +rua", "nao +passa +mais +na +rua"], ["not +stop +on +flores", "longer +stops +on +flores", "not +stop +at +flores", "longer +stops +at +flores"], "O 12 para, sim, na rua das Flores. O aviso está dizendo o contrário.", "The 12 does stop on Flores Street. The notice says the opposite.")],
  "m05a.2": [("contra", "inventa", ["cpf +tem +10"], ["number +has +8", "number +is +8"], "Parece que o certo são 10 números. Diga quantos o CPF tem, ou que falta um.", "It sounds as if 8 is the right length. Say how many it should have, or that one is missing.")],
  "projeto.3": [("contra", "inventa", ["pelo +menos +#2", "pelo +menos +duas", "no +minimo +#2", "no +minimo +duas"], ["at +least +#2", "at +least +two"], "Duas é o máximo, não o mínimo.", "Two is the maximum, not the minimum.")],
@@ -95,6 +100,7 @@ def aplicar(onde, regras, fim):
     for cid, erro, pt, en, mpt, men in CONTRA.get(onde, []):
         regras.insert(0, {**{k: v for k, v in fim.items()}, "id": cid, "tipo": "evita", "p": {"pt": pt, "en": en}, "erro": erro, "msg": {"pt": mpt, "en": men}})
     R = {r["id"]: r for r in regras}
+    for rid, (pt, en) in AJUSTE_EX.get(onde, {}).items(): R[rid]["ex"] = {"pt": pt, "en": en}
     for rid, (pt, en) in MAIS.get(onde, {}).items():
         assert R[rid]["tipo"] == "quer", (onde, rid)
         R[rid]["p"] = {l: [*R[rid]["p"][l], *[x for x in novos if x not in R[rid]["p"][l]]] for l, novos in (("pt", pt), ("en", en))}

@@ -7,7 +7,8 @@ import * as E from './estado.js';
 
 export function baixar(nome, conteudo, tipo = 'text/markdown;charset=utf-8') {
   const b = conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: tipo }), a = h('a', { href: URL.createObjectURL(b), download: nome });
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); E.ajustar('oficina', 1);
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); const primeira = !E.estado().ajustes.oficina; E.ajustar('oficina', 1);
+  if (primeira) document.dispatchEvent(new CustomEvent('selo-novo', { detail: 'oficina' }));
 }
 const limpo = s => String(s ?? '').trim();
 export const md = s => limpo(s).replace(/([\\`*_[\]<>#|])/g, '\\$1').replace(/\n+/g, ' '); // o texto da pessoa não vira formatação por acidente

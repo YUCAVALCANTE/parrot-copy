@@ -7,7 +7,7 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, rico } from './ui.js';
 import { montarTela, quadrinho } from './tela.js';
-import { pendentes, achado } from './checador.js';
+import { pendentes, achado, casa } from './checador.js';
 import { medir } from './regua.js';
 
 let serie = 0;
@@ -24,7 +24,7 @@ export function regua(termos) {
     if (max && m.caracteres > max) av.push(L(`passou ${m.caracteres - max} do espaço da tela`, `${m.caracteres - max} over the space on screen`));
     if (m.longa > 20) av.push(L(`uma frase tem ${m.longa} palavras`, `one sentence has ${m.longa} words`));
     m.dificeis.slice(0, 2).forEach(d => av.push(L(`“${d.p}” pode virar “${d.v}”`, `“${d.p}” could be “${d.v}”`)));
-    m.termos.slice(0, 1).forEach(d => av.push(L(`“${d.usado}” tem outro nome nas outras telas: “${d.certo}”`, `“${d.usado}” goes by another name on other screens: “${d.certo}”`)));
+    m.termos.filter(d => !m.dificeis.slice(0, 2).some(x => x.p === d.usado)).slice(0, 1).forEach(d => av.push(L(`“${d.usado}” tem outro nome nas outras telas: “${d.certo}”`, `“${d.usado}” goes by another name on other screens: “${d.certo}”`)));
     el.replaceChildren(h('b', {}, `${m.caracteres}${max ? `/${max}` : ''}`), ` ${L('caracteres', 'characters')} · ${m.palavras} ${m.palavras === 1 ? L('palavra', 'word') : L('palavras', 'words')}`, av.length ? h('span', { class: 'rg-av' }, ` ${av.join('; ')}.`) : '');
     return m;
   } };
@@ -49,21 +49,33 @@ const REAGE = {
   tom: [['Nossa. É assim que vocês falam comigo?', 'Wow. Is that how you talk to me?'], ['Eu só queria uma resposta, não isso.', 'I only wanted an answer, not that.'], ['Perdi a vontade de continuar.', 'I don\'t feel like going on.']],
   inventa: [['Disseram que era certo. E não era!', 'They said it was certain. And it wasn\'t!'], ['Confiei nisso e perdi a viagem.', 'I trusted that and wasted a trip.'], ['De onde tiraram essa certeza?', 'Where did they get that certainty from?']],
 };
+// a fala da regra cita o texto original: se a palavra já saiu do campo, entra a outra fala. “$x” procura o trecho letra por letra
+export function falaDe(r, valores, l = getLang()) {
+  if (!r?.se) return r?.fim;
+  const txt = (r.onde ? [].concat(r.onde) : Object.keys(valores)).map(c => valores[c] ?? '').join(' \n ');
+  return r.se[l].some(p => (p[0] === '$' ? txt.includes(p.slice(1)) : casa(txt, p, { exata: true }))) ? r.fim : r.fim2;
+}
+// o quadrinho do fim: quem leu, no lugar da história, com a cara e a fala que o texto provocou
+export function quadroFinal(ex, tipo, falaTx, vez = 0) {
+  const leitor = ex.leitor || 'lia', cena = ex.cena, [raios, humor] = FINAL[tipo] || FINAL.falta, fundo = tipo === 'ok' && cena?.depois ? cena.depois : cena?.fundo && !/^raios/.test(cena.fundo) ? cena.fundo : raios;
+  const quem = tipo === 'ok' && ex.sobrio && leitor === 'lia' ? 'lia-sobria-1' : `${leitor}-${ROSTO[leitor][humor]}-${vez % 3 + 1}`; // notícia ruim bem dada: a pessoa entende e segue, sem festa
+  return quadrinho({ fundo, final: true, quem: [quem], falas: [{ de: NOME[leitor], t: falaTx || L(...(REAGE[tipo] || REAGE.falta)[vez % 3]), modo: MODO[tipo] || 'treme' }] });
+}
+export const nomeLeitor = ex => NOME[ex?.leitor || 'lia'];
 // o final acontece no lugar da história, e a pose muda a cada tentativa
-export function painelFinal(leitor = 'lia', cena = null, pose = 0) {
-  let vez = pose;
-  const el = h('div', { class: 'final espera' }, h('p', { class: 'final-pergunta' }, h('b', { 'aria-hidden': 'true' }, '?'), L('O final depende do seu texto.', 'The ending depends on your text.')));
+export function painelFinal(ex) {
+  let vez = ex.pose || 0;
+  const el = h('div', { class: 'final espera' }, h('p', { class: 'final-pergunta' }, h('b', { 'aria-hidden': 'true' }, '?'), ex.depois ? L('A cidade lê no fim.', 'The city reads it at the end.') : L('O final depende do seu texto.', 'The ending depends on your text.')));
   return { el, mostrar(tipo, falaTx) {
-    const [raios, humor] = FINAL[tipo] || FINAL.falta, fundo = tipo === 'ok' && cena?.depois ? cena.depois : cena?.fundo && !/^raios/.test(cena.fundo) ? cena.fundo : raios;
     vira(el, `final ${tipo}`); el.closest('.tira')?.classList.toggle('venceu', tipo === 'ok'); vez = (vez + 1) % 3;
-    el.replaceChildren(quadrinho({ fundo, final: true, quem: [`${leitor}-${ROSTO[leitor][humor]}-${vez + 1}`], falas: [{ de: NOME[leitor], t: falaTx || L(...(REAGE[tipo] || REAGE.falta)[vez]), modo: MODO[tipo] || 'treme' }] }));
+    el.replaceChildren(quadroFinal(ex, tipo, falaTx, vez));
   } };
 }
 const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label': `${L('Quadro', 'Panel')} ${n}: ${tit}` }, h('p', { class: 'tq-n' }, h('b', {}, String(n)), ' ', tit), ...k);
 
 // ---------- tira ----------
 export function tira(ex) {
-  const fim = painelFinal(ex.leitor, ex.cena, ex.pose), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
+  const fim = painelFinal(ex), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
   let vezes = ex.segunda ? 1 : 0, travado = false; const confirmadas = new Set();
   const tela = montarTela(ex.tela), previas = (ex.previas || []).map(p => ({ p, el: h('span', {}) }));
   const pinta = () => { const x = v(); tela.atualizar(x); previas.forEach(({ p, el }) => { let s = x[p.campo] || ''; for (const [k, w] of Object.entries(p.vars || {})) s = s.replaceAll(`{${k}}`, tx(w)); el.textContent = s || '—'; }); guarda?.(x); };
@@ -87,7 +99,7 @@ export function tira(ex) {
         return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)), valores: x };
       }
       const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer' || p.tipo === 'evita');
-      fim.mostrar(r.erro, r.fim);
+      fim.mostrar(r.erro, falaDe(r, x, l));
       const lista = h('ul', { class: 'pendencias' }, juntar(pend, p => p.tipo === 'evita' && achado(p, x, l)));
       const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já resolve isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already handles this, you have the last word.')),
         h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
@@ -101,7 +113,7 @@ const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'r
 
 // ---------- montar ----------
 export function montar(ex) {
-  const fim = painelFinal(ex.leitor, ex.cena, ex.pose), sel = {}, tela = montarTela(ex.tela);
+  const fim = painelFinal(ex), sel = {}, tela = montarTela(ex.tela);
   const grupos = ex.partes.map(p => {
     const nome = novoId('mt');
     return h('fieldset', { class: 'mt-parte' }, h('legend', {}, tx(p.rot)), p.ops.map((o, i) => { const id = novoId('mo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', id, name: nome, value: String(i), onchange: () => { sel[p.id] = i; pinta(); } }), h('span', {}, tx(o.t))); }));
@@ -148,7 +160,7 @@ export function achar(ex) {
   const nome = novoId('ac'), varios = ex.tela.partes.filter(p => p.alvo).length > 1, caixas = [];
   const tela = montarTela(ex.tela, { parte(el, p, i) { if (p.fixo) return el; const id = novoId('ap'), inp = h('input', { type: varios ? 'checkbox' : 'radio', name: nome, id, class: 'visualmente-oculto' }); caixas.push({ inp, p, i }); const lab = h('label', { class: 'ac-p', for: id }, inp, el, h('span', { class: 'ac-m', 'aria-hidden': 'true' })); return lab; } });
   tela.el.addEventListener('change', () => caixas.forEach(c => c.inp.parentElement.classList.remove('certa', 'errada')));
-  return { el: h('div', { class: 'achar' }, h('p', { class: 'instrucao' }, varios ? L('Toque em todas as partes da tela que têm o problema.', 'Tap every part of the screen with the problem.') : L('Toque na parte da tela que causa o problema.', 'Tap the part of the screen that causes the problem.')), h('div', { class: 'ac-cena' }, ex.cena ? quadrinho(ex.cena) : null, tela.el)), focar: () => caixas[0].inp,
+  return { el: h('div', { class: 'achar' }, h('p', { class: 'instrucao' }, ex.instrucao ? tx(ex.instrucao) : varios ? L('Toque em todas as partes da tela que têm o problema.', 'Tap every part of the screen with the problem.') : L('Toque na parte da tela que causa o problema.', 'Tap the part of the screen that causes the problem.')), h('div', { class: 'ac-cena' }, ex.cena ? quadrinho(ex.cena) : null, tela.el)), focar: () => caixas[0].inp,
     conferir() {
       const m = caixas.filter(c => c.inp.checked);
       if (!m.length) return { vazio: L('Toque em uma parte da tela antes de verificar.', 'Tap a part of the screen before checking.') };

@@ -77,9 +77,12 @@ ok(await p.locator('.regra-mundo').count() === 10, 'guia com as regras dos 10 mu
 
 // projeto final e certificado
 await fazerProjeto(p, BASE);
-ok(/está na rua/.test(await p.locator('.foco-corpo h1').textContent()) && /100 de 100/.test(await p.locator('.fim-xp').textContent()), 'projeto final aprovado com 100');
-// a regra mudou de 7 para 14 dias: os textos da própria pessoa também precisam mudar
-await botao(p, 'Ver a minha edição').click(); ok(await p.locator('.foco-corpo textarea').count() >= 1, 'antes de fechar, pede para atualizar o prazo antigo');
+ok(/está na rua/.test(await p.locator('.foco-corpo h1').textContent()) && /100 de 100/.test(await p.locator('.fim-xp').first().textContent()), 'projeto final aprovado com 100');
+ok(await p.locator('.par-cena .qd-fala').count() === 8 && await p.locator('.pj-festa').count() === 1, 'no parecer, a cidade lê cada texto, e a vitória tem festa');
+ok((await p.evaluate(k => JSON.parse(localStorage.getItem(k)).xp, CHAVE)) >= 2200, 'o projeto soma XP e o último nível fica ao alcance');
+// a regra mudou de 7 para 14 dias: se um texto antigo escapou, o fecho ainda pede a troca
+await p.evaluate(() => { const k = 'parrot-copy:rascunho', r = JSON.parse(localStorage.getItem(k)); r.edicao.t[0].b = 'É grátis, por 7 dias, para quem mora no bairro.'; localStorage.setItem(k, JSON.stringify(r)); });
+await botao(p, 'Ver a minha edição').click(); ok(await p.locator('.foco-corpo textarea').count() === 1, 'antes de fechar, pede para atualizar o prazo antigo');
 await botao(p, 'Fechar a edição').click(); ok(await p.locator('.retorno.nao').isVisible(), 'não fecha com a regra antiga');
 for (const a of await p.locator('.foco-corpo textarea').all()) await a.fill('É grátis, por 14 dias, para quem mora no bairro. Devolva até 19 de agosto.');
 await botao(p, 'Fechar a edição').click(); await p.locator('.edicao').waitFor(); ok(await p.locator('.ed-quadro').count() === 7 && /por 14 dias/.test(await p.locator('.edicao').textContent()), 'a edição mostra as sete telas, antes e depois');
@@ -125,9 +128,9 @@ const q = await ctx2.newPage(); p.setDefaultTimeout(6000);
 q.on('pageerror', e => erros.push(e.message));
 await q.goto(`${BASE}#/diagnostico/2`);
 const ato2 = C.mundos.filter(m => m.ato === 2);
-for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[(k + Math.floor(k / ato2.length)) % 2])) {
+for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[k % 2 ^ (k >= ato2.length && !(ato2.length % 2) ? 1 : 0)])) {
   const ex = C.missoes[id].revisao[0];
-  await q.locator('.foco-corpo .fichas label').nth(ex.opcoes.findIndex(o => o.certa)).click();
+  await q.locator('.foco-corpo .fichas label').filter({ hasText: ex.opcoes.find(o => o.certa).texto.pt.replace(/\*/g, '') }).click();
   await q.locator('.piso-botoes:not([data-novo]) .btn').click();
 }
 await q.goto(BASE);

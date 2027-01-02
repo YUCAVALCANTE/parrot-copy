@@ -6,6 +6,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from conteudo import ATOS, MUNDOS
 import variacoes
+import reacoes
 RAIZ = AQUI.parent
 SITE = json.loads((RAIZ / "conteudo" / "site.json").read_text(encoding="utf-8"))
 missoes = []
@@ -28,6 +29,7 @@ def separa(onde, e):
     global vez
     if e["tipo"] in ("tira", "montar"): e["pose"] = vez % 3; vez += 1  # a pose do final muda de um exercício para o outro
     if e.get("regras"): variacoes.aplicar(onde, e["regras"], {})
+    reacoes.aplicar(onde, e)
     t = e.pop("_teste", None)
     if t: escrita.append({"onde": onde, "regras": e["regras"], "campos": [c["id"] for c in e["campos"]], "ini": {c["id"]: c["ini"] for c in e["campos"]}, **t})
 for m in missoes:
@@ -35,7 +37,9 @@ for m in missoes:
 if PROJETO:
     for k, d in enumerate(PROJETO["decisoes"]):
         if d.get("lab"): separa(f"projeto.{k + 1}", d["lab"])
-dados = {"versao": 1, "atos": ATOS, "mundos": mundos, "ordem": [x for mu in mundos for x in mu["missoes"]], "missoes": {m["id"]: m for m in missoes}}
+reacoes.conferir()
+atos = [{**a, "tirinha": [{"fundo": f, "quem": [q], "final": True, "legenda": l, "falas": [{"de": {"lia": "Lia", "tatu": "Seu Protocolo", "garca": "Dona Vírgula"}[q.split("-")[0]], "t": t}]} for f, q, l, t in reacoes.TIRINHA[i]]} for i, a in enumerate(ATOS)]
+dados = {"versao": 1, "atos": atos, "mundos": mundos, "ordem": [x for mu in mundos for x in mu["missoes"]], "missoes": {m["id"]: m for m in missoes}}
 if PROJETO: dados["projeto"] = PROJETO
 elif "--rascunho" in sys.argv: dados["projeto"] = {"id": "projeto-final", "titulo": {"pt": "Edição especial", "en": "Special edition"}, "minimo": 75, "decisoes": []}
 saidas = {RAIZ / "conteudo/jogo.json": json.dumps(dados, ensure_ascii=False, separators=(",", ":")), RAIZ / "testes/escrita.json": json.dumps(escrita, ensure_ascii=False, indent=0)}

@@ -33,7 +33,7 @@ export function montarTela(tela, { valores = {}, parte: envolve } = {}) {
     }
   };
   const corpo = h('div', { class: 'tl-corpo' }, tela.partes.map((p, i) => { const el = um(p); return envolve ? envolve(el, p, i) : el; }));
-  const el = h('div', { class: `celular${tela.modal ? ' com-modal' : ''}`, role: 'group', 'aria-label': L(`Tela do celular: ${tx(tela.app)}`, `Phone screen: ${tx(tela.app)}`) }, h('p', { class: 'tl-app' }, tx(tela.app)), corpo);
+  const el = h('div', { class: `celular${tela.modal ? ' com-modal' : ''}`, role: 'group', 'aria-label': L(`Tela do celular: ${tx(tela.app)}`, `Phone screen: ${tx(tela.app)}`) }, h('p', { class: 'tl-st', 'aria-hidden': 'true' }, '9:41', h('i', {})), h('p', { class: 'tl-app' }, tx(tela.app)), corpo);
   const atualizar = v => pontas.forEach(f => f(v));
   atualizar(valores);
   return { el, atualizar };
@@ -42,5 +42,5 @@ export function montarTela(tela, { valores = {}, parte: envolve } = {}) {
 // q = { fundo, quem: ['lia-neutra', ...], legenda, falas: [{ de, t }], alt }
 export const quadrinho = (q, ...dentro) => h('figure', { class: `quadrinho${q.grande ? ' grande' : ''}`, 'data-fundo': q.fundo }, h('img', { class: 'qd-fundo', src: `img/fundos/${q.fundo}.webp`, alt: '', width: 900, height: 560 }),
   q.legenda ? h('figcaption', { class: 'qd-leg' }, tx(q.legenda)) : null,
-  (q.falas || []).map(f => h('p', { class: `qd-fala${f.grito ? ' grito' : ''}${f.lado === 'd' ? ' direita' : ''}` }, h('span', { class: 'visualmente-oculto' }, `${tx(f.de)}: `), tx(f.t))),
-  dentro, q.quem?.length ? h('div', { class: 'qd-gente', 'aria-hidden': 'true' }, q.quem.map(b => h('img', { class: `qd-b qd-${b.split('-')[0]}`, src: `img/bichos/${b}.webp`, alt: '', width: b.startsWith('parrot') ? 420 : b.startsWith('tatu') ? 340 : 320, height: b.startsWith('parrot') || b.startsWith('garca') ? 520 : 440 }))) : null);
+  (q.falas || []).map(f => h('p', { class: `qd-fala${f.modo ? ` ${f.modo}` : f.grito ? ' grito' : ''}${f.lado === 'd' ? ' direita' : ''}` }, h('span', { class: 'visualmente-oculto' }, `${tx(f.de)}: `), tx(f.t))),
+  dentro, q.quem?.length ? h('div', { class: 'qd-gente', 'aria-hidden': 'true' }, q.quem.map(b => h('img', { class: `qd-b qd-${b.split('-')[0]}`, src: `img/bichos/${b}.webp`, alt: '', width: { p: 420, t: 376, g: 370, l: 330 }[b[0]], height: { p: 520, t: 450, g: 526, l: 450 }[b[0]] }))) : null);

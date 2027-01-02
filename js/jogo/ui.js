@@ -1,5 +1,5 @@
 // Parrot.copy: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
-import { t, tx, L } from './i18n.js';
+import { t, tx, L, getLang } from './i18n.js';
 
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
@@ -73,7 +73,7 @@ export function fala(quem, ...conteudo) {
 }
 export const numeroBR = n => String(n).replace('.', L(',', '.'));
 const LARGURA = [660, 600, 600, 660, 740, 580, 620, 580, 620, 740];
-export const cena = (n, estado = 'pronto', classe = '') => h('img', { class: `cena ${classe}`, src: `img/cena-${String(n).padStart(2, '0')}-${estado}.webp`, alt: '', width: LARGURA[n - 1], height: 480, decoding: 'sync' });
+export const cena = (n, estado = 'pronto', classe = '') => h('img', { class: `cena ${classe}`, src: `img/cena-${String(n).padStart(2, '0')}${getLang() === 'en' && (n === 3 || n === 8) ? '-en' : ''}-${estado}.webp`, alt: '', width: LARGURA[n - 1], height: 480, decoding: 'sync' });
 
 export const rodape = () => h('footer', { class: 'rodape' }, h('p', {}, t('rodape')),
   h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: L('ementa/', 'ementa/?lang=en') }, t('ementa')),

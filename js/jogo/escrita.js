@@ -38,6 +38,7 @@ const campoDe = (c, rg, aoMudar, ini) => {
 };
 // o quarto quadrinho: a pessoa da história depois de ler a tela
 const FINAL = { ok: ['raios-vd', 'feliz'], falta: ['raios-az', 'confusa'], sobra: ['raios-am', 'neutra'], ambigua: ['raios-co', 'susto'], tom: ['raios-co', 'brava'] };
+const MODO = { ok: 'macio', falta: 'treme', sobra: 'treme', ambigua: 'grito', tom: 'grito' }; // a forma do balão acompanha o tom
 const ROSTO = { lia: { feliz: 'feliz', confusa: 'confusa', neutra: 'neutra', susto: 'susto', brava: 'brava', triste: 'triste' }, tatu: { feliz: 'feliz', confusa: 'preocupa', neutra: 'normal', susto: 'preocupa', brava: 'preocupa', triste: 'preocupa' }, garca: { feliz: 'feliz', confusa: 'severa', neutra: 'normal', susto: 'severa', brava: 'severa', triste: 'severa' } };
 const NOME = { lia: 'Lia', tatu: 'Seu Protocolo', garca: 'Dona Vírgula' };
 export function painelFinal(leitor = 'lia') {
@@ -45,7 +46,7 @@ export function painelFinal(leitor = 'lia') {
   return { el, mostrar(tipo, falaTx) {
     const [fundo, humor] = FINAL[tipo] || FINAL.falta;
     vira(el, `final ${tipo}`);
-    el.replaceChildren(quadrinho({ fundo, quem: [`${leitor}-${ROSTO[leitor][humor]}`], falas: [{ de: NOME[leitor], t: falaTx }] }));
+    el.replaceChildren(quadrinho({ fundo, quem: [`${leitor}-${ROSTO[leitor][humor]}`], falas: [{ de: NOME[leitor], t: falaTx, modo: MODO[tipo] || 'treme' }] }));
   } };
 }
 const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label': `${L('Quadro', 'Panel')} ${n}: ${tit}` }, h('p', { class: 'tq-n' }, h('b', {}, String(n)), ' ', tit), ...k);
@@ -62,7 +63,7 @@ export function tira(ex) {
   const el = h('div', { class: 'tira' },
     painel(1, L('A situação', 'The situation'), quadrinho(ex.cena)),
     painel(2, L('A tela', 'The screen'), tela.el),
-    painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, campos.map(c => c.el), previas.length ? h('div', { class: 'previas' }, h('p', { class: 'small' }, L('Como fica com dados de verdade:', 'How it looks with real data:')), h('dl', {}, previas.map(({ p, el: e }) => h('div', {}, h('dt', {}, tx(p.rot)), h('dd', {}, e))))) : null)),
+    painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, h('span', { class: 'pr-clipe', 'aria-hidden': 'true' }), campos.map(c => c.el), previas.length ? h('div', { class: 'previas' }, h('p', { class: 'small' }, L('Como fica com dados de verdade:', 'How it looks with real data:')), h('dl', {}, previas.map(({ p, el: e }) => h('div', {}, h('dt', {}, tx(p.rot)), h('dd', {}, e))))) : null)),
     painel(4, L('O final', 'The ending'), fim.el));
   return { el, focar: () => campos[0].inp, recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (travado) return; campos.forEach(c => { c.inp.value = tx(c.c.ini) || ''; c.inp.dispatchEvent(new Event('input')); }); campos[0].inp.focus(); } }, L('Recomeçar', 'Start over')),
     conferir() {
@@ -77,13 +78,15 @@ export function tira(ex) {
       }
       const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer');
       fim.mostrar(r.erro, r.fim || r.msg);
-      const lista = h('ul', { class: 'pendencias' }, pend.map(p => h('li', {}, h('b', {}, `${nomeErro(p.erro)}: `), rico(p.msg, 'span'))));
+      const lista = h('ul', { class: 'pendencias' }, juntar(pend));
       const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já diz isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already says this, you have the last word.')),
         h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
       return { ok: false, quase: pend.length === 1, extra: h('div', {}, lista, duvida), detalhe: `pendentes ${pend.map(p => p.id).join(',')}` };
     },
     travar() { travado = true; campos.forEach(c => { c.inp.readOnly = true; }); } };
 }
+// pendências do mesmo tipo saem debaixo de um título só
+const juntar = pend => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span')])); });
 const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
 
 // ---------- montar ----------
@@ -95,7 +98,7 @@ export function montar(ex) {
   });
   const pinta = () => tela.atualizar(Object.fromEntries(ex.partes.map(p => [p.id, sel[p.id] == null ? '…' : tx(p.ops[sel[p.id]].t)])));
   pinta();
-  const el = h('div', { class: 'tira' }, painel(1, L('A situação', 'The situation'), quadrinho(ex.cena)), painel(2, L('A tela', 'The screen'), tela.el), painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, grupos)), painel(4, L('O final', 'The ending'), fim.el));
+  const el = h('div', { class: 'tira' }, painel(1, L('A situação', 'The situation'), quadrinho(ex.cena)), painel(2, L('A tela', 'The screen'), tela.el), painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, h('span', { class: 'pr-clipe', 'aria-hidden': 'true' }), grupos)), painel(4, L('O final', 'The ending'), fim.el));
   return { el, focar: () => el.querySelector('input'),
     conferir() {
       if (ex.partes.some(p => sel[p.id] == null)) return { vazio: L('Escolha um texto para cada parte da tela.', 'Choose a text for each part of the screen.') };

@@ -32,7 +32,7 @@ document.addEventListener('click', e => {
   vozDoBicho();
 });
 
-const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/bichos/parrot-voa.webp', alt: '', width: 620, height: 520 })); // quem anda pelo mapa até o mundo da vez
+const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/mesa/lapis.webp', alt: '', width: 260, height: 260 })); // quem anda pelo mapa até o mundo da vez
 // ---------- ajustes visuais ----------
 function aplicarAjustes() {
   const a = E.estado().ajustes;
@@ -105,14 +105,17 @@ function telaInicio() {
   andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.mapa [data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(prox ? C.missoes[prox].mundo : ''), { olha: -1 });
 }
 
+// a miniatura da missão: o cenário e quem aparece no primeiro quadrinho dela
+const primeiraCena = o => { if (!o || typeof o !== 'object') return null; if (o.fundo) return o; for (const v of Object.values(o)) { const r = primeiraCena(v); if (r) return r; } return null; };
+const miniatura = mi => { const c = primeiraCena(mi) || { fundo: 'raios-am', quem: ['parrot'] }, b = c.quem?.[0]; return h('span', { class: 'cap-mini', 'aria-hidden': 'true' }, h('img', { src: `img/fundos/${c.fundo}.webp`, alt: '', width: 900, height: 560, loading: 'lazy' }), b ? h('img', { class: 'cm-b', src: `img/bichos/${b}.webp`, alt: '', width: 330, height: 450, loading: 'lazy' }) : null); };
 function moveis() {
   const prox = proximaMissao(C), tudo = totalFeitas(C) >= C.ordem.length, comecou = Object.keys(E.estado().missoes).length;
   const ato = k => h('li', { class: `ato ato-${k}` }, h('div', { class: 'ato-alto' }, h('h3', { class: 'ato-nome' }, h('span', {}, t('ato', { n: k })), ' ', h('b', {}, tx(C.atos[k - 1].nome)), ' ', h('small', {}, tx(C.atos[k - 1].frase)))),
     h('ol', { class: 'trechos' }, C.mundos.filter(m => m.ato === k).map(m => {
       const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && m.missoes.includes(prox);
       const estado = f === n ? 'pronto' : lib ? 'traco' : 'tracejado';
-      const corpo = [cena(m.numero, estado), aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null,
-        h('span', { class: 'tr-nome' }, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`, getLang() === 'pt' ? h('i', { lang: 'en' }, NOME_MUNDO[m.numero - 1][1]) : null), h('span', { class: 'tr-tema' }, tx(m.tema)),
+      const corpo = [cena(m.numero, estado), null,
+        h('span', { class: 'tr-nome' }, aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`, getLang() === 'pt' ? h('i', { lang: 'en' }, NOME_MUNDO[m.numero - 1][1]) : null), h('span', { class: 'tr-tema' }, tx(m.tema)),
           h('span', { class: 'tr-riscos', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`))];
       return h('li', { class: `trecho-mapa ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'tr-in' }, corpo), aqui ? viajante() : null);
     })));
@@ -147,7 +150,7 @@ function telaMundo(n) {
     h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, cena(m.numero, pronto ? 'pronto' : 'traco')),
       h('div', {}, h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`), h('h1', { tabindex: '-1' }, nomeMundo(m.numero), getLang() === 'pt' ? h('small', { lang: 'en' }, ` ${NOME_MUNDO[m.numero - 1][1]}`) : null), h('p', { class: 'mundo-tema' }, tx(m.tema)), rico(m.missao, 'p', { class: 'lead' }))),
       h('ol', { class: 'sumario' }, m.missoes.map((id, i) => { const mi = C.missoes[id], sit = situacao(C, id), d = dominio(C, id), rot = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
-        return h('li', { class: sit }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)), h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null), h('p', { class: 'small' }, sit === 'travada' ? L('Abre depois da anterior', 'Opens after the previous one') : t(sit), d ? ` · ${t(`nivel${d}`)}` : '')),
+        return h('li', { class: sit }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)), miniatura(mi), h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null), h('p', { class: 'small' }, sit === 'travada' ? L('Abre depois da anterior', 'Opens after the previous one') : t(sit), d ? ` · ${t(`nivel${d}`)}` : '')),
           sit === 'travada' ? null : h('a', { class: `btn mini ${sit === 'concluida' ? 'vazado' : 'tinta'}`, href: `#/missao/${id}`, 'aria-label': `${rot}: ${tx(mi.titulo)}` }, rot)); })),
       h('section', { class: 'sabe' }, h('h2', {}, t('vaiSaber')), rico(m.sabe))), rodape()));
   raiz.querySelector('h1').focus();

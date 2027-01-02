@@ -6597,5 +6597,5917 @@
 ]
 ]
 }
+},
+{
+"onde": "m08a.2",
+"regras": [
+{
+"id": "total",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o valor que sai da conta: R$ 358,80.",
+"en": "State the amount that leaves the account: $358.80."
+},
+"fim": {
+"pt": "R$ 29,90. Cabe no mês. Vou assinar!",
+"en": "$29.90. Fits my month. I'll sign up!"
+},
+"p": {
+"pt": [
+"358,80",
+"#358"
+],
+"en": [
+"358.80",
+"#358"
+]
+}
+},
+{
+"id": "mes",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Ninguém vai cobrar R$ 29,90. O número chama a atenção para um preço que não existe.",
+"en": "Nobody will charge $29.90. The number draws attention to a price that doesn't exist."
+},
+"fim": {
+"pt": "29,90… então por que saiu 358?",
+"en": "29.90… so why did 358 go out?"
+},
+"p": {
+"pt": [
+"29,90",
+"#29"
+],
+"en": [
+"29.90",
+"#29"
+]
+}
+},
+{
+"id": "ano",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga de quanto em quanto tempo: uma vez por ano.",
+"en": "Say how often: once a year."
+},
+"fim": {
+"pt": "358 e pronto, nunca mais? Que bom!",
+"en": "358 once and never again? Lovely!"
+},
+"p": {
+"pt": [
+"por ano",
+"ao ano",
+"anual*",
+"todo ano",
+"cada ano",
+"por 1 ano",
+"anuidade"
+],
+"en": [
+"a year",
+"per year",
+"yearly",
+"every year",
+"annual*",
+"each year",
+"year"
+]
+}
+},
+{
+"id": "dias",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga quando começa a cobrança: depois de 30 dias.",
+"en": "Say when charging starts: after 30 days."
+},
+"fim": {
+"pt": "Cobra já? Ou quando?",
+"en": "Do they charge now? Or when?"
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"#30",
+"trinta",
+"31o",
+"#31"
+],
+"en": [
+"#30",
+"thirty",
+"#31",
+"30-day"
+]
+}
+},
+{
+"id": "parar",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que, encerrando antes, ela não paga nada.",
+"en": "Say that if she ends it earlier, she pays nothing."
+},
+"fim": {
+"pt": "Se eu sair no dia 20, pago ou não pago?",
+"en": "If I leave on day 20, do I pay or not?"
+},
+"onde": "b",
+"p": {
+"pt": [
+"nao & pag*",
+"nao & cobr*",
+"sem pagar",
+"nada & cobr*",
+"sem custo",
+"sem cobranca",
+"nenhuma cobranca",
+"nao custa"
+],
+"en": [
+"not & charg*",
+"wont & charg*",
+"pay nothing",
+"wont pay",
+"dont pay",
+"without paying",
+"no charge",
+"costs nothing",
+"free of charge",
+"nothing to pay"
+]
+}
+},
+{
+"id": "bt",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "O botão precisa dizer com o que ela concorda: um teste, uma assinatura.",
+"en": "The button has to say what she's agreeing to: a trial, a subscription."
+},
+"fim": {
+"pt": "Comecei… o quê?",
+"en": "I started… what?"
+},
+"onde": "c",
+"p": {
+"pt": [
+"=comecar agora",
+"=continuar",
+"=ok",
+"=quero",
+"=eu quero",
+"gratis",
+"=saiba mais"
+],
+"en": [
+"=start now",
+"=continue",
+"=ok",
+"=i want it",
+"free",
+"=learn more"
+]
+}
+},
+{
+"id": "btq",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Nomeie o compromisso no botão: teste ou assinatura.",
+"en": "Name the commitment on the button: trial or subscription."
+},
+"onde": "c",
+"p": {
+"pt": [
+"teste*",
+"testar",
+"assin*",
+"experiment*"
+],
+"en": [
+"trial",
+"try",
+"subscri*",
+"test"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O preço tem espaço para 100 caracteres.",
+"en": "The price has room for 100 characters."
+},
+"onde": "a",
+"n": 100
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Esta parte tem espaço para 110 caracteres.",
+"en": "This part has room for 110 characters."
+},
+"onde": "b",
+"n": 110
+},
+{
+"id": "t3",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O botão tem espaço para 32 caracteres.",
+"en": "The button has room for 32 characters."
+},
+"onde": "c",
+"n": 32
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Grátis! Só R$ 29,90 por mês depois.",
+"en": "Free! Just $29.90 a month after that."
+},
+"b": {
+"pt": "Cancele quando quiser.",
+"en": "Cancel any time."
+},
+"c": {
+"pt": "Começar agora",
+"en": "Start now"
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Plano anual: R$ 358,80 depois de 30 dias de teste",
+"b": "Encerrou antes? Você não paga.",
+"c": "Assinar com teste"
+},
+{
+"a": "Teste por 30 dias, depois pague R$ 358,80 ao ano",
+"b": "Se encerrar antes, nada será cobrado.",
+"c": "Experimentar por 30 dias"
+},
+{
+"a": "R$ 358,80 a cada ano, a partir do 31º dia",
+"b": "Saia em até 30 dias sem pagar.",
+"c": "Iniciar teste"
+},
+{
+"a": "Depois do teste, R$ 358,80 por ano, cobrados de uma vez.",
+"b": "Encerre antes do dia 30 na sua conta e não pague nada.",
+"c": "Começar o teste de 30 dias"
+},
+{
+"a": "30 dias sem custo. Em seguida, R$ 358,80 todo ano, até você encerrar.",
+"b": "Avisamos 5 dias antes. Se encerrar até lá, não há cobrança.",
+"c": "Testar o Jornal+"
+}
+],
+"ruins": [
+[
+{
+"a": "30 dias de teste e depois o plano anual.",
+"b": "Encerre antes e não pague.",
+"c": "Começar o teste"
+},
+"total"
+],
+[
+{
+"a": "R$ 29,90 por mês, em cobrança anual de R$ 358,80, após 30 dias.",
+"b": "Encerre antes e não pague.",
+"c": "Começar o teste"
+},
+"mes"
+],
+[
+{
+"a": "R$ 358,80 depois de 30 dias.",
+"b": "Encerre antes e não pague.",
+"c": "Começar o teste"
+},
+"ano"
+],
+[
+{
+"a": "R$ 358,80 por ano depois do teste.",
+"b": "Encerre antes e não pague.",
+"c": "Começar o teste"
+},
+"dias"
+],
+[
+{
+"a": "R$ 358,80 por ano depois de 30 dias.",
+"b": "Encerre quando quiser.",
+"c": "Começar o teste"
+},
+"parar"
+],
+[
+{
+"a": "R$ 358,80 por ano depois de 30 dias.",
+"b": "Encerre antes e não pague.",
+"c": "Começar grátis"
+},
+"bt"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Yearly plan: $358.80 after a 30-day trial",
+"b": "End it earlier and you won't be charged.",
+"c": "Subscribe with trial"
+},
+{
+"a": "Try it for 30 days, then pay $358.80 per year",
+"b": "Leave before that and pay nothing.",
+"c": "Try for 30 days"
+},
+{
+"a": "$358.80 each year, from day 31",
+"b": "Leave within 30 days without paying.",
+"c": "Start trial"
+},
+{
+"a": "After the trial, $358.80 a year, charged in one go.",
+"b": "End it in your account before day 30 and pay nothing.",
+"c": "Start the 30-day trial"
+},
+{
+"a": "30 days at no cost. Then $358.80 every year until you end it.",
+"b": "We'll remind you 5 days before. End it by then and there's no charge.",
+"c": "Try Jornal+"
+}
+],
+"ruins": [
+[
+{
+"a": "A 30-day trial and then the yearly plan.",
+"b": "End it before and pay nothing.",
+"c": "Start the trial"
+},
+"total"
+],
+[
+{
+"a": "$29.90 a month, charged yearly as $358.80, after 30 days.",
+"b": "End it before and pay nothing.",
+"c": "Start the trial"
+},
+"mes"
+],
+[
+{
+"a": "$358.80 after 30 days.",
+"b": "End it before and pay nothing.",
+"c": "Start the trial"
+},
+"ano"
+],
+[
+{
+"a": "$358.80 a year after the trial.",
+"b": "End it before and pay nothing.",
+"c": "Start the trial"
+},
+"dias"
+],
+[
+{
+"a": "$358.80 a year after 30 days.",
+"b": "Leave any time.",
+"c": "Start the trial"
+},
+"parar"
+],
+[
+{
+"a": "$358.80 a year after 30 days.",
+"b": "End it before and pay nothing.",
+"c": "Start free"
+},
+"bt"
+]
+]
+}
+},
+{
+"onde": "m08b.2",
+"regras": [
+{
+"id": "exp",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Melhorar a experiência” não diz o que será feito.",
+"en": "“Improve your experience” doesn't say what will be done."
+},
+"fim": {
+"pt": "A minha experiência? De quê?",
+"en": "My experience? Of what?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"experiencia"
+],
+"en": [
+"experience"
+]
+}
+},
+{
+"id": "prop",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Conte o uso que ninguém gosta de contar: propaganda.",
+"en": "Admit the use nobody likes to admit: advertising."
+},
+"fim": {
+"pt": "E aquela propaganda de tênis que me segue?",
+"en": "So what about that trainers advert following me around?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"propaganda*",
+"anuncio*",
+"publicidade",
+"parceiro*"
+],
+"en": [
+"advert*",
+"ads",
+"ad",
+"partner*",
+"marketing"
+]
+}
+},
+{
+"id": "vis",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o outro uso: contar visitas.",
+"en": "State the other use: counting visits."
+},
+"onde": "a",
+"p": {
+"pt": [
+"visita*",
+"contar",
+"contam",
+"contamos",
+"quantas pessoas",
+"medir",
+"medimos",
+"estatistic*"
+],
+"en": [
+"visit*",
+"count*",
+"how many people",
+"measur*",
+"statistic*"
+]
+}
+},
+{
+"id": "livre",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que o site funciona igual se a pessoa recusar.",
+"en": "Say that the site works the same if people refuse."
+},
+"fim": {
+"pt": "Se eu recusar, perco a consulta? Melhor aceitar…",
+"en": "If I refuse, do I lose my appointment? I'd better accept…"
+},
+"onde": "a",
+"p": {
+"pt": [
+"funciona*",
+"mesmo & recus*",
+"normalmente",
+"do mesmo jeito",
+"sem eles",
+"igual"
+],
+"en": [
+"work*",
+"even if & refuse",
+"as normal",
+"normally",
+"without them",
+"same"
+]
+}
+},
+{
+"id": "nao",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "O segundo botão precisa dizer “não” com todas as letras.",
+"en": "The second button has to say “no” in so many words."
+},
+"fim": {
+"pt": "Gerenciar? Eu só queria ver o horário.",
+"en": "Manage? I only wanted to check the opening hours."
+},
+"onde": "c",
+"p": {
+"pt": [
+"recus*",
+"nao aceit*",
+"rejeit*",
+"sem cookies",
+"nao quero",
+"nao permit*",
+"nao guard*",
+"negar",
+"nao obrigad*",
+"=nao"
+],
+"en": [
+"refuse",
+"reject*",
+"decline",
+"dont accept",
+"no cookies",
+"no thanks",
+"dont allow",
+"no",
+"without cookies"
+]
+}
+},
+{
+"id": "culpa",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "Quem recusa não deve explicação nem desculpa.",
+"en": "People who refuse owe no explanation or apology."
+},
+"onde": "c",
+"p": {
+"pt": [
+"mesmo assim",
+"nao me importo",
+"pior",
+"perder"
+],
+"en": [
+"i dont care",
+"worse",
+"miss out",
+"lose"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A explicação tem espaço para 190 caracteres.",
+"en": "The explanation has room for 190 characters."
+},
+"onde": "a",
+"n": 190
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada botão tem espaço para 28 caracteres.",
+"en": "Each button has room for 28 characters."
+},
+"onde": [
+"b",
+"c"
+],
+"n": 28
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Usamos cookies para melhorar a sua experiência.",
+"en": "We use cookies to improve your experience."
+},
+"b": {
+"pt": "Aceitar tudo",
+"en": "Accept all"
+},
+"c": {
+"pt": "Gerenciar preferências",
+"en": "Manage preferences"
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Cookies contam as visitas e servem para anúncios. Você pode recusar e usar o site normalmente.",
+"b": "Aceitar",
+"c": "Recusar"
+},
+{
+"a": "Queremos contar visitas e mostrar publicidade com cookies. O site funciona sem eles.",
+"b": "Sim, aceitar",
+"c": "Não aceitar"
+},
+{
+"a": "Com cookies, medimos visitas e nossos parceiros mostram propaganda. Funciona do mesmo jeito se recusar.",
+"b": "Aceitar os dois",
+"c": "Continuar sem cookies"
+},
+{
+"a": "Podemos guardar cookies para contar visitas e mostrar propaganda de parceiros? O site funciona igual se você recusar.",
+"b": "Aceitar cookies",
+"c": "Recusar cookies"
+},
+{
+"a": "Usamos cookies para medir quantas pessoas visitam o site e para escolher anúncios. Sem eles, tudo funciona normalmente.",
+"b": "Permitir",
+"c": "Não permitir"
+}
+],
+"ruins": [
+[
+{
+"a": "Cookies melhoram sua experiência com visitas e propaganda. O site funciona sem eles.",
+"b": "Aceitar",
+"c": "Recusar"
+},
+"exp"
+],
+[
+{
+"a": "Usamos cookies para contar visitas. O site funciona sem eles.",
+"b": "Aceitar",
+"c": "Recusar"
+},
+"prop"
+],
+[
+{
+"a": "Usamos cookies para contar visitas e mostrar propaganda.",
+"b": "Aceitar",
+"c": "Recusar"
+},
+"livre"
+],
+[
+{
+"a": "Cookies contam visitas e mostram propaganda. O site funciona sem eles.",
+"b": "Aceitar",
+"c": "Gerenciar opções"
+},
+"nao"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Cookies count visits and are used for ads. You can refuse and use the site normally.",
+"b": "Accept",
+"c": "Refuse"
+},
+{
+"a": "We'd like to count visits and show advertising with cookies. The site works without them.",
+"b": "Yes, accept",
+"c": "No, don't accept"
+},
+{
+"a": "With cookies, we measure visits and our partners show ads. It works the same if you reject them.",
+"b": "Accept both",
+"c": "Reject"
+},
+{
+"a": "May we store cookies to count visits and show partners' adverts? The site works the same if you refuse.",
+"b": "Accept cookies",
+"c": "Refuse cookies"
+},
+{
+"a": "We use cookies to measure how many people visit and to choose ads. Without them, everything works as normal.",
+"b": "Allow",
+"c": "Don't allow"
+}
+],
+"ruins": [
+[
+{
+"a": "Cookies improve your experience by counting visits and showing ads. The site works without them.",
+"b": "Accept",
+"c": "Refuse"
+},
+"exp"
+],
+[
+{
+"a": "We use cookies to count visits. The site works without them.",
+"b": "Accept",
+"c": "Refuse"
+},
+"prop"
+],
+[
+{
+"a": "We use cookies to count visits and show ads.",
+"b": "Accept",
+"c": "Refuse"
+},
+"livre"
+],
+[
+{
+"a": "Cookies count visits and show ads. The site works without them.",
+"b": "Accept",
+"c": "Manage options"
+},
+"nao"
+]
+]
+}
+},
+{
+"onde": "m08c.2",
+"regras": [
+{
+"id": "drama",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "Ela está encerrando um jornal, não um casamento. Tire a culpa.",
+"en": "She's ending a newspaper, not a marriage. Take out the guilt."
+},
+"fim": {
+"pt": "Abandonar? Eu tenho uma conta de luz para pagar.",
+"en": "Leaving you? I have an electricity bill to pay."
+},
+"p": {
+"pt": [
+"abandon*",
+"ah nao",
+"saudade*",
+"sentir* & falta",
+"triste*",
+"nos deixar",
+"vai embora",
+"perdera",
+"perder"
+],
+"en": [
+"leaving us",
+"oh no",
+"miss you",
+"sad",
+"sorry to see",
+"abandon*",
+"lose",
+"losing"
+]
+}
+},
+{
+"id": "enc",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Diga a ação no título: encerrar a assinatura.",
+"en": "Name the action in the heading: end the subscription."
+},
+"onde": "a",
+"p": {
+"pt": [
+"encerr*",
+"sair",
+"fim",
+"parar",
+"termin*",
+"cancel*"
+],
+"en": [
+"end*",
+"stop*",
+"leave",
+"clos*",
+"cancel*"
+]
+}
+},
+{
+"id": "ate",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga até quando ela ainda pode ler: 30 de junho.",
+"en": "Say until when she can still read: 30 June."
+},
+"fim": {
+"pt": "Apaga hoje? Eu paguei o mês inteiro!",
+"en": "Does it go today? I've paid for the whole month!"
+},
+"p": {
+"pt": [
+"#30 junho",
+"30/6",
+"30/06",
+"junho"
+],
+"en": [
+"june",
+"30/6",
+"6/30"
+]
+}
+},
+{
+"id": "cob",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Garanta que não haverá nova cobrança.",
+"en": "Assure her there won't be another charge."
+},
+"fim": {
+"pt": "E em julho, cobram de novo, não é?",
+"en": "And in July they charge me again, don't they?"
+},
+"p": {
+"pt": [
+"nao & cobr*",
+"sem & cobranca*",
+"nenhuma & cobranca",
+"nada & cobr*",
+"nao & pag*"
+],
+"en": [
+"not & charg*",
+"wont & charg*",
+"no & charg*",
+"nothing & charg*",
+"wont pay",
+"stop charging"
+]
+}
+},
+{
+"id": "ofe",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "O botão de sair ainda ofende quem toca nele.",
+"en": "The leave button still insults whoever taps it."
+},
+"fim": {
+"pt": "Não toco nisso de jeito nenhum.",
+"en": "I wouldn't tap that if you paid me."
+},
+"onde": "d",
+"p": {
+"pt": [
+"nao gosto",
+"nao quero & econom*",
+"nao ligo",
+"prefiro pagar",
+"nao me importo",
+"mesmo assim"
+],
+"en": [
+"i dont like",
+"dont want & sav*",
+"i dont care",
+"rather pay",
+"anyway",
+"hate"
+]
+}
+},
+{
+"id": "sai",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "O botão de sair precisa dizer o que encerra.",
+"en": "The leave button has to say what it ends."
+},
+"onde": "d",
+"p": {
+"pt": [
+"encerr*",
+"sair",
+"cancelar assinatura",
+"parar",
+"termin*"
+],
+"en": [
+"end*",
+"leave",
+"cancel subscription",
+"stop*"
+]
+}
+},
+{
+"id": "fic",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "O outro botão precisa dizer que tudo continua.",
+"en": "The other button has to say that everything stays."
+},
+"onde": "c",
+"p": {
+"pt": [
+"mant*",
+"continu*",
+"ficar",
+"seguir"
+],
+"en": [
+"keep*",
+"stay",
+"continue*"
+]
+}
+},
+{
+"id": "pro",
+"tipo": "evita",
+"erro": "sobra",
+"msg": {
+"pt": "O botão de ficar também não precisa de propaganda.",
+"en": "The stay button doesn't need advertising either."
+},
+"onde": "c",
+"p": {
+"pt": [
+"economiz*",
+"vantage*",
+"melhor escolha"
+],
+"en": [
+"saving",
+"best choice",
+"smart choice"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O título tem espaço para 50 caracteres.",
+"en": "The heading has room for 50 characters."
+},
+"onde": "a",
+"n": 50
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto tem espaço para 130 caracteres.",
+"en": "The text has room for 130 characters."
+},
+"onde": "b",
+"n": 130
+},
+{
+"id": "t3",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada botão tem espaço para 30 caracteres.",
+"en": "Each button has room for 30 characters."
+},
+"onde": [
+"c",
+"d"
+],
+"n": 30
+}
+],
+"campos": [
+"a",
+"b",
+"c",
+"d"
+],
+"ini": {
+"a": {
+"pt": "Ah, não! Vai nos abandonar?",
+"en": "Oh no! Are you leaving us?"
+},
+"b": {
+"pt": "Você perderá todos os seus benefícios!",
+"en": "You will lose all your benefits!"
+},
+"c": {
+"pt": "Quero continuar economizando",
+"en": "I want to keep saving"
+},
+"d": {
+"pt": "Não gosto de economizar",
+"en": "I don't like saving money"
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Quer encerrar a assinatura?",
+"b": "Ela vale até 30/6 e não cobramos de novo.",
+"c": "Continuar com o Jornal+",
+"d": "Encerrar"
+},
+{
+"a": "Encerrar Jornal+",
+"b": "Você lê até o fim de junho. Nenhuma cobrança depois.",
+"c": "Ficar",
+"d": "Sair"
+},
+{
+"a": "Cancelar a assinatura do Jornal+?",
+"b": "Acesso até 30 de junho, sem novas cobranças.",
+"c": "Manter a assinatura",
+"d": "Cancelar a assinatura"
+},
+{
+"a": "Encerrar a assinatura?",
+"b": "Você pode ler até 30 de junho. Depois disso, não haverá nova cobrança.",
+"c": "Manter assinatura",
+"d": "Encerrar assinatura"
+},
+{
+"a": "Sair do Jornal+",
+"b": "Sua leitura continua até 30 de junho, já paga. Não cobramos mais nada depois.",
+"c": "Continuar assinando",
+"d": "Sair do Jornal+"
+}
+],
+"ruins": [
+[
+{
+"a": "Encerrar? Vamos sentir sua falta",
+"b": "Você lê até 30 de junho, sem nova cobrança.",
+"c": "Manter",
+"d": "Encerrar"
+},
+"drama"
+],
+[
+{
+"a": "Encerrar a assinatura?",
+"b": "Não haverá nova cobrança.",
+"c": "Manter",
+"d": "Encerrar"
+},
+"ate"
+],
+[
+{
+"a": "Encerrar a assinatura?",
+"b": "Você lê até 30 de junho.",
+"c": "Manter",
+"d": "Encerrar"
+},
+"cob"
+],
+[
+{
+"a": "Encerrar a assinatura?",
+"b": "Você lê até 30 de junho, sem nova cobrança.",
+"c": "Manter",
+"d": "Encerrar mesmo assim"
+},
+"ofe"
+],
+[
+{
+"a": "Encerrar a assinatura?",
+"b": "Você lê até 30 de junho, sem nova cobrança.",
+"c": "Manter",
+"d": "Confirmar"
+},
+"sai"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Do you want to end your subscription?",
+"b": "It lasts until 30 June and we won't charge you again.",
+"c": "Keep Jornal+",
+"d": "End it"
+},
+{
+"a": "End Jornal+",
+"b": "Read until the end of June. No charges after that.",
+"c": "Stay",
+"d": "Leave"
+},
+{
+"a": "Cancel your Jornal+ subscription?",
+"b": "Access until 30 June, with no further charges.",
+"c": "Keep my subscription",
+"d": "Cancel my subscription"
+},
+{
+"a": "End your subscription?",
+"b": "You can read until 30 June. After that, you won't be charged again.",
+"c": "Keep subscription",
+"d": "End subscription"
+},
+{
+"a": "Leave Jornal+",
+"b": "You've paid until 30 June and can read until then. We won't charge you again.",
+"c": "Stay subscribed",
+"d": "Leave Jornal+"
+}
+],
+"ruins": [
+[
+{
+"a": "End it? We'll miss you",
+"b": "You can read until 30 June, with no more charges.",
+"c": "Keep",
+"d": "End subscription"
+},
+"drama"
+],
+[
+{
+"a": "End your subscription?",
+"b": "You won't be charged again.",
+"c": "Keep",
+"d": "End subscription"
+},
+"ate"
+],
+[
+{
+"a": "End your subscription?",
+"b": "You can read until 30 June.",
+"c": "Keep",
+"d": "End subscription"
+},
+"cob"
+],
+[
+{
+"a": "End your subscription?",
+"b": "You can read until 30 June, with no more charges.",
+"c": "Keep",
+"d": "End it anyway"
+},
+"ofe"
+],
+[
+{
+"a": "End your subscription?",
+"b": "You can read until 30 June, with no more charges.",
+"c": "Keep",
+"d": "Confirm"
+},
+"sai"
+]
+]
+}
+},
+{
+"onde": "m09a.2",
+"regras": [
+{
+"id": "vago",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Adequado” devolve a decisão para quem lê. Diga quais verbos.",
+"en": "“Appropriate” hands the decision back to the reader. Say which verbs."
+},
+"fim": {
+"pt": "Adequado segundo quem?",
+"en": "Appropriate according to whom?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"adequado",
+"apropriado",
+"correto",
+"bom senso",
+"melhor verbo"
+],
+"en": [
+"appropriate",
+"suitable",
+"proper",
+"correct",
+"common sense",
+"best verb"
+]
+}
+},
+{
+"id": "ap",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga quando usar “Apagar”.",
+"en": "Say when to use “Delete”."
+},
+"onde": "a",
+"p": {
+"pt": [
+"apag*"
+],
+"en": [
+"delet*"
+]
+}
+},
+{
+"id": "re",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga quando usar “Remover”.",
+"en": "Say when to use “Remove”."
+},
+"onde": "a",
+"p": {
+"pt": [
+"remov*"
+],
+"en": [
+"remov*"
+]
+}
+},
+{
+"id": "dif",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Falta a diferença: um some para sempre, o outro só sai da lista.",
+"en": "The difference is missing: one is gone for good, the other only leaves the list."
+},
+"fim": {
+"pt": "Dois verbos, e eu sorteio?",
+"en": "Two verbs, and I toss a coin?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"para sempre",
+"some",
+"sumir",
+"nao volta",
+"definitiv*",
+"continua",
+"exist*",
+"lista",
+"recuper*"
+],
+"en": [
+"for good",
+"forever",
+"gone",
+"permanent*",
+"exist*",
+"stay*",
+"list",
+"still there",
+"get it back"
+]
+}
+},
+{
+"id": "cons",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "“Consistência” é o resultado. O que acontece com **quem lê** se trocarmos os verbos?",
+"en": "“Consistency” is the outcome. What happens to **the reader** if we swap the verbs?"
+},
+"fim": {
+"pt": "Consistência, sei. E se eu trocar, quem se machuca?",
+"en": "Consistency, sure. And if I swap them, who gets hurt?"
+},
+"onde": "b",
+"p": {
+"pt": [
+"=por consistencia",
+"=consistencia",
+"=padronizacao",
+"=para padronizar",
+"=porque sim"
+],
+"en": [
+"=for consistency",
+"=consistency",
+"=standardisation",
+"=because"
+]
+}
+},
+{
+"id": "quem",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Conte o efeito em quem usa: perder algo sem querer, ou ter medo à toa.",
+"en": "Tell the effect on people: losing something by accident, or being scared for nothing."
+},
+"onde": "b",
+"p": {
+"pt": [
+"pessoa*",
+"quem",
+"alguem",
+"ninguem",
+"leitor*",
+"usuari*",
+"gente",
+"cliente*",
+"medo",
+"perd*",
+"recuper*",
+"assust*",
+"susto"
+],
+"en": [
+"people",
+"person",
+"someone",
+"reader*",
+"user*",
+"they",
+"customer*",
+"fear",
+"los*",
+"afraid",
+"scare*",
+"anyone",
+"nobody"
+]
+}
+},
+{
+"id": "ex",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Dê um exemplo com uma coisa de verdade: uma foto, uma música, uma conta.",
+"en": "Give an example with something real: a photo, a song, an account."
+},
+"onde": "c",
+"p": {
+"pt": [
+"foto*",
+"conta*",
+"arquivo*",
+"mensagem*",
+"musica*",
+"contato*",
+"playlist*",
+"receita*",
+"item*",
+"pessoa*",
+"livro*",
+"grupo*",
+"video*",
+"documento*",
+"favorit*",
+"album*",
+"lista*",
+"carrinho",
+"nota*",
+"amigo*"
+],
+"en": [
+"photo*",
+"account*",
+"file*",
+"message*",
+"song*",
+"contact*",
+"playlist*",
+"recipe*",
+"item*",
+"person",
+"book*",
+"group*",
+"video*",
+"document*",
+"favour*",
+"favor*",
+"album*",
+"list*",
+"basket",
+"cart",
+"note*",
+"friend*"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A regra tem espaço para 150 caracteres.",
+"en": "The rule has room for 150 characters."
+},
+"onde": "a",
+"n": 150
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada parte tem espaço para 130 caracteres.",
+"en": "Each part has room for 130 characters."
+},
+"onde": [
+"b",
+"c"
+],
+"n": 130
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Use o verbo adequado.",
+"en": "Use the appropriate verb."
+},
+"b": {
+"pt": "Por consistência.",
+"en": "For consistency."
+},
+"c": {
+"pt": "Ex.: botões.",
+"en": "E.g. buttons."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Apagar: some para sempre. Remover: só sai da lista.",
+"b": "As pessoas têm medo de perder coisas.",
+"c": "Apagar conta; remover contato do grupo"
+},
+{
+"a": "Use Apagar quando a coisa deixa de existir e Remover quando ela continua em outro lugar.",
+"b": "Para quem usa saber se tem volta.",
+"c": "“Apagar mensagem”, “Remover item do carrinho”"
+},
+{
+"a": "Remova o que continua existindo. Apague o que não volta.",
+"b": "O leitor precisa saber se vai perder o arquivo.",
+"c": "Remover dos favoritos, apagar arquivo"
+},
+{
+"a": "“Apagar” é para o que some para sempre. “Remover” é para o que sai da lista e continua existindo.",
+"b": "Quem confunde os dois perde algo sem querer.",
+"c": "“Apagar foto” na galeria. “Remover da lista” na playlist."
+},
+{
+"a": "Não dá para recuperar? Escreva “Apagar”. A coisa ainda existe em outro lugar? Escreva “Remover”.",
+"b": "Assim ninguém leva susto ao tirar uma música da playlist.",
+"c": "Isto: “Remover do álbum”. Não aquilo: “Apagar do álbum”, se a foto continua na galeria."
+}
+],
+"ruins": [
+[
+{
+"a": "Use Apagar ou Remover, o que for mais adequado.",
+"b": "Evita que a pessoa perca algo.",
+"c": "Apagar foto"
+},
+"vago"
+],
+[
+{
+"a": "Use sempre Remover quando sai da lista.",
+"b": "Evita que a pessoa perca algo.",
+"c": "Remover foto"
+},
+"ap"
+],
+[
+{
+"a": "Use os verbos Apagar e Remover nos botões.",
+"b": "Evita que a pessoa perca algo.",
+"c": "Apagar foto"
+},
+"dif"
+],
+[
+{
+"a": "Apagar some para sempre. Remover sai da lista.",
+"b": "Consistência.",
+"c": "Apagar foto"
+},
+"cons"
+],
+[
+{
+"a": "Apagar some para sempre. Remover sai da lista.",
+"b": "Evita que a pessoa perca algo.",
+"c": "Nos botões"
+},
+"ex"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Delete: gone forever. Remove: it only leaves the list.",
+"b": "People are afraid of losing things.",
+"c": "Delete account; remove contact from group"
+},
+{
+"a": "Use Delete when the thing stops existing and Remove when it's still there elsewhere.",
+"b": "So users know whether they can undo it.",
+"c": "“Delete message”, “Remove item from basket”"
+},
+{
+"a": "Remove what still exists. Delete what is gone for good.",
+"b": "Readers need to know if they'll lose the file.",
+"c": "Remove from favourites, delete file"
+},
+{
+"a": "“Delete” is for things that are gone for good. “Remove” is for things that leave the list but still exist.",
+"b": "People who mix them up lose something by accident.",
+"c": "“Delete photo” in the gallery. “Remove from list” in a playlist."
+},
+{
+"a": "Can't get it back? Write “Delete”. Does it still exist somewhere else? Write “Remove”.",
+"b": "That way nobody is scared when taking a song off a playlist.",
+"c": "This: “Remove from album”. Not this: “Delete from album”, if the photo stays in the gallery."
+}
+],
+"ruins": [
+[
+{
+"a": "Use Delete or Remove, whichever is appropriate.",
+"b": "It stops people from losing things.",
+"c": "Delete photo"
+},
+"vago"
+],
+[
+{
+"a": "Always use Remove when it leaves the list.",
+"b": "It stops people from losing things.",
+"c": "Remove photo"
+},
+"ap"
+],
+[
+{
+"a": "Use the verbs Delete and Remove on buttons.",
+"b": "It stops people from losing things.",
+"c": "Delete photo"
+},
+"dif"
+],
+[
+{
+"a": "Delete is gone forever. Remove leaves the list.",
+"b": "Consistency.",
+"c": "Delete photo"
+},
+"cons"
+],
+[
+{
+"a": "Delete is gone forever. Remove leaves the list.",
+"b": "It stops people from losing things.",
+"c": "On buttons"
+},
+"ex"
+]
+]
+}
+},
+{
+"onde": "m09b.1",
+"regras": [
+{
+"id": "var",
+"tipo": "contem",
+"erro": "falta",
+"msg": {
+"pt": "Na versão de muitas, mantenha `{n}` exatamente assim: é onde o número entra.",
+"en": "In the version for many, keep `{n}` exactly like that: it's where the number goes."
+},
+"onde": "m",
+"n": "{n}"
+},
+{
+"id": "par",
+"tipo": "evita",
+"erro": "sobra",
+"msg": {
+"pt": "Parêntese de plural é o sistema dizendo “sei lá”. Cada versão pode ser exata.",
+"en": "A plural in brackets is the system saying “no idea”. Each version can be exact."
+},
+"fim": {
+"pt": "Mensagen-parêntese-s. Como se pronuncia?",
+"en": "Message-bracket-s. How do you pronounce that?"
+},
+"p": {
+"pt": [
+"!s",
+"!ns",
+"!a/s"
+],
+"en": [
+"!s"
+]
+}
+},
+{
+"id": "zero",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "Com zero, gente diz “nenhuma”.",
+"en": "For zero, people say “no messages”."
+},
+"onde": "z",
+"p": {
+"pt": [
+"#0",
+"zero"
+],
+"en": [
+"#0",
+"zero"
+]
+}
+},
+{
+"id": "z2",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "A versão de zero precisa dizer que não há mensagem.",
+"en": "The zero version has to say there are no messages."
+},
+"onde": "z",
+"p": {
+"pt": [
+"nenhum*",
+"nada",
+"sem",
+"nao",
+"ninguem"
+],
+"en": [
+"no",
+"nothing",
+"none",
+"nobody",
+"not",
+"dont",
+"havent",
+"arent",
+"empty"
+]
+}
+},
+{
+"id": "u1",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Para uma, o singular: “1 mensagem”.",
+"en": "For one, use the singular: “1 message”."
+},
+"fim": {
+"pt": "1 mensagens. De novo!",
+"en": "1 messages. Again!"
+},
+"onde": "u",
+"p": {
+"pt": [
+"#1 !mensagem",
+"uma !mensagem",
+"#1 !recado",
+"um !recado"
+],
+"en": [
+"#1 !message",
+"one !message",
+"a !message"
+]
+}
+},
+{
+"id": "m1",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Na de muitas, o plural: “mensagens”.",
+"en": "In the version for many, use the plural: “messages”."
+},
+"onde": "m",
+"p": {
+"pt": [
+"!mensagens",
+"!recados"
+],
+"en": [
+"!messages"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada aviso tem espaço para 40 caracteres.",
+"en": "Each alert has room for 40 characters."
+},
+"n": 40
+}
+],
+"campos": [
+"z",
+"u",
+"m"
+],
+"ini": {
+"z": {
+"pt": "Você tem 0 mensagens",
+"en": "You have 0 messages"
+},
+"u": {
+"pt": "Você tem 1 mensagens",
+"en": "You have 1 messages"
+},
+"m": {
+"pt": "Você tem {n} mensagen(s)",
+"en": "You have {n} message(s)"
+}
+},
+"pt": {
+"boas": [
+{
+"z": "Sem mensagens",
+"u": "1 mensagem",
+"m": "{n} mensagens"
+},
+{
+"z": "Nada por aqui",
+"u": "Chegou uma nova mensagem",
+"m": "Chegaram {n} mensagens"
+},
+{
+"z": "Você não tem mensagens",
+"u": "Você tem 1 mensagem",
+"m": "{n} mensagens esperando"
+},
+{
+"z": "Nenhuma mensagem nova",
+"u": "1 mensagem nova",
+"m": "{n} mensagens novas"
+},
+{
+"z": "Ninguém escreveu ainda",
+"u": "Você tem uma mensagem",
+"m": "Você tem {n} mensagens"
+}
+],
+"ruins": [
+[
+{
+"z": "Nenhuma mensagem",
+"u": "1 mensagem",
+"m": "Muitas mensagens"
+},
+"var"
+],
+[
+{
+"z": "Nenhuma mensagem",
+"u": "1 mensagem",
+"m": "{n} mensagem(ns)"
+},
+"par"
+],
+[
+{
+"z": "0 mensagens",
+"u": "1 mensagem",
+"m": "{n} mensagens"
+},
+"zero"
+],
+[
+{
+"z": "Nenhuma mensagem",
+"u": "1 mensagens",
+"m": "{n} mensagens"
+},
+"u1"
+],
+[
+{
+"z": "Nenhuma mensagem",
+"u": "1 mensagem",
+"m": "{n} mensagem"
+},
+"m1"
+]
+]
+},
+"en": {
+"boas": [
+{
+"z": "No messages",
+"u": "1 message",
+"m": "{n} messages"
+},
+{
+"z": "Nothing here yet",
+"u": "You've got a new message",
+"m": "You've got {n} messages"
+},
+{
+"z": "You don't have any messages",
+"u": "You have 1 message",
+"m": "{n} messages waiting"
+},
+{
+"z": "No new messages",
+"u": "1 new message",
+"m": "{n} new messages"
+},
+{
+"z": "Nobody has written yet",
+"u": "You have one message",
+"m": "You have {n} messages"
+}
+],
+"ruins": [
+[
+{
+"z": "No messages",
+"u": "1 message",
+"m": "Many messages"
+},
+"var"
+],
+[
+{
+"z": "No messages",
+"u": "1 message",
+"m": "{n} message(s)"
+},
+"par"
+],
+[
+{
+"z": "0 messages",
+"u": "1 message",
+"m": "{n} messages"
+},
+"zero"
+],
+[
+{
+"z": "No messages",
+"u": "1 messages",
+"m": "{n} messages"
+},
+"u1"
+],
+[
+{
+"z": "No messages",
+"u": "1 message",
+"m": "{n} message"
+},
+"m1"
+]
+]
+}
+},
+{
+"onde": "m09c.3",
+"regras": [
+{
+"id": "duas",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o limite: 2 vezes.",
+"en": "State the limit: 2 times."
+},
+"fim": {
+"pt": "Renova para sempre? Maravilha!",
+"en": "It renews forever? Wonderful!"
+},
+"p": {
+"pt": [
+"#2",
+"duas",
+"2x"
+],
+"en": [
+"#2",
+"twice",
+"two",
+"2x"
+]
+}
+},
+{
+"id": "res",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "A exceção sumiu: quando alguém reserva.",
+"en": "The exception is gone: when someone reserves it."
+},
+"p": {
+"pt": [
+"reserv*",
+"outra pessoa",
+"alguem & esper*",
+"fila",
+"alguem & ped*",
+"alguem & quis*"
+],
+"en": [
+"reserv*",
+"someone else",
+"someone & wait*",
+"request*",
+"someone & want*"
+]
+}
+},
+{
+"id": "salvo",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Salvo reserva” passou batido por quatro leitores. Dê uma frase inteira à exceção.",
+"en": "Four readers missed “unless reserved”. Give the exception a whole sentence."
+},
+"fim": {
+"pt": "Salvo… ah, está a salvo. Que bom!",
+"en": "Automatic renewal… lovely, no need to read on!"
+},
+"p": {
+"pt": [
+"salvo",
+"exceto",
+"ressalvad*"
+],
+"en": [
+"unless reserved",
+"except",
+"save for",
+"barring"
+]
+}
+},
+{
+"id": "dev",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o que fazer nesse caso: devolver no dia.",
+"en": "Say what to do in that case: return it on the day."
+},
+"fim": {
+"pt": "Reservaram. E eu com isso?",
+"en": "It's reserved. What's that got to do with me?"
+},
+"p": {
+"pt": [
+"devolv*",
+"trag*",
+"entreg*",
+"traz*"
+],
+"en": [
+"return*",
+"bring*",
+"give it back",
+"take it back"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O aviso tem espaço para 170 caracteres.",
+"en": "The notice has room for 170 characters."
+},
+"n": 170
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Renovação automática por até 2 vezes, salvo reserva.",
+"en": "Automatic renewal up to 2 times, unless reserved."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Renovamos para você 2 vezes. Quando alguém reserva, é preciso devolver na data."
+},
+{
+"a": "Você pode ficar com o livro por mais duas vezes. Se houver reserva, devolva no dia."
+},
+{
+"a": "O livro renova até 2x sozinho. Tem outra pessoa esperando? Aí traga no dia certo."
+},
+{
+"a": "Seu livro renova sozinho até 2 vezes. Se outra pessoa reservar, ele não renova: devolva no dia marcado."
+},
+{
+"a": "Alguém reservou o seu livro? Devolva até a data. Se ninguém reservar, ele renova sozinho, no máximo duas vezes."
+}
+],
+"ruins": [
+[
+{
+"a": "Seu livro renova sozinho. Se alguém reservar, devolva no dia."
+},
+"duas"
+],
+[
+{
+"a": "Seu livro renova sozinho 2 vezes. Depois, devolva."
+},
+"res"
+],
+[
+{
+"a": "Renova até 2 vezes, exceto se houver reserva. Devolva no dia."
+},
+"salvo"
+],
+[
+{
+"a": "Renova até 2 vezes. Se alguém reservar, não renova."
+},
+"dev"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "We renew it for you 2 times. When someone reserves it, you have to return it on the date."
+},
+{
+"a": "You can keep the book twice more. If there's a reservation, return it on the day."
+},
+{
+"a": "It renews twice on its own. Is someone else waiting? Then bring it back on time."
+},
+{
+"a": "Your book renews by itself up to 2 times. If someone else reserves it, it won't renew: return it on the due date."
+},
+{
+"a": "Has someone reserved your book? Return it by the due date. If not, it renews by itself, twice at most."
+}
+],
+"ruins": [
+[
+{
+"a": "Your book renews by itself. If someone reserves it, return it on the day."
+},
+"duas"
+],
+[
+{
+"a": "Your book renews by itself 2 times. Then return it."
+},
+"res"
+],
+[
+{
+"a": "Renews up to 2 times, except if reserved. Return it on the day."
+},
+"salvo"
+],
+[
+{
+"a": "Renews up to 2 times. If someone reserves it, it won't renew."
+},
+"dev"
+]
+]
+}
+},
+{
+"onde": "m10a.2",
+"regras": [
+{
+"id": "cas",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Use a palavra que as pessoas procuram: castração.",
+"en": "Use the word people search for: spaying or neutering."
+},
+"fim": {
+"pt": "Controle populacional… é o censo?",
+"en": "Population control… is this the census?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"castr*"
+],
+"en": [
+"spay*",
+"neuter*"
+]
+}
+},
+{
+"id": "quem",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga de que bichos se trata: cães e gatos.",
+"en": "Say which animals: dogs and cats."
+},
+"fim": {
+"pt": "Serve para o meu jabuti?",
+"en": "Would my tortoise qualify?"
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"cao",
+"caes",
+"gato*",
+"cachorro*"
+],
+"en": [
+"dog*",
+"cat*"
+]
+}
+},
+{
+"id": "gra",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "É de graça! Conte.",
+"en": "It's free! Say so."
+},
+"fim": {
+"pt": "Deve custar uma fortuna. Deixa para lá.",
+"en": "It must cost a fortune. Never mind."
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"gratis",
+"gratuit*",
+"de graca",
+"nao & pag*",
+"sem custo",
+"nao custa"
+],
+"en": [
+"free",
+"no cost",
+"no charge",
+"costs nothing",
+"dont pay"
+]
+}
+},
+{
+"id": "mes",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga a idade mínima: 6 meses.",
+"en": "State the minimum age: 6 months."
+},
+"fim": {
+"pt": "O gatinho da vizinha tem 4 meses. Vou levar junto!",
+"en": "My neighbour's kitten is 4 months old. I'll bring it along!"
+},
+"onde": "b",
+"p": {
+"pt": [
+"#6",
+"seis"
+],
+"en": [
+"#6",
+"six"
+]
+}
+},
+{
+"id": "mora",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que é para quem mora na cidade.",
+"en": "Say that it's for people who live in the city."
+},
+"onde": "b",
+"p": {
+"pt": [
+"mora*",
+"da cidade",
+"na cidade",
+"reside*",
+"vive*"
+],
+"en": [
+"live*",
+"resident*",
+"city"
+]
+}
+},
+{
+"id": "gen",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "O botão precisa dizer o que começa: a inscrição.",
+"en": "The button has to say what starts: signing up."
+},
+"onde": "c",
+"p": {
+"pt": [
+"=prosseguir",
+"=continuar",
+"=ok",
+"=iniciar",
+"=acessar",
+"=enviar"
+],
+"en": [
+"=proceed",
+"=continue",
+"=ok",
+"=start",
+"=access",
+"=submit"
+]
+}
+},
+{
+"id": "bt",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Nomeie a ação: inscrever, marcar.",
+"en": "Name the action: sign up, book."
+},
+"onde": "c",
+"p": {
+"pt": [
+"inscr*",
+"marc*",
+"agend*",
+"pedir",
+"castr*",
+"cadastr*"
+],
+"en": [
+"sign*",
+"book*",
+"register*",
+"apply",
+"request",
+"spay*",
+"neuter*"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O nome tem espaço para 50 caracteres.",
+"en": "The name has room for 50 characters."
+},
+"onde": "a",
+"n": 50
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto tem espaço para 150 caracteres.",
+"en": "The text has room for 150 characters."
+},
+"onde": "b",
+"n": 150
+},
+{
+"id": "t3",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O botão tem espaço para 28 caracteres.",
+"en": "The button has room for 28 characters."
+},
+"onde": "c",
+"n": 28
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Controle populacional de animais domésticos",
+"en": "Domestic animal population control"
+},
+"b": {
+"pt": "Serviço mediante agendamento, observados os requisitos.",
+"en": "Service by prior appointment, subject to requirements."
+},
+"c": {
+"pt": "Prosseguir",
+"en": "Proceed"
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Castração gratuita",
+"b": "Cães e gatos a partir de 6 meses, de moradores da cidade",
+"c": "Fazer inscrição"
+},
+{
+"a": "Castrar cachorro ou gato",
+"b": "É de graça para quem mora aqui. Idade mínima: seis meses.",
+"c": "Agendar"
+},
+{
+"a": "Castração de cães e gatos",
+"b": "Gratuita para moradores. O bicho tem de ter 6 meses ou mais.",
+"c": "Pedir uma vaga"
+},
+{
+"a": "Castração gratuita de cães e gatos",
+"b": "Para quem mora na cidade e tem um animal com mais de 6 meses. A inscrição leva 5 minutos.",
+"c": "Inscrever meu animal"
+},
+{
+"a": "Castre seu cão ou gato de graça",
+"b": "Você precisa morar na cidade. O animal precisa ter mais de 6 meses.",
+"c": "Marcar a castração"
+}
+],
+"ruins": [
+[
+{
+"a": "Saúde animal",
+"b": "Castração gratuita de cães e gatos com mais de 6 meses, para moradores.",
+"c": "Inscrever"
+},
+"cas"
+],
+[
+{
+"a": "Castração de cães e gatos",
+"b": "Para quem mora na cidade. Mais de 6 meses.",
+"c": "Inscrever"
+},
+"gra"
+],
+[
+{
+"a": "Castração gratuita de cães e gatos",
+"b": "Para quem mora na cidade.",
+"c": "Inscrever"
+},
+"mes"
+],
+[
+{
+"a": "Castração gratuita de cães e gatos",
+"b": "Para quem mora na cidade. Mais de 6 meses.",
+"c": "Prosseguir"
+},
+"gen"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Free spay and neuter",
+"b": "Dogs and cats from 6 months, for city residents",
+"c": "Apply now"
+},
+{
+"a": "Neuter your dog or cat",
+"b": "Free if you live here. Minimum age: six months.",
+"c": "Book"
+},
+{
+"a": "Spaying for cats and dogs",
+"b": "Free for residents. Your pet must be 6 months or older.",
+"c": "Register my pet"
+},
+{
+"a": "Free spaying and neutering for dogs and cats",
+"b": "For people who live in the city and have a pet over 6 months old. Signing up takes 5 minutes.",
+"c": "Sign up my pet"
+},
+{
+"a": "Get your dog or cat neutered for free",
+"b": "You need to live in the city. Your pet must be over 6 months old.",
+"c": "Book the surgery"
+}
+],
+"ruins": [
+[
+{
+"a": "Animal health",
+"b": "Free spaying for dogs and cats over 6 months, for residents.",
+"c": "Sign up"
+},
+"cas"
+],
+[
+{
+"a": "Spaying for dogs and cats",
+"b": "For people who live in the city. Over 6 months.",
+"c": "Sign up"
+},
+"gra"
+],
+[
+{
+"a": "Free spaying for dogs and cats",
+"b": "For people who live in the city.",
+"c": "Sign up"
+},
+"mes"
+],
+[
+{
+"a": "Free spaying for dogs and cats",
+"b": "For people who live in the city. Over 6 months.",
+"c": "Proceed"
+},
+"gen"
+]
+]
+}
+},
+{
+"onde": "m10b.1",
+"regras": [
+{
+"id": "exa",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Mostre um exemplo na ajuda: 3,5.",
+"en": "Show an example in the hint: 3.5."
+},
+"fim": {
+"pt": "Como é que eles querem que eu escreva?",
+"en": "How do they want me to write it?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"3,5",
+"4,2",
+"exemplo",
+"como",
+"ex"
+],
+"en": [
+"3.5",
+"4.2",
+"example",
+"such as",
+"like",
+"e.g",
+"eg"
+]
+}
+},
+{
+"id": "apr",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que pode ser aproximado. Nem todo mundo tem balança de gato.",
+"en": "Say that it can be approximate. Not everyone owns a cat scale."
+},
+"fim": {
+"pt": "Exato? Vou ter de levar a Pipoca à farmácia…",
+"en": "Exact? I'll have to take Popcorn to the chemist's…"
+},
+"onde": "a",
+"p": {
+"pt": [
+"aproximad*",
+"mais ou menos",
+"cerca",
+"estim*",
+"nao precisa ser exato",
+"uns"
+],
+"en": [
+"approximat*",
+"roughly",
+"about",
+"estimat*",
+"doesnt have to be exact",
+"more or less",
+"rough"
+]
+}
+},
+{
+"id": "inv",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "“Inválido” não conta o que mudar.",
+"en": "“Invalid” doesn't say what to change."
+},
+"fim": {
+"pt": "Inválida, a Pipoca? Ela está ótima.",
+"en": "Popcorn, invalid? She's perfectly fine."
+},
+"onde": "b",
+"p": {
+"pt": [
+"invalid*",
+"incorret*",
+"#422"
+],
+"en": [
+"invalid*",
+"incorrect*",
+"#422"
+]
+}
+},
+{
+"id": "num",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "No erro, diga que precisa ser um número.",
+"en": "In the error, say it has to be a number."
+},
+"onde": "b",
+"p": {
+"pt": [
+"numero*",
+"algarismo*",
+"3,5",
+"4,2"
+],
+"en": [
+"number*",
+"digit*",
+"figure*",
+"3.5",
+"4.2"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A ajuda tem espaço para 110 caracteres.",
+"en": "The hint has room for 110 characters."
+},
+"onde": "a",
+"n": 110
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O erro tem espaço para 80 caracteres.",
+"en": "The error has room for 80 characters."
+},
+"onde": "b",
+"n": 80
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Informe o peso.",
+"en": "Enter the weight."
+},
+"b": {
+"pt": "Campo peso: valor inválido.",
+"en": "Weight field: invalid value."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Um peso aproximado serve. Exemplo: 4,2",
+"b": "Use números: 3,5"
+},
+{
+"a": "Mais ou menos quantos quilos? Ex.: 3,5",
+"b": "O peso precisa ser um número."
+},
+{
+"a": "Peso estimado, por exemplo 3,5",
+"b": "Escreva em algarismos, como 3,5."
+},
+{
+"a": "Pode ser aproximado, como 3,5. Usamos para calcular a anestesia.",
+"b": "Escreva o peso só com números, como 3,5."
+},
+{
+"a": "Quanto ele pesa, mais ou menos? Por exemplo: 3,5",
+"b": "Precisamos do peso em número: troque “3 quilos e meio” por 3,5."
+}
+],
+"ruins": [
+[
+{
+"a": "Pode ser um peso aproximado.",
+"b": "Use um número, como 3,5."
+},
+"exa"
+],
+[
+{
+"a": "Escreva o peso, como 3,5.",
+"b": "Use um número, como 3,5."
+},
+"apr"
+],
+[
+{
+"a": "Peso aproximado, como 3,5.",
+"b": "Número inválido."
+},
+"inv"
+],
+[
+{
+"a": "Peso aproximado, como 3,5.",
+"b": "Confira o peso do animal."
+},
+"num"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "An approximate weight is fine. Example: 4.2",
+"b": "Use numbers: 3.5"
+},
+{
+"a": "About how many kilos? E.g. 3.5",
+"b": "The weight needs to be a number."
+},
+{
+"a": "A rough weight, for example 3.5",
+"b": "Write it in digits, such as 3.5."
+},
+{
+"a": "It can be approximate, such as 3.5. We use it to work out the anaesthetic.",
+"b": "Write the weight in numbers only, such as 3.5."
+},
+{
+"a": "Roughly how much do they weigh? For example: 3.5",
+"b": "We need the weight as a number: change “3 and a half kilos” to 3.5."
+}
+],
+"ruins": [
+[
+{
+"a": "An approximate weight is fine.",
+"b": "Use a number, such as 3.5."
+},
+"exa"
+],
+[
+{
+"a": "Write the weight, such as 3.5.",
+"b": "Use a number, such as 3.5."
+},
+"apr"
+],
+[
+{
+"a": "Approximate weight, such as 3.5.",
+"b": "Invalid number."
+},
+"inv"
+],
+[
+{
+"a": "Approximate weight, such as 3.5.",
+"b": "Check your pet's weight."
+},
+"num"
+]
+]
+}
+},
+{
+"onde": "m10b.2",
+"regras": [
+{
+"id": "proc",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Processando” é o computador falando de si. O que ele está fazendo por ela?",
+"en": "“Processing” is the computer talking about itself. What is it doing for her?"
+},
+"fim": {
+"pt": "Processando… a minha paciência.",
+"en": "Processing… my patience."
+},
+"onde": "a",
+"p": {
+"pt": [
+"process*",
+"carregando"
+],
+"en": [
+"process*",
+"loading"
+]
+}
+},
+{
+"id": "vaga",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o que está sendo feito: procurar uma vaga.",
+"en": "Say what's being done: looking for a slot."
+},
+"onde": "a",
+"p": {
+"pt": [
+"vaga*",
+"dia",
+"data",
+"horario*",
+"agenda*",
+"clinica"
+],
+"en": [
+"slot",
+"place",
+"date",
+"day",
+"time*",
+"diary",
+"appointment",
+"clinic*"
+]
+}
+},
+{
+"id": "min",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga quanto demora: até 1 minuto.",
+"en": "Say how long: up to 1 minute."
+},
+"fim": {
+"pt": "Dez segundos… travou, né?",
+"en": "Ten seconds… it's frozen, hasn't it?"
+},
+"p": {
+"pt": [
+"minuto",
+"#60 segundos",
+"1min",
+"#1 min"
+],
+"en": [
+"minute",
+"#60 seconds",
+"1min",
+"#1 min"
+]
+}
+},
+{
+"id": "ja",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Tranquilize: a inscrição já foi enviada, não precisa tocar de novo.",
+"en": "Reassure: the sign-up has been sent, no need to tap again."
+},
+"fim": {
+"pt": "Toquei mais duas vezes, por garantia.",
+"en": "I tapped twice more, just in case."
+},
+"onde": "b",
+"p": {
+"pt": [
+"ja & enviad*",
+"recebemos",
+"nao toque",
+"nao precisa tocar",
+"nao & envi*",
+"foi enviada",
+"inscricao enviada",
+"nao & de novo"
+],
+"en": [
+"weve got",
+"we have your",
+"dont tap",
+"no need to tap",
+"dont send",
+"been sent",
+"already sent",
+"received",
+"not & again",
+"no need & again",
+"only need to"
+]
+}
+},
+{
+"id": "nome",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Na entrada era “inscrição”. Mantenha o nome.",
+"en": "At the entrance it was “sign-up”. Keep the name."
+},
+"fim": {
+"pt": "Solicitação? Mas eu fiz uma inscrição.",
+"en": "Request? But I did a sign-up."
+},
+"p": {
+"pt": [
+"solicitac*",
+"requerimento",
+"pedido*"
+],
+"en": [
+"request",
+"application",
+"submission"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Esta linha tem espaço para 50 caracteres.",
+"en": "This line has room for 50 characters."
+},
+"onde": "a",
+"n": 50
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto tem espaço para 110 caracteres.",
+"en": "The text has room for 110 characters."
+},
+"onde": "b",
+"n": 110
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Processando…",
+"en": "Processing…"
+},
+"b": {
+"pt": "Aguarde.",
+"en": "Please wait."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Buscando vaga na agenda",
+"b": "Pode levar um minuto. Não toque de novo, já recebemos."
+},
+{
+"a": "Vendo os horários da clínica…",
+"b": "Inscrição enviada. Falta cerca de 1 minuto."
+},
+{
+"a": "Procurando a melhor data",
+"b": "Já está enviada! Isso demora até 1 min."
+},
+{
+"a": "Procurando um dia na clínica…",
+"b": "Leva até 1 minuto. Sua inscrição já foi enviada: não precisa tocar de novo."
+},
+{
+"a": "Estamos buscando uma vaga para a Pipoca",
+"b": "Já recebemos a inscrição. Em até um minuto mostramos a data."
+}
+],
+"ruins": [
+[
+{
+"a": "Processando vaga",
+"b": "Leva até 1 minuto. Já recebemos."
+},
+"proc"
+],
+[
+{
+"a": "Um momento",
+"b": "Leva até 1 minuto. Já recebemos."
+},
+"vaga"
+],
+[
+{
+"a": "Procurando vaga",
+"b": "Já recebemos a inscrição."
+},
+"min"
+],
+[
+{
+"a": "Procurando vaga",
+"b": "Leva até 1 minuto."
+},
+"ja"
+],
+[
+{
+"a": "Procurando vaga",
+"b": "Leva até 1 minuto. Já recebemos sua solicitação."
+},
+"nome"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Finding a slot in the diary",
+"b": "This can take a minute. Don't tap again, we've received it."
+},
+{
+"a": "Checking the clinic's times…",
+"b": "Your sign-up has been sent. About 1 minute left."
+},
+{
+"a": "Looking for the best date",
+"b": "It's already sent! This takes up to a minute."
+},
+{
+"a": "Looking for a day at the clinic…",
+"b": "It takes up to 1 minute. Your sign-up has been sent: no need to tap again."
+},
+{
+"a": "We're finding a slot for Popcorn",
+"b": "We've got your sign-up. We'll show you the date within a minute."
+}
+],
+"ruins": [
+[
+{
+"a": "Processing slot",
+"b": "It takes up to 1 minute. It's been sent."
+},
+"proc"
+],
+[
+{
+"a": "One moment",
+"b": "It takes up to 1 minute. It's been sent."
+},
+"vaga"
+],
+[
+{
+"a": "Looking for a slot",
+"b": "Your sign-up has been sent."
+},
+"min"
+],
+[
+{
+"a": "Looking for a slot",
+"b": "It takes up to 1 minute."
+},
+"ja"
+],
+[
+{
+"a": "Looking for a slot",
+"b": "It takes up to 1 minute. Your request has been sent."
+},
+"nome"
+]
+]
+}
+},
+{
+"onde": "m10c.1",
+"regras": [
+{
+"id": "def",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Deferido” obriga a Lia a procurar no dicionário.",
+"en": "“Granted” doesn't say what Popcorn got."
+},
+"fim": {
+"pt": "Deferido? Foi aceito ou não foi?",
+"en": "Granted? Was it accepted or not?"
+},
+"p": {
+"pt": [
+"deferid*"
+],
+"en": [
+"granted"
+]
+}
+},
+{
+"id": "marc",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o que está marcado: a castração.",
+"en": "Say what's booked: the surgery."
+},
+"onde": "a",
+"p": {
+"pt": [
+"marcad*",
+"castr*",
+"agendad*",
+"cirurgia",
+"confirmad*"
+],
+"en": [
+"booked",
+"spay*",
+"neuter*",
+"surgery",
+"scheduled",
+"confirmed"
+]
+}
+},
+{
+"id": "dia",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o dia, com o número: 11 de março.",
+"en": "The day is missing, with the number: 11 March."
+},
+"fim": {
+"pt": "Que dia mesmo? Vou ter de ligar.",
+"en": "Which day was it? I'll have to call."
+},
+"p": {
+"pt": [
+"#11 marco",
+"11/3",
+"11/03"
+],
+"en": [
+"march #11",
+"#11 march",
+"11/3",
+"3/11"
+]
+}
+},
+{
+"id": "hora",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta a hora: 8h.",
+"en": "The time is missing: 8 am."
+},
+"p": {
+"pt": [
+"#8",
+"oito"
+],
+"en": [
+"#8",
+"eight"
+]
+}
+},
+{
+"id": "onde",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o endereço.",
+"en": "The address is missing."
+},
+"fim": {
+"pt": "Onde? Na prefeitura?",
+"en": "Where? At City Hall?"
+},
+"p": {
+"pt": [
+"flores"
+],
+"en": [
+"flores"
+]
+}
+},
+{
+"id": "com",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o cuidado mais importante: sem comida antes.",
+"en": "The most important precaution is missing: no food beforehand."
+},
+"fim": {
+"pt": "Dei um café da manhã reforçado para ela ir forte!",
+"en": "I gave her a big breakfast to keep her strong!"
+},
+"p": {
+"pt": [
+"sem com*",
+"nao & com*",
+"sem racao",
+"nada de comida",
+"tir* & comida",
+"jejum",
+"nao & racao"
+],
+"en": [
+"no food",
+"not & eat*",
+"dont feed",
+"without food",
+"nothing to eat",
+"stop feeding",
+"take & food",
+"no more food",
+"fast*"
+]
+}
+},
+{
+"id": "prev",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Observar jejum prévio” pode ser lido de mil jeitos. Diga o que fazer com a comida.",
+"en": "“Observe prior fasting” can be read a thousand ways. Say what to do with the food."
+},
+"fim": {
+"pt": "Vou observar. Com atenção.",
+"en": "I'll observe. Very closely."
+},
+"p": {
+"pt": [
+"previo",
+"observar"
+],
+"en": [
+"prior",
+"observe"
+]
+}
+},
+{
+"id": "h22",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "A partir de que horas? 22h da véspera.",
+"en": "From what time? 10 pm the night before."
+},
+"fim": {
+"pt": "Sem comida… desde terça?",
+"en": "No food… since Tuesday?"
+},
+"onde": "b",
+"p": {
+"pt": [
+"#22",
+"dez da noite",
+"#10 noite"
+],
+"en": [
+"#10",
+"10pm",
+"#22",
+"ten"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O título tem espaço para 70 caracteres.",
+"en": "The heading has room for 70 characters."
+},
+"onde": "a",
+"n": 70
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto tem espaço para 170 caracteres.",
+"en": "The text has room for 170 characters."
+},
+"onde": "b",
+"n": 170
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Protocolo 8841-B deferido",
+"en": "Protocol 8841-B granted"
+},
+"b": {
+"pt": "Observar jejum prévio.",
+"en": "Observe prior fasting."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Castração marcada para 11/3, 8h",
+"b": "Rua das Flores, 200. Sem comida depois das 22h da véspera."
+},
+{
+"a": "Pipoca: castração na quinta, 11 de março, 8h",
+"b": "Clínica da Rua das Flores. Jejum a partir das 22h de quarta: nada de ração."
+},
+{
+"a": "Cirurgia confirmada",
+"b": "Dia 11 de março, às 8h, na clínica da Rua das Flores. Não dê comida depois das dez da noite."
+},
+{
+"a": "Castração da Pipoca: quinta, 11 de março, às 8h",
+"b": "Clínica da Rua das Flores, 200. Não dê comida a partir das 22h de quarta."
+},
+{
+"a": "Está marcado: 11 de março, 8h",
+"b": "Leve a Pipoca para castrar na Rua das Flores, 200. Na véspera, tire a comida às 22h."
+}
+],
+"ruins": [
+[
+{
+"a": "Castração deferida: 11 de março, 8h",
+"b": "Rua das Flores, 200. Sem comida a partir das 22h."
+},
+"def"
+],
+[
+{
+"a": "Castração marcada",
+"b": "Às 8h, na Rua das Flores, 200. Sem comida a partir das 22h."
+},
+"dia"
+],
+[
+{
+"a": "Castração: 11 de março, 8h",
+"b": "Sem comida a partir das 22h."
+},
+"onde"
+],
+[
+{
+"a": "Castração: 11 de março, 8h",
+"b": "Rua das Flores, 200. Chegue cedo."
+},
+"com"
+],
+[
+{
+"a": "Castração: 11 de março, 8h",
+"b": "Rua das Flores, 200. Sem comida na véspera."
+},
+"h22"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Surgery booked for 11 March, 8 am",
+"b": "200 Flores Street. No food after 10 pm the night before."
+},
+{
+"a": "Popcorn: spaying on Thursday, March 11th, 8 am",
+"b": "Flores Street clinic. Don't feed her after 10 pm on Wednesday."
+},
+{
+"a": "Surgery confirmed",
+"b": "March 11 at 8 am, at the Flores Street clinic. Nothing to eat after ten at night."
+},
+{
+"a": "Popcorn's surgery: Thursday, 11 March, 8 am",
+"b": "Clinic at 200 Flores Street. Don't feed her from 10 pm on Wednesday."
+},
+{
+"a": "It's booked: 11 March, 8 am",
+"b": "Bring Popcorn to the clinic at 200 Flores Street. The night before, take her food away at 10 pm."
+}
+],
+"ruins": [
+[
+{
+"a": "Surgery granted: 11 March, 8 am",
+"b": "200 Flores Street. No food from 10 pm."
+},
+"def"
+],
+[
+{
+"a": "Surgery booked",
+"b": "8 am, at 200 Flores Street. No food from 10 pm."
+},
+"dia"
+],
+[
+{
+"a": "Surgery: 11 March, 8 am",
+"b": "No food from 10 pm."
+},
+"onde"
+],
+[
+{
+"a": "Surgery: 11 March, 8 am",
+"b": "200 Flores Street. Come early."
+},
+"com"
+],
+[
+{
+"a": "Surgery: 11 March, 8 am",
+"b": "200 Flores Street. No food the night before."
+},
+"h22"
+]
+]
+}
+},
+{
+"onde": "m10c.2",
+"regras": [
+{
+"id": "enr",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Ainda há frase de ofício escondendo a notícia.",
+"en": "There's still office language hiding the news."
+},
+"fim": {
+"pt": "Força maior? Maior que quem?",
+"en": "Force majeure? Is that a French vet?"
+},
+"p": {
+"pt": [
+"forca maior",
+"informamos que",
+"procedimento",
+"sofrera"
+],
+"en": [
+"force majeure",
+"please be informed",
+"procedure",
+"undergo"
+]
+}
+},
+{
+"id": "cas",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga do que se trata: a castração.",
+"en": "Say what it's about: the surgery."
+},
+"p": {
+"pt": [
+"castr*",
+"cirurgia",
+"pipoca"
+],
+"en": [
+"spay*",
+"neuter*",
+"surgery",
+"popcorn*"
+]
+}
+},
+{
+"id": "mud",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que a data mudou.",
+"en": "Say that the date has changed."
+},
+"p": {
+"pt": [
+"adia*",
+"mud*",
+"pass*",
+"nova data",
+"nao sera",
+"remarc*",
+"transfer*",
+"agora"
+],
+"en": [
+"postpon*",
+"moved",
+"chang*",
+"new date",
+"reschedul*",
+"now"
+]
+}
+},
+{
+"id": "nov",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta a nova data: 16 de março.",
+"en": "The new date is missing: 16 March."
+},
+"fim": {
+"pt": "Adiada para… quando eu descobrir?",
+"en": "Postponed until… I find out?"
+},
+"p": {
+"pt": [
+"#16",
+"16/3",
+"16/03"
+],
+"en": [
+"#16",
+"16/3",
+"3/16"
+]
+}
+},
+{
+"id": "hor",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta a hora.",
+"en": "The time is missing."
+},
+"p": {
+"pt": [
+"#8",
+"oito",
+"mesmo horario",
+"mesma hora"
+],
+"en": [
+"#8",
+"eight",
+"same time"
+]
+}
+},
+{
+"id": "mot",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o motivo de verdade: a clínica alagou.",
+"en": "Give the real reason: the clinic flooded."
+},
+"fim": {
+"pt": "Esqueceram da Pipoca!",
+"en": "They forgot about Popcorn!"
+},
+"p": {
+"pt": [
+"alag*",
+"inund*",
+"agua",
+"chuva",
+"enchente"
+],
+"en": [
+"flood*",
+"water",
+"rain"
+]
+}
+},
+{
+"id": "tel",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "E quem não puder nessa data? Dê o 156.",
+"en": "What if people can't make that date? Give them 156."
+},
+"fim": {
+"pt": "Terça eu trabalho. Perdi a vaga?",
+"en": "I work on Tuesdays. Have I lost the slot?"
+},
+"p": {
+"pt": [
+"#156"
+],
+"en": [
+"#156"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O espaço aqui é de 160 caracteres. Passou disso, o aviso pode chegar em partes.",
+"en": "There's room for 160 characters here. Beyond that, the message may arrive in parts."
+},
+"n": 160
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Informamos que, por motivos de força maior, o procedimento agendado sofrerá alteração.",
+"en": "Please be informed that, due to force majeure, the scheduled procedure will undergo changes."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Castração adiada por causa da chuva: nova data 16/3, 8h. Para trocar, ligue 156."
+},
+{
+"a": "Por alagamento na clínica, a cirurgia passou para 16 de março às 8h. Ligue 156 se não puder."
+},
+{
+"a": "A clínica alagou. A castração foi remarcada para terça, dia 16, 8h. Problemas? 156"
+},
+{
+"a": "A castração da Pipoca mudou: agora é terça, 16/3, às 8h, no mesmo lugar. A clínica alagou. Não pode nesse dia? Ligue 156."
+},
+{
+"a": "Adiamos a cirurgia de quinta porque a clínica alagou. Nova data: 16 de março, 8h. Sua vaga está garantida. Dúvidas: 156."
+}
+],
+"ruins": [
+[
+{
+"a": "Por força maior, a castração mudou para 16/3, 8h. A clínica alagou. Ligue 156."
+},
+"enr"
+],
+[
+{
+"a": "A castração foi adiada porque a clínica alagou. Ligue 156."
+},
+"nov"
+],
+[
+{
+"a": "A castração mudou para 16/3, às 8h. Dúvidas: 156."
+},
+"mot"
+],
+[
+{
+"a": "A castração mudou para 16/3, às 8h, porque a clínica alagou."
+},
+"tel"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Surgery postponed because of flooding: new date 16 March, 8 am. To change it, call 156."
+},
+{
+"a": "The clinic flooded, so the surgery moved to 16 March at 8. Call 156 if you can't come."
+},
+{
+"a": "Flood at the clinic. Your pet's spaying is now on Tuesday 16th, same time. Problems? 156"
+},
+{
+"a": "Popcorn's surgery has moved: it's now Tuesday, 16 March, 8 am, same place. The clinic flooded. Can't make it? Call 156."
+},
+{
+"a": "We've postponed Thursday's surgery because the clinic flooded. New date: 16 March, 8 am. Your slot is safe. Questions: 156."
+}
+],
+"ruins": [
+[
+{
+"a": "Due to force majeure, the surgery moved to 16 March, 8 am. The clinic flooded. Call 156."
+},
+"enr"
+],
+[
+{
+"a": "The surgery was postponed because the clinic flooded. Call 156."
+},
+"nov"
+],
+[
+{
+"a": "The surgery has moved to 16 March, 8 am. Questions: 156."
+},
+"mot"
+],
+[
+{
+"a": "The surgery has moved to 16 March, 8 am, because the clinic flooded."
+},
+"tel"
+]
+]
+}
+},
+{
+"onde": "projeto.1",
+"regras": [
+{
+"id": "fer",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "O nome precisa dizer “ferramentas”, a palavra que as pessoas procuram.",
+"en": "The name needs to say “tools”, the word people search for."
+},
+"fim": {
+"pt": "Equipamento de quê? De mergulho?",
+"en": "Equipment for what? Diving?"
+},
+"onde": "a",
+"p": {
+"pt": [
+"ferrament*",
+"furadeira*"
+],
+"en": [
+"tool*",
+"drill*"
+]
+}
+},
+{
+"id": "emp",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Diga que é empréstimo.",
+"en": "Say that it's a loan."
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"emprest*",
+"pegue*",
+"pegar",
+"leve",
+"levar"
+],
+"en": [
+"borrow*",
+"lend*",
+"loan*",
+"take"
+]
+}
+},
+{
+"id": "gra",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta dizer que é de graça.",
+"en": "It doesn't say it's free."
+},
+"fim": {
+"pt": "Deve ser caro. Vou usar o sapato.",
+"en": "It must be expensive. I'll use my shoe."
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"gratis",
+"gratuit*",
+"de graca",
+"nao & pag*",
+"sem custo",
+"nao custa"
+],
+"en": [
+"free",
+"no cost",
+"no charge",
+"costs nothing",
+"dont pay"
+]
+}
+},
+{
+"id": "sete",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o prazo: 7 dias.",
+"en": "The period is missing: 7 days."
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"#7",
+"sete",
+"uma semana",
+"#1 semana"
+],
+"en": [
+"#7",
+"seven",
+"a week",
+"one week"
+]
+}
+},
+{
+"id": "bai",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta dizer para quem é: quem mora no bairro.",
+"en": "It doesn't say who it's for: people who live in the neighbourhood."
+},
+"onde": [
+"a",
+"b"
+],
+"p": {
+"pt": [
+"bairro",
+"mora*",
+"vizinh*"
+],
+"en": [
+"neighbo*",
+"live*",
+"resident*",
+"local*"
+]
+}
+},
+{
+"id": "gen",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "O botão não diz aonde leva.",
+"en": "The button doesn't say where it leads."
+},
+"onde": "c",
+"p": {
+"pt": [
+"=acessar",
+"=entrar",
+"=continuar",
+"=prosseguir",
+"=ok",
+"=iniciar"
+],
+"en": [
+"=access",
+"=enter",
+"=continue",
+"=proceed",
+"=ok",
+"=start"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O nome passou de 50 caracteres.",
+"en": "The name is over 50 characters."
+},
+"onde": "a",
+"n": 50
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "As condições passaram de 140 caracteres.",
+"en": "The conditions are over 140 characters."
+},
+"onde": "b",
+"n": 140
+},
+{
+"id": "t3",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O botão passou de 28 caracteres.",
+"en": "The button is over 28 characters."
+},
+"onde": "c",
+"n": 28
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Cessão temporária de equipamentos",
+"en": "Temporary equipment assignment"
+},
+"b": {
+"pt": "Serviço restrito à comunidade local, observado o prazo regulamentar.",
+"en": "Service restricted to the local community, subject to the statutory period."
+},
+"c": {
+"pt": "Acessar",
+"en": "Access"
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Ferramentas emprestadas",
+"b": "Gratuito para moradores do bairro, por 7 dias",
+"c": "Reservar"
+},
+{
+"a": "Empréstimo de ferramentas grátis",
+"b": "Quem mora aqui no bairro leva por sete dias.",
+"c": "Ver lista"
+},
+{
+"a": "Furadeira, serra e outras ferramentas",
+"b": "Emprestamos de graça aos vizinhos por 1 semana.",
+"c": "Fazer uma reserva"
+},
+{
+"a": "Empréstimo de ferramentas",
+"b": "É grátis, por 7 dias, para quem mora no bairro.",
+"c": "Escolher ferramentas"
+},
+{
+"a": "Pegue uma ferramenta emprestada",
+"b": "Mora no bairro? Leve para casa por uma semana, sem pagar nada.",
+"c": "Ver as ferramentas"
+}
+],
+"ruins": [
+[
+{
+"a": "Empréstimo de equipamentos",
+"b": "Grátis por 7 dias para quem mora no bairro.",
+"c": "Escolher"
+},
+"fer"
+],
+[
+{
+"a": "Empréstimo de ferramentas",
+"b": "Por 7 dias, para quem mora no bairro.",
+"c": "Escolher"
+},
+"gra"
+],
+[
+{
+"a": "Empréstimo de ferramentas",
+"b": "Grátis para quem mora no bairro.",
+"c": "Escolher"
+},
+"sete"
+],
+[
+{
+"a": "Empréstimo de ferramentas",
+"b": "Grátis por 7 dias para quem mora no bairro.",
+"c": "Acessar"
+},
+"gen"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Free tool loans",
+"b": "For local residents, for 7 days",
+"c": "Reserve"
+},
+{
+"a": "Borrow a drill or a saw",
+"b": "Free for a week if you live nearby.",
+"c": "See the list"
+},
+{
+"a": "Neighbourhood tools",
+"b": "We lend them for free to residents for seven days.",
+"c": "Make a reservation"
+},
+{
+"a": "Borrow tools",
+"b": "It's free, for 7 days, for people who live in the neighbourhood.",
+"c": "Choose tools"
+},
+{
+"a": "Borrow a tool for free",
+"b": "Live in the neighbourhood? Take it home for a week.",
+"c": "See the tools"
+}
+],
+"ruins": [
+[
+{
+"a": "Borrow equipment",
+"b": "Free for 7 days if you live nearby.",
+"c": "Choose"
+},
+"fer"
+],
+[
+{
+"a": "Borrow tools",
+"b": "For 7 days if you live nearby.",
+"c": "Choose"
+},
+"gra"
+],
+[
+{
+"a": "Borrow tools",
+"b": "Free if you live nearby.",
+"c": "Choose"
+},
+"sete"
+],
+[
+{
+"a": "Borrow tools",
+"b": "Free for 7 days if you live nearby.",
+"c": "Access"
+},
+"gen"
+]
+]
+}
+},
+{
+"onde": "projeto.2",
+"regras": [
+{
+"id": "tel",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "“Contato” pode ser e-mail, nome, endereço. Peça o telefone.",
+"en": "“Contact” could be an email, a name, an address. Ask for the phone number."
+},
+"onde": "a",
+"p": {
+"pt": [
+"celular",
+"telefone",
+"whatsapp",
+"numero"
+],
+"en": [
+"phone*",
+"mobile*",
+"cell*",
+"number"
+]
+}
+},
+{
+"id": "mot",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o motivo: avisar quando a ferramenta estiver pronta.",
+"en": "The reason is missing: to say when the tool is ready."
+},
+"onde": "b",
+"p": {
+"pt": [
+"avis*",
+"mensagem",
+"quando & pront*",
+"chamar",
+"sms",
+"contar quando"
+],
+"en": [
+"tell you",
+"let you know",
+"message",
+"text you",
+"when & ready",
+"notify",
+"alert",
+"text"
+]
+}
+},
+{
+"id": "pro",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Avisar de quê? Diga que é sobre a ferramenta.",
+"en": "To say what? Explain that it's about the tool."
+},
+"onde": "b",
+"p": {
+"pt": [
+"pront*",
+"ferrament*",
+"retirar",
+"buscar",
+"reserva"
+],
+"en": [
+"ready",
+"tool*",
+"pick up",
+"pickup",
+"collect*",
+"reservation"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O nome do campo passou de 30 caracteres.",
+"en": "The field name is over 30 characters."
+},
+"onde": "a",
+"n": 30
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A ajuda passou de 110 caracteres.",
+"en": "The hint is over 110 characters."
+},
+"onde": "b",
+"n": 110
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Contato",
+"en": "Contact"
+},
+"b": {
+"pt": "Campo obrigatório.",
+"en": "Required field."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Número de celular",
+"b": "Para avisar que a reserva está pronta"
+},
+{
+"a": "Telefone",
+"b": "Você recebe um SMS quando for a hora de buscar."
+},
+{
+"a": "WhatsApp",
+"b": "Avisaremos quando a ferramenta chegar."
+},
+{
+"a": "Celular, com DDD",
+"b": "Usamos só para avisar quando a ferramenta estiver pronta."
+},
+{
+"a": "Seu telefone",
+"b": "Mandamos uma mensagem quando você puder retirar. Nada de propaganda."
+}
+],
+"ruins": [
+[
+{
+"a": "Seu contato",
+"b": "Para avisar quando a ferramenta estiver pronta"
+},
+"tel"
+],
+[
+{
+"a": "Telefone",
+"b": "Obrigatório, com DDD."
+},
+"mot"
+],
+[
+{
+"a": "Telefone",
+"b": "Para mandar avisos."
+},
+"pro"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Mobile phone",
+"b": "To let you know the tool is ready"
+},
+{
+"a": "Phone number",
+"b": "You'll get a text when it's time to collect it."
+},
+{
+"a": "Your number",
+"b": "We'll notify you when your tool is ready."
+},
+{
+"a": "Mobile number",
+"b": "We only use it to tell you when the tool is ready."
+},
+{
+"a": "Your phone number",
+"b": "We'll send a message when you can pick it up. No adverts."
+}
+],
+"ruins": [
+[
+{
+"a": "Your contact",
+"b": "To let you know when the tool is ready"
+},
+"tel"
+],
+[
+{
+"a": "Phone number",
+"b": "Required, with area code."
+},
+"mot"
+],
+[
+{
+"a": "Phone number",
+"b": "So we can message you."
+},
+"pro"
+]
+]
+}
+},
+{
+"onde": "projeto.3",
+"regras": [
+{
+"id": "cod",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "O código e o “não permitida” não dizem qual é o limite.",
+"en": "The code and the “not allowed” don't say what the limit is."
+},
+"p": {
+"pt": [
+"erro 409",
+"#409",
+"invalid*",
+"nao permitid*"
+],
+"en": [
+"error 409",
+"#409",
+"invalid*",
+"not allowed",
+"not permitted"
+]
+}
+},
+{
+"id": "dois",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o limite: 2 ferramentas.",
+"en": "State the limit: 2 tools."
+},
+"fim": {
+"pt": "Quantas, então?",
+"en": "How many, then?"
+},
+"p": {
+"pt": [
+"#2",
+"duas",
+"dois"
+],
+"en": [
+"#2",
+"two"
+]
+}
+},
+{
+"id": "ac",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o que fazer: desmarcar uma.",
+"en": "Say what to do: untick one."
+},
+"fim": {
+"pt": "Sei o limite. E o botão continua parado.",
+"en": "I know the limit. And the button's still stuck."
+},
+"p": {
+"pt": [
+"desmarqu*",
+"tir*",
+"escolh*",
+"remov*",
+"deix*",
+"reserv* & depois",
+"retir*",
+"selecion*"
+],
+"en": [
+"untick*",
+"uncheck*",
+"remove*",
+"choose",
+"pick",
+"deselect*",
+"take one off",
+"leave one",
+"drop one",
+"select"
+]
+}
+},
+{
+"id": "culpa",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "A Lia não sabia do limite. Não a culpe.",
+"en": "Lia didn't know about the limit. Don't blame her."
+},
+"p": {
+"pt": [
+"voce errou",
+"ganancia",
+"calma",
+"exager*"
+],
+"en": [
+"you made a mistake",
+"greedy",
+"calm down",
+"too greedy"
+]
+}
+},
+{
+"id": "t",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A mensagem passou de 100 caracteres.",
+"en": "The message is over 100 characters."
+},
+"n": 100
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Erro 409: quantidade não permitida.",
+"en": "Error 409: quantity not allowed."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Escolha no máximo 2 ferramentas"
+},
+{
+"a": "O limite é de duas ferramentas. Tire uma da lista."
+},
+{
+"a": "Só dá para reservar 2 de cada vez: remova uma"
+},
+{
+"a": "Você pode levar 2 ferramentas por vez. Desmarque uma para continuar."
+},
+{
+"a": "São até duas ferramentas por pessoa, e há três marcadas. Qual fica para depois?"
+}
+],
+"ruins": [
+[
+{
+"a": "Erro 409: escolha 2 ferramentas"
+},
+"cod"
+],
+[
+{
+"a": "Você marcou ferramentas demais. Desmarque uma."
+},
+"dois"
+],
+[
+{
+"a": "O limite é de 2 ferramentas por pessoa."
+},
+"ac"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Choose no more than 2 tools"
+},
+{
+"a": "The limit is two tools. Remove one from the list."
+},
+{
+"a": "You can only reserve 2 at a time: uncheck one"
+},
+{
+"a": "You can take 2 tools at a time. Untick one to continue."
+},
+{
+"a": "It's up to two tools per person, and three are ticked. Which one would you leave for later?"
+}
+],
+"ruins": [
+[
+{
+"a": "Error 409: choose 2 tools"
+},
+"cod"
+],
+[
+{
+"a": "You ticked too many tools. Untick one."
+},
+"dois"
+],
+[
+{
+"a": "The limit is 2 tools per person."
+},
+"ac"
+]
+]
+}
+},
+{
+"onde": "projeto.4",
+"regras": [
+{
+"id": "fals",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "O texto afirma algo que o sistema não sabe. Diga que ainda não há confirmação.",
+"en": "The text claims something the system doesn't know. Say that there's no confirmation yet."
+},
+"fim": {
+"pt": "Reservada! Vou lá buscar… Como assim, “que reserva”?",
+"en": "Reserved! Off I go… What do you mean, “what reservation”?"
+},
+"p": {
+"pt": [
+"sucesso",
+"~reserva feita",
+"~reserva confirmada",
+"~foi reservada",
+"~esta reservada",
+"~reserva efetuada",
+"~reserva garantida",
+"tudo certo",
+"nao foi reservada",
+"reserva nao foi feita",
+"falhou"
+],
+"en": [
+"success*",
+"~reservation confirmed",
+"~is reserved",
+"~has been reserved",
+"~youre booked",
+"~reservation complete",
+"all set",
+"was not reserved",
+"wasnt reserved",
+"failed"
+]
+}
+},
+{
+"id": "inc",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga que ainda não se sabe se a reserva foi feita.",
+"en": "Say that it isn't known yet whether the reservation went through."
+},
+"p": {
+"pt": [
+"ainda nao",
+"nao sabemos",
+"nao recebemos",
+"sem confirmacao",
+"esperando",
+"aguardando",
+"nao & confirm*",
+"nao & respond*",
+"falta a confirmacao",
+"estamos confirmando",
+"sem resposta"
+],
+"en": [
+"dont know",
+"not yet",
+"havent",
+"hasnt",
+"still waiting",
+"waiting for",
+"no confirmation",
+"not confirmed",
+"isnt confirmed",
+"no answer",
+"still checking",
+"yet to",
+"still confirming",
+"arent sure"
+]
+}
+},
+{
+"id": "qdo",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga até quando sai a resposta: 18h.",
+"en": "Say when the answer will come by: 6 pm."
+},
+"fim": {
+"pt": "Espero até quando? Até o Natal?",
+"en": "How long do I wait? Until Christmas?"
+},
+"p": {
+"pt": [
+"#18",
+"seis da tarde",
+"#6 tarde"
+],
+"en": [
+"#6",
+"6pm",
+"six",
+"#18"
+]
+}
+},
+{
+"id": "nao2",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Peça para não tentar de novo: criaria duas reservas.",
+"en": "Ask people not to try again: it would create two reservations."
+},
+"fim": {
+"pt": "Tentei mais quatro vezes. Agora tenho cinco furadeiras?",
+"en": "I tried four more times. Do I have five drills now?"
+},
+"p": {
+"pt": [
+"nao & de novo",
+"nao & outra",
+"nao & novamente",
+"nao precisa",
+"nao repita",
+"nao refaca",
+"nao & outro",
+"nao tente"
+],
+"en": [
+"dont & again",
+"no need",
+"not & again",
+"dont & another",
+"dont repeat",
+"dont need",
+"without trying again"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O título passou de 60 caracteres.",
+"en": "The heading is over 60 characters."
+},
+"onde": "a",
+"n": 60
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto passou de 150 caracteres.",
+"en": "The text is over 150 characters."
+},
+"onde": "b",
+"n": 150
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Reserva efetuada com sucesso!",
+"en": "Reservation successful!"
+},
+"b": {
+"pt": "Aguarde o processamento.",
+"en": "Please wait for processing."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Aguardando a confirmação da biblioteca",
+"b": "Avisamos você até as 18h. Não faça outra reserva."
+},
+{
+"a": "Reserva sem confirmação por enquanto",
+"b": "A resposta chega por mensagem até 18h. Não é para pedir de novo."
+},
+{
+"a": "Estamos confirmando a sua reserva",
+"b": "Ainda não temos resposta. Até as 18h avisamos. Não precisa fazer nada."
+},
+{
+"a": "Ainda não confirmamos a sua reserva",
+"b": "A biblioteca não respondeu. Mandamos uma mensagem até as 18h. Não precisa reservar de novo."
+},
+{
+"a": "Não sabemos ainda se a reserva deu certo",
+"b": "Você recebe a resposta por mensagem hoje, até as 18h. Não tente outra vez: pode criar duas reservas."
+}
+],
+"ruins": [
+[
+{
+"a": "Reserva feita!",
+"b": "Confirmamos até as 18h. Não precisa reservar de novo."
+},
+"fals"
+],
+[
+{
+"a": "Ainda não confirmamos a reserva",
+"b": "Aguarde a mensagem. Não reserve de novo."
+},
+"qdo"
+],
+[
+{
+"a": "Ainda não confirmamos a reserva",
+"b": "Mandamos uma mensagem até as 18h."
+},
+"nao2"
+],
+[
+{
+"a": "Sua reserva falhou",
+"b": "Mandamos uma mensagem até as 18h. Não tente de novo."
+},
+"fals"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Waiting for the library to confirm",
+"b": "We'll tell you by 6 pm. Please don't make another reservation."
+},
+{
+"a": "No confirmation yet",
+"b": "The answer will come by message before 6 pm. Don't try again."
+},
+{
+"a": "We're still checking your reservation",
+"b": "You'll hear from us by 6pm. You don't need to do anything."
+},
+{
+"a": "We haven't confirmed your reservation yet",
+"b": "The library hasn't answered. We'll message you by 6 pm. No need to reserve again."
+},
+{
+"a": "We don't know yet if your reservation went through",
+"b": "You'll get the answer by message today, by 6 pm. Please don't try again: it could create two reservations."
+}
+],
+"ruins": [
+[
+{
+"a": "Reservation confirmed!",
+"b": "We'll message you by 6 pm. Don't reserve again."
+},
+"fals"
+],
+[
+{
+"a": "Your reservation isn't confirmed yet",
+"b": "Wait for our message. Don't reserve again."
+},
+"qdo"
+],
+[
+{
+"a": "Your reservation isn't confirmed yet",
+"b": "We'll message you by 6 pm."
+},
+"nao2"
+],
+[
+{
+"a": "Your reservation failed",
+"b": "We'll message you by 6 pm. Don't try again."
+},
+"fals"
+]
+]
+}
+},
+{
+"onde": "projeto.5",
+"regras": [
+{
+"id": "sol",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Ainda há palavra de formulário. Era “reserva” até agora, e a coisa é uma furadeira.",
+"en": "There's still form language. It was “reservation” so far, and the thing is a drill."
+},
+"p": {
+"pt": [
+"solicitacao",
+"item",
+"conforme",
+"instrucoes"
+],
+"en": [
+"request",
+"item",
+"according to",
+"instructions"
+]
+}
+},
+{
+"id": "fur",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o que foi reservado: a furadeira.",
+"en": "Say what was reserved: the drill."
+},
+"p": {
+"pt": [
+"furadeira*",
+"ferrament*"
+],
+"en": [
+"drill*",
+"tool*"
+]
+}
+},
+{
+"id": "dia",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o dia da retirada: 5 de agosto.",
+"en": "The pick-up day is missing: 5 August."
+},
+"p": {
+"pt": [
+"#5 agosto",
+"5/8",
+"05/08"
+],
+"en": [
+"#5 august",
+"august #5",
+"5/8",
+"8/5",
+"#5 aug",
+"aug #5"
+]
+}
+},
+{
+"id": "hor",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o horário: das 9h às 12h.",
+"en": "The time is missing: 9 am to noon."
+},
+"p": {
+"pt": [
+"#9",
+"nove"
+],
+"en": [
+"#9",
+"nine",
+"9am"
+]
+}
+},
+{
+"id": "lug",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o endereço.",
+"en": "The address is missing."
+},
+"p": {
+"pt": [
+"ipe"
+],
+"en": [
+"ipe"
+]
+}
+},
+{
+"id": "doc",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o que levar: documento com foto.",
+"en": "What to bring is missing: photo ID."
+},
+"fim": {
+"pt": "Uma hora na fila. “Documento?” Ah, não.",
+"en": "An hour in the queue. “ID?” Oh, no."
+},
+"p": {
+"pt": [
+"documento*",
+"identidade",
+"rg",
+"cnh"
+],
+"en": [
+"id",
+"document*",
+"identification",
+"passport",
+"licence",
+"license"
+]
+}
+},
+{
+"id": "dev",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta a data da devolução: 12 de agosto.",
+"en": "The return date is missing: 12 August."
+},
+"p": {
+"pt": [
+"#12 agosto",
+"12/8",
+"12/08",
+"devol* & #12"
+],
+"en": [
+"#12 august",
+"august #12",
+"12/8",
+"8/12",
+"return* & #12",
+"#12 aug",
+"aug #12"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O título passou de 60 caracteres.",
+"en": "The heading is over 60 characters."
+},
+"onde": "a",
+"n": 60
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Os detalhes passaram de 180 caracteres.",
+"en": "The details are over 180 characters."
+},
+"onde": "b",
+"n": 180
+}
+],
+"campos": [
+"a",
+"b"
+],
+"ini": {
+"a": {
+"pt": "Solicitação concluída",
+"en": "Request completed"
+},
+"b": {
+"pt": "Retire o item conforme as instruções.",
+"en": "Collect the item according to the instructions."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Reserva confirmada: furadeira",
+"b": "Busque em 5/8, entre 9h e 12h, Rua do Ipê, 40, com RG. Devolva em 12/8."
+},
+{
+"a": "Furadeira separada para você",
+"b": "Dia 5 de agosto, a partir das 9h. Rua do Ipê, 40. Leve sua identidade. Devolver até 12 de agosto."
+},
+{
+"a": "Pode buscar a furadeira em 5 de agosto",
+"b": "Das 9h ao meio-dia na Rua do Ipê, 40. Não esqueça o documento. Devolva até o dia 12."
+},
+{
+"a": "Furadeira reservada",
+"b": "Retire na quinta, 5 de agosto, das 9h às 12h, na Rua do Ipê, 40. Leve documento com foto. Devolva até quinta, 12 de agosto."
+},
+{
+"a": "Sua furadeira espera você em 5 de agosto",
+"b": "Rua do Ipê, 40, das 9h às 12h. Traga documento com foto. A devolução é em 12 de agosto."
+}
+],
+"ruins": [
+[
+{
+"a": "Solicitação: furadeira",
+"b": "Retire em 5 de agosto, 9h, Rua do Ipê, 40, com documento. Devolva em 12 de agosto."
+},
+"sol"
+],
+[
+{
+"a": "Furadeira reservada",
+"b": "Retire na quinta, às 9h, na Rua do Ipê, 40, com documento. Devolva em 12 de agosto."
+},
+"dia"
+],
+[
+{
+"a": "Furadeira reservada",
+"b": "Retire em 5 de agosto, às 9h, na Rua do Ipê, 40. Devolva em 12 de agosto."
+},
+"doc"
+],
+[
+{
+"a": "Furadeira reservada",
+"b": "Retire em 5 de agosto, às 9h, na Rua do Ipê, 40, com documento."
+},
+"dev"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Reservation confirmed: drill",
+"b": "Collect it on August 5, 9 am to 12 pm, 40 Ipê Street, with ID. Return by August 12."
+},
+{
+"a": "Your drill is ready on 5 August",
+"b": "From 9 am at 40 Ipê Street. Bring your passport or licence. Return it by the 12th."
+},
+{
+"a": "You can pick up your drill on 5 August",
+"b": "9 to 12, 40 Ipê Street. Don't forget your ID. Bring it back by 12 August."
+},
+{
+"a": "Your drill is reserved",
+"b": "Pick it up on Thursday, 5 August, 9 am to noon, at 40 Ipê Street. Bring photo ID. Return it by Thursday, 12 August."
+},
+{
+"a": "Your drill will be waiting on 5 August",
+"b": "40 Ipê Street, 9 am to noon. Bring photo ID. Return date: 12 August."
+}
+],
+"ruins": [
+[
+{
+"a": "Request: drill",
+"b": "Pick up on 5 August, 9 am, 40 Ipê Street, with ID. Return by 12 August."
+},
+"sol"
+],
+[
+{
+"a": "Drill reserved",
+"b": "Pick it up on Thursday, 9 am, 40 Ipê Street, with ID. Return by 12 August."
+},
+"dia"
+],
+[
+{
+"a": "Drill reserved",
+"b": "Pick it up on 5 August, 9 am, 40 Ipê Street. Return by 12 August."
+},
+"doc"
+],
+[
+{
+"a": "Drill reserved",
+"b": "Pick it up on 5 August, 9 am, 40 Ipê Street, with ID."
+},
+"dev"
+]
+]
+}
+},
+{
+"onde": "projeto.7",
+"regras": [
+{
+"id": "enr",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Ainda há frase pronta escondendo a notícia.",
+"en": "There's still a stock phrase hiding the news."
+},
+"fim": {
+"pt": "Operacionais? Operaram a furadeira?",
+"en": "Operational? Did the drill have surgery?"
+},
+"p": {
+"pt": [
+"motivos operacionais",
+"sofreu alterac*",
+"ocorrido",
+"transtorno*",
+"indisponibilidade"
+],
+"en": [
+"operational reasons",
+"undergone",
+"inconvenience",
+"unavailability",
+"unforeseen"
+]
+}
+},
+{
+"id": "fur",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga do que se trata: a furadeira.",
+"en": "Say what it's about: the drill."
+},
+"p": {
+"pt": [
+"furadeira*"
+],
+"en": [
+"drill*"
+]
+}
+},
+{
+"id": "que",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga o motivo de verdade: ela quebrou.",
+"en": "Give the real reason: it's broken."
+},
+"p": {
+"pt": [
+"quebr*",
+"estrag*",
+"conserto",
+"defeito",
+"com problema",
+"pifou",
+"danific*",
+"nao funciona"
+],
+"en": [
+"broke*",
+"repair*",
+"damaged",
+"faulty",
+"not work*",
+"doesnt work",
+"being fixed"
+]
+}
+},
+{
+"id": "alt",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Dê a saída: retirar outra na Vila Nova.",
+"en": "Give the way out: pick up another at Vila Nova."
+},
+"fim": {
+"pt": "E o meu quadro? E o meu sábado?",
+"en": "What about my picture? What about my Saturday?"
+},
+"p": {
+"pt": [
+"vila nova"
+],
+"en": [
+"vila nova"
+]
+}
+},
+{
+"id": "qdo",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga quando: no mesmo dia e horário.",
+"en": "Say when: same day and time."
+},
+"p": {
+"pt": [
+"mesmo dia",
+"mesma data",
+"mesmo horario",
+"mesma hora",
+"#5 agosto",
+"5/8",
+"amanha",
+"quinta"
+],
+"en": [
+"same day",
+"same time",
+"same date",
+"#5 august",
+"august #5",
+"tomorrow",
+"thursday"
+]
+}
+},
+{
+"id": "tom",
+"tipo": "evita",
+"erro": "tom",
+"msg": {
+"pt": "Ela se preparou para amanhã. Sem gracinha.",
+"en": "She's all set for tomorrow. No jokes."
+},
+"p": {
+"pt": [
+"infelizmente aconteceu",
+"ops",
+"xi",
+"que azar",
+"haha",
+"calma"
+],
+"en": [
+"oops",
+"bad luck",
+"haha",
+"calm down",
+"uh oh"
+]
+}
+},
+{
+"id": "t",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A mensagem passou de 200 caracteres.",
+"en": "The message is over 200 characters."
+},
+"n": 200
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Por motivos operacionais, sua reserva sofreu alterações. Lamentamos o ocorrido.",
+"en": "For operational reasons, your reservation has undergone changes. We regret the inconvenience."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "A furadeira está no conserto. Retire outra na Vila Nova, mesmo dia e hora."
+},
+{
+"a": "Nossa furadeira quebrou ontem. Você pode pegar uma igual na biblioteca da Vila Nova amanhã, das 9h às 12h."
+},
+{
+"a": "Mudança na reserva: furadeira com defeito. Busque na Vila Nova em 5/8, no mesmo horário."
+},
+{
+"a": "A furadeira que você reservou quebrou. Há outra na Biblioteca da Vila Nova: retire lá, no mesmo dia e horário. Prefere esperar o conserto? Fica pronta em 20 de agosto."
+},
+{
+"a": "Sua reserva mudou de lugar: a furadeira quebrou e separamos outra na Vila Nova. Quinta, 5 de agosto, das 9h às 12h. Desculpe o aviso em cima da hora."
+}
+],
+"ruins": [
+[
+{
+"a": "Por motivos operacionais, retire a furadeira na Vila Nova, no mesmo dia, pois a outra quebrou."
+},
+"enr"
+],
+[
+{
+"a": "Retire a furadeira na Vila Nova, no mesmo dia e horário."
+},
+"que"
+],
+[
+{
+"a": "A furadeira quebrou. O conserto vai até 20 de agosto."
+},
+"alt"
+],
+[
+{
+"a": "A furadeira quebrou. Retire outra na Vila Nova."
+},
+"qdo"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "The drill is being repaired. Pick up another at Vila Nova, same day and time."
+},
+{
+"a": "Our drill broke yesterday. You can get the same one at the Vila Nova library tomorrow, 9 am to noon."
+},
+{
+"a": "Change to your reservation: the drill is faulty. Collect one from Vila Nova on 5 August, same time."
+},
+{
+"a": "The drill you reserved is broken. There's another one at the Vila Nova library: pick it up there, same day and time. Rather wait for the repair? It'll be ready on 20 August."
+},
+{
+"a": "Your reservation has moved: the drill broke and we've set aside another at Vila Nova. Thursday, 5 August, 9 am to noon. Sorry for the late notice."
+}
+],
+"ruins": [
+[
+{
+"a": "For operational reasons, pick up the drill at Vila Nova, same day, as the other one broke."
+},
+"enr"
+],
+[
+{
+"a": "Pick up the drill at Vila Nova, same day and time."
+},
+"que"
+],
+[
+{
+"a": "The drill is broken. The repair will take until 20 August."
+},
+"alt"
+],
+[
+{
+"a": "The drill is broken. Pick up another at Vila Nova."
+},
+"qdo"
+]
+]
+}
+},
+{
+"onde": "projeto.8",
+"regras": [
+{
+"id": "vago",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "“Claras” é opinião. Diga o formato.",
+"en": "“Clear” is an opinion. State the format."
+},
+"onde": "a",
+"p": {
+"pt": [
+"claras",
+"clara",
+"adequad*",
+"bom senso"
+],
+"en": [
+"clear",
+"appropriate",
+"common sense",
+"suitable"
+]
+}
+},
+{
+"id": "mes",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga como escrever o mês: por extenso.",
+"en": "Say how to write the month: in words."
+},
+"onde": "a",
+"p": {
+"pt": [
+"mes",
+"por extenso",
+"extenso"
+],
+"en": [
+"month*",
+"in words",
+"in full",
+"spelled out",
+"spell*"
+]
+}
+},
+{
+"id": "sem",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta o dia da semana.",
+"en": "The weekday is missing."
+},
+"onde": "a",
+"p": {
+"pt": [
+"semana",
+"segunda",
+"quinta"
+],
+"en": [
+"weekday*",
+"day of the week",
+"week",
+"thursday"
+]
+}
+},
+{
+"id": "pq",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "O porquê precisa contar o que dá errado: 05/08 muda de sentido entre países.",
+"en": "The reason has to say what goes wrong: 05/08 changes meaning between countries."
+},
+"onde": "b",
+"p": {
+"pt": [
+"pais*",
+"confund*",
+"confus*",
+"maio",
+"ordem",
+"troc*",
+"erra*",
+"lembr*",
+"agenda*",
+"planej*",
+"organiz*",
+"ambig*",
+"duvida*",
+"entend*"
+],
+"en": [
+"countr*",
+"confus*",
+"may",
+"order",
+"mix*",
+"wrong",
+"remember*",
+"plan*",
+"ambig*",
+"misread*",
+"mistake*",
+"understand*",
+"us"
+]
+}
+},
+{
+"id": "ex",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "O exemplo precisa seguir a regra, com o mês escrito.",
+"en": "The example has to follow the rule, with the month written out."
+},
+"onde": "c",
+"p": {
+"pt": [
+"janeiro",
+"fevereiro",
+"marco",
+"abril",
+"maio",
+"junho",
+"julho",
+"agosto",
+"setembro",
+"outubro",
+"novembro",
+"dezembro"
+],
+"en": [
+"january",
+"february",
+"march",
+"april",
+"may",
+"june",
+"july",
+"august",
+"september",
+"october",
+"november",
+"december"
+]
+}
+},
+{
+"id": "t1",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "A regra passou de 130 caracteres.",
+"en": "The rule is over 130 characters."
+},
+"onde": "a",
+"n": 130
+},
+{
+"id": "t2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O porquê passou de 140 caracteres.",
+"en": "The reason is over 140 characters."
+},
+"onde": "b",
+"n": 140
+},
+{
+"id": "t3",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O exemplo passou de 110 caracteres.",
+"en": "The example is over 110 characters."
+},
+"onde": "c",
+"n": 110
+}
+],
+"campos": [
+"a",
+"b",
+"c"
+],
+"ini": {
+"a": {
+"pt": "Use datas claras.",
+"en": "Use clear dates."
+},
+"b": {
+"pt": "Fica melhor.",
+"en": "It looks better."
+},
+"c": {
+"pt": "Ex.: 05/08.",
+"en": "E.g. 05/08."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Dia da semana e mês por extenso, sempre.",
+"b": "A ordem muda de país para país.",
+"c": "sexta, 3 de março"
+},
+{
+"a": "Escreva o nome do mês e o dia da semana",
+"b": "Evita confusão entre dia e mês",
+"c": "“segunda, 10 de maio”"
+},
+{
+"a": "Nunca use só números: ponha o mês e o dia da semana em palavras",
+"b": "As pessoas erram a data",
+"c": "terça, 9 de junho"
+},
+{
+"a": "Escreva o dia da semana, o número e o mês por extenso.",
+"b": "“05/08” é agosto no Brasil e maio nos Estados Unidos. O dia da semana ajuda a se organizar.",
+"c": "Isto: “quinta, 5 de agosto”. Não aquilo: “05/08”."
+},
+{
+"a": "Data tem três partes: dia da semana, dia e mês escrito.",
+"b": "Assim ninguém troca o dia pelo mês.",
+"c": "“Devolva até quinta, 19 de agosto.”"
+}
+],
+"ruins": [
+[
+{
+"a": "Use datas claras, com o mês e o dia da semana.",
+"b": "A ordem muda entre países.",
+"c": "quinta, 5 de agosto"
+},
+"vago"
+],
+[
+{
+"a": "Escreva o dia da semana.",
+"b": "A ordem muda entre países.",
+"c": "quinta, 5 de agosto"
+},
+"mes"
+],
+[
+{
+"a": "Escreva o dia da semana e o mês por extenso.",
+"b": "É o nosso padrão.",
+"c": "quinta, 5 de agosto"
+},
+"pq"
+],
+[
+{
+"a": "Escreva o dia da semana e o mês por extenso.",
+"b": "A ordem muda entre países.",
+"c": "05/08"
+},
+"ex"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Weekday and month in full, always.",
+"b": "The order changes from country to country.",
+"c": "Friday, 3 March"
+},
+{
+"a": "Write the name of the month and the day of the week",
+"b": "It avoids confusion between day and month",
+"c": "“Monday, 10 May”"
+},
+{
+"a": "Never use numbers only: spell out the month and add the weekday",
+"b": "People get the date wrong",
+"c": "Tuesday, 9 June"
+},
+{
+"a": "Write the weekday, the number and the month in words.",
+"b": "“05/08” is August in Brazil and May in the United States. The weekday helps people plan.",
+"c": "This: “Thursday, 5 August”. Not this: “05/08”."
+},
+{
+"a": "A date has three parts: weekday, day and month in words.",
+"b": "That way nobody mixes up the day and the month.",
+"c": "“Return it by Thursday, 19 August.”"
+}
+],
+"ruins": [
+[
+{
+"a": "Use clear dates, with the month and the weekday.",
+"b": "The order changes between countries.",
+"c": "Thursday, 5 August"
+},
+"vago"
+],
+[
+{
+"a": "Write the weekday.",
+"b": "The order changes between countries.",
+"c": "Thursday, 5 August"
+},
+"mes"
+],
+[
+{
+"a": "Write the weekday and the month in words.",
+"b": "It's our standard.",
+"c": "Thursday, 5 August"
+},
+"pq"
+],
+[
+{
+"a": "Write the weekday and the month in words.",
+"b": "The order changes between countries.",
+"c": "05/08"
+},
+"ex"
+]
+]
+}
+},
+{
+"onde": "projeto.11",
+"regras": [
+{
+"id": "dev",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga a ação: devolver.",
+"en": "Name the action: return it."
+},
+"p": {
+"pt": [
+"devolv*",
+"devoluc*",
+"entreg*",
+"traga*",
+"trazer"
+],
+"en": [
+"return*",
+"bring*",
+"due",
+"give it back",
+"back"
+]
+}
+},
+{
+"id": "dat",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Dê a data: 19 de agosto.",
+"en": "Give the date: 19 August."
+},
+"p": {
+"pt": [
+"#19 agosto",
+"19/8",
+"19/08"
+],
+"en": [
+"#19 august",
+"august #19",
+"19/8",
+"8/19",
+"#19 aug",
+"aug #19"
+]
+}
+},
+{
+"id": "hor",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Dê a hora: até as 18h.",
+"en": "Give the time: by 6 pm."
+},
+"p": {
+"pt": [
+"#18",
+"seis da tarde"
+],
+"en": [
+"#6",
+"6pm",
+"six",
+"#18"
+]
+}
+},
+{
+"id": "t",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O texto passou de 100 caracteres.",
+"en": "The text is over 100 characters."
+},
+"n": 100
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Fique com ela por 14 dias.",
+"en": "Keep it for 14 days."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Devolver em 19/8, até 18h"
+},
+{
+"a": "Traga de volta até as 18h do dia 19 de agosto"
+},
+{
+"a": "Entregue a furadeira até 19 de agosto às 18 horas"
+},
+{
+"a": "Devolva até quinta, 19 de agosto, às 18h."
+},
+{
+"a": "Você tem 14 dias: a devolução é até 19 de agosto, às 18h."
+}
+],
+"ruins": [
+[
+{
+"a": "Devolva em 14 dias, até as 18h."
+},
+"dat"
+],
+[
+{
+"a": "Devolva até quinta, 19 de agosto."
+},
+"hor"
+],
+[
+{
+"a": "Até 19 de agosto, às 18h."
+},
+"dev"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Return by August 19, 6 pm"
+},
+{
+"a": "Bring it back before 6pm on 19 August"
+},
+{
+"a": "Due back on Thursday 19 August by 6 pm"
+},
+{
+"a": "Return it by 6 pm on Thursday, 19 August."
+},
+{
+"a": "You have 14 days: it's due back by 19 August at 6 pm."
+}
+],
+"ruins": [
+[
+{
+"a": "Return it in 14 days, by 6 pm."
+},
+"dat"
+],
+[
+{
+"a": "Return it by Thursday, 19 August."
+},
+"hor"
+],
+[
+{
+"a": "Until 19 August, 6 pm."
+},
+"dev"
+]
+]
+}
 }
 ]

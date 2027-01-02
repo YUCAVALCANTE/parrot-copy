@@ -5,6 +5,7 @@
 // Um padrão é uma sequência de palavras, com até três outras no meio: "nao cobr*".
 //   cobr*     qualquer palavra que começa assim        cobr* & entrega   as duas partes, em qualquer ordem
 //   ~cobr*    sem negação antes                        "=ok"             o texto inteiro é só isso
+//   !mensagem  a palavra exata, sem aceitar erro de digitação (singular e plural são coisas diferentes)
 //   #7        um número, sozinho ou com unidade (7, 7h, R$ 7)
 const NEGA = new Set(['nao', 'nunca', 'jamais', 'sem', 'nem', 'not', 'no', 'never', 'without', 'dont', 'doesnt', 'wont', 'cant', 'cannot', 'isnt', 'arent', 'didnt', 'hasnt', 'havent', 'nothing', 'nobody', 'nenhum', 'nenhuma', 'nada', 'wasnt', 'werent']);
 export const semAcento = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -27,7 +28,8 @@ export function distancia(a, b, teto = 2) {
   return ant[b.length];
 }
 function palavraCasa(p, alvo) {
-  if (alvo.startsWith('#')) { const n = alvo.slice(1); return p === n || p.replace(/(h|hs|min|dias?|%)$/, '') === n || p.replace(/^0+(?=\d)/, '') === n || p.replace(/[,.]00$/, '') === n; }
+  if (alvo.startsWith('!')) return p === alvo.slice(1);
+  if (alvo.startsWith('#')) { const n = alvo.slice(1); return p === n || p.replace(/(h|hs|min|dias?|%|s|st|nd|rd|th|am|pm|hr)$/, '') === n || p.replace(/^0+(?=\d)/, '') === n || p.replace(/[,.]00$/, '') === n; }
   if (alvo.endsWith('*')) {
     const r = alvo.slice(0, -1);
     if (p.startsWith(r)) return true;

@@ -57,10 +57,10 @@ L_A = lambda hum, pose, x=40, y=62, r=0, **k: G(cutia(hum, False, pose, **k), x,
 T_A = lambda hum, pose, x=52, y=62, r=0: G(tatu(hum, pose is None, pose), x, y, 1, r)
 V_A = lambda hum, tes, x=70, y=-14, r=0: G(garca(hum, tes), x, y, 1, r)
 so = lambda x=150, a=84: sombra(x, 503, a, 9)
-conf = lambda s, x0=20, x1=440, y0=14, y1=190, n=16: J(*[G(O([(-9,-5,1),(9,-6,1),(8,6,1),(-9,5,1)], (AM, CO, VD3, AZ)[i % 4], 2.4, 2), x, y, 1.1, r_) for i, (x, y, r_) in enumerate((random.Random(s+i).uniform(x0, x1), random.Random(s*7+i).uniform(y0, y1), random.Random(s*13+i).uniform(0, 180)) for i in range(n))])
+conf = lambda s, x0=20, x1=440, y0=14, y1=190, n=16: J(*[G(O([(-9,-5,1),(9,-6,1),(8,6,1),(-9,5,1)], (AM, CO, VD3, AZ)[i % 4], 2.4, 2), x, y, 1.1, r_) for i, (x, y, r_) in enumerate(p for p in ((random.Random(s+i).uniform(x0, x1), random.Random(s*7+i).uniform(y0, y1), random.Random(s*13+i).uniform(0, 180)) for i in range(n*2)) if ((p[0]-236)/142)**2+((p[1]-160)/104)**2 > 1)])  # nada de papel picado em cima do rosto
 FINAIS = {
  'lia-feliz-1': lambda: J(conf(3), so(150, 60), L_A('feliz', 'alto', 40, 34, -4), raio_d(150, 490, 76, 104, (160, 178, 2, 20), 6)),
- 'lia-feliz-2': lambda: J(so(), L_A('feliz', 'celular', tela_ok=True), raio_d(300, 288, 62, 88, (-70, -38, -6, 26), 6)),
+ 'lia-feliz-2': lambda: J(so(), L_A('feliz', 'celular', tela_ok=True), raio_d(300, 288, 70, 96, (-38, -8, 22), 6)),
  'lia-feliz-3': lambda: J(so(170), L_A('feliz', 'aponta', 40, 62), raio_d(330, 276, 34, 62, (-70, -35, 0, 35), 6)),
  'lia-confusa-1': lambda: J(so(), L_A('confusa', 'boca'), marca('?', 378, 130, 120, AM, 8)),
  'lia-confusa-2': lambda: J(so(), L_A('confusa', 'celular', r=3), marca('?', 340, 110, 84, AM, -8), marca('?', 400, 160, 60, CO, 12)),

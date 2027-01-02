@@ -45,7 +45,7 @@ const NOME = { lia: 'Lia', tatu: 'Seu Protocolo', garca: 'Dona Vírgula' };
 const REAGE = {
   falta: [['Li tudo e ainda não sei o que eu preciso saber.', 'I read it all and I still don\'t know what I need to know.'], ['Hum. Falta um pedaço dessa história.', 'Hm. Part of this story is missing.'], ['E o resto? Vou ter de ligar para perguntar.', 'And the rest? I\'ll have to call and ask.']],
   sobra: [['Espera, me perdi no meio. Começo de novo?', 'Wait, I got lost halfway. Do I start again?'], ['Quanta palavra! O que era importante mesmo?', 'So many words! Which bit mattered?'], ['Já chega. Leio depois. Ou nunca.', 'That\'s enough. I\'ll read it later. Or never.']],
-  ambigua: [['Entendi de dois jeitos. Qual deles vale?', 'I can read that two ways. Which one is it?'], ['Hã? Isso quer dizer o quê?', 'Huh? What does that mean?'], ['Não tenho coragem de tocar nisso.', 'I don\'t dare tap that.']],
+  ambigua: [['Entendi de dois jeitos. Qual deles vale?', 'I can read that two ways. Which one is it?'], ['Hã? Isso quer dizer o quê?', 'Huh? What does that mean?'], ['Li três vezes e continuo sem saber o que fazer.', 'I\'ve read it three times and I still don\'t know what to do.']],
   tom: [['Nossa. É assim que vocês falam comigo?', 'Wow. Is that how you talk to me?'], ['Eu só queria uma resposta, não isso.', 'I only wanted an answer, not that.'], ['Perdi a vontade de continuar.', 'I don\'t feel like going on.']],
   inventa: [['Disseram que era certo. E não era!', 'They said it was certain. And it wasn\'t!'], ['Confiei nisso e perdi a viagem.', 'I trusted that and wasted a trip.'], ['De onde tiraram essa certeza?', 'Where did they get that certainty from?']],
 };

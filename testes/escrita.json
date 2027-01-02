@@ -810,7 +810,7 @@
 "erro": "falta",
 "msg": {
 "pt": "Qual linha? Quem espera o 7 precisa saber que não é com ele.",
-"en": "Which line? People waiting for the 7 need to know it's not about them."
+"en": "Which bus? People waiting for the 7 need to know it's not about them."
 },
 "fim": {
 "pt": "É o meu ônibus ou o dos outros?",
@@ -884,6 +884,10 @@
 "msg": {
 "pt": "Diga que o ponto mudou ou o que fazer.",
 "en": "Say the stop has moved, or what to do."
+},
+"fim": {
+"pt": "Não para aqui? Então para onde?",
+"en": "It doesn't stop here? Then where?"
 },
 "p": {
 "pt": [
@@ -6091,7 +6095,7 @@
 "erro": "ambigua",
 "msg": {
 "pt": "Diga com todas as letras que a linha acaba.",
-"en": "Say plainly that the line is ending."
+"en": "Say plainly that the bus will stop running."
 },
 "fim": {
 "pt": "Readequaram… então melhorou?",
@@ -6134,7 +6138,7 @@
 "erro": "falta",
 "msg": {
 "pt": "Qual linha?",
-"en": "Which line?"
+"en": "Which bus?"
 },
 "p": {
 "pt": [
@@ -6393,7 +6397,7 @@
 },
 {
 "a": "From 1 August, the 31 will no longer run",
-"b": "Few people use this line. The 12 runs three streets away."
+"b": "Few people use this route. The 12 runs three streets away."
 }
 ],
 "ruins": [
@@ -8164,10 +8168,10 @@
 "d": "End subscription"
 },
 {
-"a": "Stop subscribing to Jornal+?",
+"a": "Cancel your Jornal+ subscription?",
 "b": "You've paid until 30 June and can read until then. We won't charge you again.",
 "c": "Stay subscribed",
-"d": "Stop subscribing"
+"d": "Cancel subscription"
 }
 ],
 "ruins": [

@@ -363,6 +363,6 @@ html.contraste :is(.verbete, .regra-mundo, .parecer > li, .of-qd, .of-tela, .of-
 .tr-aqui { position: static; display: block; width: fit-content; margin: -.2rem 0 .45rem -.2rem; animation: none; rotate: -1.5deg; }
 .par-tit { flex-wrap: nowrap; } .par-tit > span { white-space: nowrap; } .par-tit small { font-weight: 400; white-space: nowrap; }
 .fim-xp small { display: block; margin-top: .25rem; }
-.ac-p.certa, .item-cl.certo .gaveta-op input:checked + span { background: var(--vdc); color: #14592a; border-color: var(--vd); } .item-cl.certo .gaveta-op input:checked + span::before { content: '✓ '; }
+.ac-p.certa, .item-cl.certo .gaveta-op input:checked + span { background: var(--vdc); color: #14592a; border-color: var(--vd); } .item-cl.certo .gaveta-op input:checked + span::before { content: '✓'; margin-right: 7px; }
 .links { align-items: start; }
-.cert-nome-bloco, .cert-convite, .foco-corpo .ideia { border: 7px solid var(--nanquim); border-image: url(../img/moldura-2.svg) 12 / 7px stretch; background-clip: padding-box; }
+.pagina-cert .cert-nome-bloco, .pagina-cert .cert-emitir, .foco-corpo .ideia { border: 7px solid var(--nanquim); border-image: url(../img/moldura-2.svg) 12 / 7px stretch; background-clip: padding-box; }

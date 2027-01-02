@@ -27,3 +27,5 @@ body { display: flex; flex-direction: column; } body > main { flex: 1 0 auto; wi
 @media (max-width: 1000px) { .indice li:last-child:nth-child(3n + 1) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .indice li:last-child:nth-child(3n + 1) :is(img, b, small) { grid-row: auto; } .indice li:last-child:nth-child(3n + 1) { grid-column: auto; } }
 @media (max-width: 560px) { .pv-duas { grid-template-columns: minmax(0, 1fr); justify-items: center; } .porques { min-height: 10em; width: 100%; align-content: start; } }
 .aula-pergunta, .aula-regra { border: 7px solid var(--nanquim); border-image: url(../img/moldura-2.svg) 12 / 7px stretch; background-clip: padding-box; }
+.turma .com-haste { isolation: isolate; display: grid; align-content: end; justify-items: center; height: 240px; } .turma .com-haste img { height: 192px; } .turma .com-haste::after { width: 76px; margin-top: -34px; }
+@media (max-width: 760px) { .turma .com-haste { height: 170px; } .turma .com-haste img { height: 130px; } .turma .com-haste::after { display: block; width: 52px; margin-top: -23px; } }

@@ -1,0 +1,991 @@
+[
+{
+"onde": "m01a.1",
+"regras": [
+{
+"id": "ok",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "Lido sozinho, o botão ainda não diz qual ação acontece.",
+"en": "Read on its own, the button still doesn't say which action happens."
+},
+"fim": {
+"pt": "Apertei… e agora? A caixa fica com quem?",
+"en": "I pressed it… now what? Who gets the box?"
+},
+"p": {
+"pt": [
+"=ok",
+"=sim",
+"=certo",
+"=confirmar",
+"=continuar",
+"=aceitar",
+"=aceito",
+"=entendi",
+"=pronto",
+"=enviar",
+"=clique aqui"
+],
+"en": [
+"=ok",
+"=okay",
+"=yes",
+"=confirm",
+"=continue",
+"=accept",
+"=got it",
+"=done",
+"=submit",
+"=send",
+"=click here"
+]
+}
+},
+{
+"id": "acao",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Falta o verbo da ação: o que a entrega vai fazer com a caixa?",
+"en": "The action verb is missing: what will the courier do with the box?"
+},
+"fim": {
+"pt": "Porteiro… o quê? Ele vem, ele vai?",
+"en": "Doorman… what? He comes, he goes?"
+},
+"p": {
+"pt": [
+"deix*",
+"entreg*",
+"receb*",
+"guard*",
+"fic*",
+"pod* deix*",
+"autoriz*"
+],
+"en": [
+"leav*",
+"deliver*",
+"keep",
+"hand",
+"giv*",
+"drop*",
+"hold"
+]
+}
+},
+{
+"id": "onde",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga com quem ou onde a caixa fica.",
+"en": "Say who gets the box, or where it stays."
+},
+"fim": {
+"pt": "Deixar onde? Na calçada?",
+"en": "Leave it where? On the pavement?"
+},
+"p": {
+"pt": [
+"porteir*",
+"portaria",
+"predio"
+],
+"en": [
+"doorman",
+"door man",
+"doorkeeper",
+"porter",
+"concierge",
+"front desk",
+"reception*",
+"lobby"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O botão tem espaço para 28 caracteres.",
+"en": "The button has room for 28 characters."
+},
+"fim": {
+"pt": "O botão virou um parágrafo!",
+"en": "The button turned into a paragraph!"
+},
+"n": 28
+}
+],
+"campos": [
+"b"
+],
+"ini": {
+"b": "OK"
+},
+"pt": {
+"boas": [
+{
+"b": "Pode deixar na portaria"
+},
+{
+"b": "Entregar ao porteiro"
+},
+{
+"b": "deixar com porteiro"
+},
+{
+"b": "Deicxar na portaria"
+},
+{
+"b": "Deixar com o porteiro"
+},
+{
+"b": "Deixar na portaria"
+}
+],
+"ruins": [
+[
+{
+"b": "Confirmar"
+},
+"ok"
+],
+[
+{
+"b": "Deixar a encomenda"
+},
+"onde"
+],
+[
+{
+"b": "Porteiro"
+},
+"acao"
+],
+[
+{
+"b": "Sim, podem deixar a minha encomenda com o porteiro do prédio"
+},
+"tam"
+]
+]
+},
+"en": {
+"boas": [
+{
+"b": "Leave it with the doorman"
+},
+{
+"b": "Deliver to the doorman"
+},
+{
+"b": "Leave at reception"
+},
+{
+"b": "Leave with the doorman"
+},
+{
+"b": "Leave at the front desk"
+}
+],
+"ruins": [
+[
+{
+"b": "Confirm"
+},
+"ok"
+],
+[
+{
+"b": "Leave my parcel"
+},
+"onde"
+],
+[
+{
+"b": "Doorman"
+},
+"acao"
+],
+[
+{
+"b": "Yes, you can leave my parcel with the doorman downstairs"
+},
+"tam"
+]
+]
+}
+},
+{
+"onde": "m01a.3",
+"regras": [
+{
+"id": "v1",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "No primeiro, diga que a pessoa vai: qual ação ou resposta é essa?",
+"en": "In the first one, say the person is going: which action or answer is it?"
+},
+"fim": {
+"pt": "Apertei “Sim”. Sim o quê?",
+"en": "I pressed “Yes”. Yes what?"
+},
+"onde": "vou",
+"p": {
+"pt": [
+"confirm*",
+"vou",
+"irei",
+"ir a",
+"comparec*",
+"mant*",
+"estarei"
+],
+"en": [
+"confirm*",
+"going",
+"ill be",
+"i will",
+"ill come",
+"keep*",
+"attend*",
+"see you",
+"coming"
+]
+}
+},
+{
+"id": "v2",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "No segundo, diga o que acontece com a consulta.",
+"en": "In the second one, say what happens to the appointment."
+},
+"fim": {
+"pt": "Se eu tocar em “Não”, perco a vaga ou só fecho a tela?",
+"en": "If I tap “No”, do I lose the slot or just close the screen?"
+},
+"onde": "nao",
+"p": {
+"pt": [
+"cancel*",
+"desmarc*",
+"remarc*",
+"nao vou",
+"nao posso",
+"nao irei",
+"liber*",
+"troc*",
+"mud*"
+],
+"en": [
+"cancel*",
+"reschedul*",
+"cant",
+"can not",
+"cannot",
+"not going",
+"wont",
+"free up",
+"release",
+"chang*",
+"give up"
+]
+}
+},
+{
+"id": "dif",
+"tipo": "diferentes",
+"erro": "ambigua",
+"msg": {
+"pt": "Os dois botões estão dizendo a mesma coisa.",
+"en": "Both buttons say the same thing."
+},
+"onde": [
+"vou",
+"nao"
+]
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada botão tem espaço para 26 caracteres.",
+"en": "Each button has room for 26 characters."
+},
+"n": 26
+}
+],
+"campos": [
+"vou",
+"nao"
+],
+"ini": {
+"vou": {
+"pt": "Sim",
+"en": "Yes"
+},
+"nao": {
+"pt": "Não",
+"en": "No"
+}
+},
+"pt": {
+"boas": [
+{
+"vou": "Confirmar presença",
+"nao": "Remarcar"
+},
+{
+"vou": "Vou à consulta",
+"nao": "Não vou poder ir"
+},
+{
+"vou": "Manter consulta",
+"nao": "Cancelar consulta"
+},
+{
+"vou": "Confirmar consulta",
+"nao": "Desmarcar consulta"
+},
+{
+"vou": "Eu vou",
+"nao": "Não posso ir"
+}
+],
+"ruins": [
+[
+{
+"vou": "OK",
+"nao": "Cancelar consulta"
+},
+"v1"
+],
+[
+{
+"vou": "Confirmar consulta",
+"nao": "Voltar"
+},
+"v2"
+],
+[
+{
+"vou": "Sim, eu vou com certeza à consulta",
+"nao": "Desmarcar"
+},
+"tam"
+]
+]
+},
+"en": {
+"boas": [
+{
+"vou": "Confirm",
+"nao": "Reschedule"
+},
+{
+"vou": "I'll be there",
+"nao": "I can't make it"
+},
+{
+"vou": "Keep appointment",
+"nao": "Cancel appointment"
+},
+{
+"vou": "Confirm appointment",
+"nao": "Cancel appointment"
+},
+{
+"vou": "I'm going",
+"nao": "I can't go"
+}
+],
+"ruins": [
+[
+{
+"vou": "OK",
+"nao": "Cancel appointment"
+},
+"v1"
+],
+[
+{
+"vou": "Confirm appointment",
+"nao": "Back"
+},
+"v2"
+],
+[
+{
+"vou": "Yes, I am definitely going to my appointment",
+"nao": "Cancel"
+},
+"tam"
+]
+]
+}
+},
+{
+"onde": "m01b.2",
+"regras": [
+{
+"id": "perde",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "O aviso não conta o que acontece com a vaga.",
+"en": "The notice doesn't say what happens to her place."
+},
+"fim": {
+"pt": "Saí. E a minha vaga de terça? Ninguém avisou que ela ia embora!",
+"en": "I left. And my Tuesday place? Nobody told me it would go!"
+},
+"onde": "aviso",
+"p": {
+"pt": [
+"vaga",
+"fila",
+"lugar",
+"perde*"
+],
+"en": [
+"place",
+"spot",
+"waiting list",
+"waitlist",
+"lose*",
+"list"
+]
+}
+},
+{
+"id": "ok",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "O botão que sai precisa dizer que sai: cancelar **o quê**?",
+"en": "The button that leaves has to say so: cancel **what**?"
+},
+"fim": {
+"pt": "Apertei e fechou. Saí do curso ou não saí?",
+"en": "I pressed it and it closed. Did I leave the course or not?"
+},
+"onde": "sair",
+"p": {
+"pt": [
+"=ok",
+"=sim",
+"=confirmar",
+"=continuar",
+"=cancelar"
+],
+"en": [
+"=ok",
+"=yes",
+"=confirm",
+"=continue",
+"=cancel"
+]
+}
+},
+{
+"id": "sai",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Use o verbo da ação e o que ela encerra.",
+"en": "Use the action verb and what it ends."
+},
+"onde": "sair",
+"p": {
+"pt": [
+"cancel* & inscr*",
+"sair",
+"deix*",
+"desist*",
+"larg*",
+"cancel* & curso",
+"cancel* & vaga"
+],
+"en": [
+"cancel* & regist*",
+"leave",
+"quit",
+"cancel* & course",
+"give up",
+"cancel* & place",
+"drop*"
+]
+}
+},
+{
+"id": "canc",
+"tipo": "evita",
+"erro": "ambigua",
+"msg": {
+"pt": "No botão de desistir, “Cancelar”, “Não” e “Voltar” ainda deixam dúvida. Diga o que continua valendo.",
+"en": "On the button for backing out, “Cancel”, “No” and “Back” still leave a doubt. Say what stays in place."
+},
+"fim": {
+"pt": "Cancelar o cancelamento? Meu celular já tem rachadura demais para isso.",
+"en": "Cancel the cancellation? My phone has enough cracks already."
+},
+"onde": "ficar",
+"p": {
+"pt": [
+"cancelar",
+"=nao",
+"=fechar",
+"=voltar"
+],
+"en": [
+"cancel",
+"=no",
+"=close",
+"=back"
+]
+}
+},
+{
+"id": "fica",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Diga que a inscrição continua.",
+"en": "Say that the registration stays."
+},
+"onde": "ficar",
+"p": {
+"pt": [
+"mant*",
+"continu*",
+"fic*",
+"nao sair",
+"seguir",
+"quero & curso"
+],
+"en": [
+"keep*",
+"stay*",
+"remain*",
+"dont leave",
+"not leave",
+"continu*"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "Cada botão tem espaço para 24 caracteres.",
+"en": "Each button has room for 24 characters."
+},
+"onde": [
+"sair",
+"ficar"
+],
+"n": 24
+},
+{
+"id": "tam2",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O aviso tem espaço para 110 caracteres.",
+"en": "The notice has room for 110 characters."
+},
+"fim": {
+"pt": "Li até a metade e apertei qualquer um.",
+"en": "I read half of it and pressed whichever."
+},
+"onde": "aviso",
+"n": 110
+}
+],
+"campos": [
+"aviso",
+"sair",
+"ficar"
+],
+"ini": {
+"aviso": {
+"pt": "Tem certeza?",
+"en": "Are you sure?"
+},
+"sair": "OK",
+"ficar": {
+"pt": "Cancelar",
+"en": "Cancel"
+}
+},
+"pt": {
+"boas": [
+{
+"aviso": "A vaga vai para a fila.",
+"sair": "Sair do curso",
+"ficar": "Ficar no curso"
+},
+{
+"aviso": "Você vai perder seu lugar na turma.",
+"sair": "Desistir do curso",
+"ficar": "Manter minha vaga"
+},
+{
+"aviso": "Sua vaga passa para outra pessoa da fila de espera",
+"sair": "cancelar inscriçao",
+"ficar": "manter inscriçao"
+},
+{
+"aviso": "Sua vaga de terça vai para a próxima pessoa da fila. Para voltar, será preciso entrar na fila.",
+"sair": "Cancelar inscrição",
+"ficar": "Manter inscrição"
+},
+{
+"aviso": "Você perde a vaga de terça. Para voltar, só pela fila de espera.",
+"sair": "Sair do curso",
+"ficar": "Continuar no curso"
+}
+],
+"ruins": [
+[
+{
+"aviso": "Tem certeza mesmo?",
+"sair": "Cancelar inscrição",
+"ficar": "Manter inscrição"
+},
+"perde"
+],
+[
+{
+"aviso": "Você perde a vaga.",
+"sair": "Cancelar",
+"ficar": "Manter inscrição"
+},
+"ok"
+],
+[
+{
+"aviso": "Você perde a vaga.",
+"sair": "Cancelar inscrição",
+"ficar": "Cancelar"
+},
+"canc"
+],
+[
+{
+"aviso": "Você perde a vaga.",
+"sair": "Cancelar inscrição",
+"ficar": "Voltar"
+},
+"fica"
+]
+]
+},
+"en": {
+"boas": [
+{
+"aviso": "Your place goes to the waiting list.",
+"sair": "Leave course",
+"ficar": "Stay in course"
+},
+{
+"aviso": "You will lose your spot.",
+"sair": "Cancel my registration",
+"ficar": "Keep my spot"
+},
+{
+"aviso": "Someone on the waiting list gets your place.",
+"sair": "Quit the course",
+"ficar": "Keep registration"
+},
+{
+"aviso": "Your Tuesday place goes to the next person on the waiting list. To come back, you'd have to join the list.",
+"sair": "Cancel registration",
+"ficar": "Keep registration"
+},
+{
+"aviso": "You'll lose your Tuesday place. To return, you'd join the waiting list.",
+"sair": "Leave the course",
+"ficar": "Stay on the course"
+}
+],
+"ruins": [
+[
+{
+"aviso": "Are you really sure?",
+"sair": "Cancel registration",
+"ficar": "Keep registration"
+},
+"perde"
+],
+[
+{
+"aviso": "You lose your place.",
+"sair": "Cancel",
+"ficar": "Keep registration"
+},
+"ok"
+],
+[
+{
+"aviso": "You lose your place.",
+"sair": "Cancel registration",
+"ficar": "Cancel"
+},
+"canc"
+],
+[
+{
+"aviso": "You lose your place.",
+"sair": "Cancel registration",
+"ficar": "Back"
+},
+"fica"
+]
+]
+}
+},
+{
+"onde": "m01c.2",
+"regras": [
+{
+"id": "linha",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Qual linha? Quem espera o 7 precisa saber que não é com ele.",
+"en": "Which line? People waiting for the 7 need to know it's not about them."
+},
+"fim": {
+"pt": "É o meu ônibus ou o dos outros?",
+"en": "Is it my bus or someone else's?"
+},
+"p": {
+"pt": [
+"#12"
+],
+"en": [
+"#12"
+]
+}
+},
+{
+"id": "onde",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Falta dizer para onde ir.",
+"en": "It doesn't say where to go."
+},
+"fim": {
+"pt": "Mudou, entendi. Mudou para ONDE?",
+"en": "It moved, I get it. Moved WHERE?"
+},
+"p": {
+"pt": [
+"flores",
+"padaria"
+],
+"en": [
+"flores",
+"baker*"
+]
+}
+},
+{
+"id": "festa",
+"tipo": "evita",
+"erro": "sobra",
+"msg": {
+"pt": "A festa da empresa e o “informamos” tomam o lugar do que a pessoa precisa.",
+"en": "The company's party and “we inform you” take the place of what people need."
+},
+"fim": {
+"pt": "Parabéns para a empresa. E o meu ônibus?",
+"en": "Happy birthday to the company. And my bus?"
+},
+"p": {
+"pt": [
+"anivers*",
+"comemor*",
+"40 anos",
+"prezad*",
+"informamos"
+],
+"en": [
+"annivers*",
+"celebrat*",
+"40th",
+"dear",
+"we inform"
+]
+}
+},
+{
+"id": "muda",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Diga que o ponto mudou ou o que fazer.",
+"en": "Say the stop has moved, or what to do."
+},
+"p": {
+"pt": [
+"mud*",
+"agora",
+"para na",
+"para em",
+"passa",
+"pare",
+"peg*",
+"esper*",
+"vá",
+"va para",
+"sai",
+"novo ponto",
+"ponto novo",
+"ponto & flores",
+"ponto & padaria"
+],
+"en": [
+"mov*",
+"now",
+"stops",
+"catch",
+"wait",
+"go to",
+"new stop",
+"leaves",
+"chang*",
+"use",
+"stop & flores",
+"stop & baker*"
+]
+}
+},
+{
+"id": "tam",
+"tipo": "max",
+"erro": "sobra",
+"msg": {
+"pt": "O letreiro corta depois de 90 caracteres.",
+"en": "The display cuts off after 90 characters."
+},
+"fim": {
+"pt": "O letreiro cortou bem no endereço.",
+"en": "The display cut off right at the address."
+},
+"n": 90
+}
+],
+"campos": [
+"a"
+],
+"ini": {
+"a": {
+"pt": "Prezados passageiros, em comemoração aos 40 anos da empresa, informamos alterações operacionais na linha 12.",
+"en": "Dear passengers, as part of our 40th anniversary, we inform you of operational changes to line 12."
+}
+},
+"pt": {
+"boas": [
+{
+"a": "Linha 12: novo ponto na rua das Flores"
+},
+{
+"a": "O ônibus 12 agora passa na padaria da rua das Flores"
+},
+{
+"a": "12 mudou! Espere na padaria da rua das Flores"
+},
+{
+"a": "O 12 mudou de ponto: agora para na rua das Flores, em frente à padaria."
+},
+{
+"a": "Pegue o 12 na rua das Flores, em frente à padaria. Até 30/3."
+}
+],
+"ruins": [
+[
+{
+"a": "O ponto mudou para a rua das Flores"
+},
+"linha"
+],
+[
+{
+"a": "A linha 12 mudou de ponto"
+},
+"onde"
+],
+[
+{
+"a": "Prezado passageiro, o 12 mudou para a rua das Flores"
+},
+"festa"
+],
+[
+{
+"a": "A linha 12 mudou de ponto por causa da obra na avenida e agora para na rua das Flores, em frente à padaria"
+},
+"tam"
+]
+]
+},
+"en": {
+"boas": [
+{
+"a": "Line 12: new stop on Flores Street"
+},
+{
+"a": "Bus 12 now stops at the bakery"
+},
+{
+"a": "The 12 moved. Wait by the bakery on Flores St"
+},
+{
+"a": "The 12 has moved: it now stops on Flores Street, opposite the bakery."
+},
+{
+"a": "Catch the 12 on Flores Street, opposite the bakery. Until 30 March."
+}
+],
+"ruins": [
+[
+{
+"a": "The stop moved to Flores Street"
+},
+"linha"
+],
+[
+{
+"a": "Line 12 has moved"
+},
+"onde"
+],
+[
+{
+"a": "Dear passenger, the 12 moved to Flores Street"
+},
+"festa"
+],
+[
+{
+"a": "Line 12 has moved because of the roadworks on the avenue and now stops on Flores Street, opposite the bakery"
+},
+"tam"
+]
+]
+}
+}
+]

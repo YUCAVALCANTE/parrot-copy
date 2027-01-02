@@ -1,0 +1,166 @@
+// Parrot.copy: os exercícios de escrever e testar.
+//   tira     escrever os textos de uma tela e rodar a tira: o final depende do que a pessoa entende
+//   montar   escolher o texto de cada parte da tela; cada combinação dá um final
+//   cortar   riscar o que sobra de um texto sem perder obrigação, prazo e exceção
+//   achar    apontar na tela a parte que causa o problema
+//   banca    teste de compreensão: escolher a pergunta, ler as respostas dos leitores e concluir
+import { t, tx, L, getLang } from './i18n.js';
+import { h, rico } from './ui.js';
+import { montarTela, quadrinho } from './tela.js';
+import { pendentes } from './checador.js';
+import { medir } from './regua.js';
+
+let serie = 0;
+const novoId = p => `${p}-e${++serie}`;
+const ERROS = { falta: ['Falta informação', 'Something is missing'], sobra: ['Sobra texto', 'Too much text'], ambigua: ['Ação ambígua', 'Ambiguous action'], tom: ['O tom não combina', 'The tone is off'] };
+export const nomeErro = k => L(...(ERROS[k] || ERROS.falta));
+const vira = (el, cls) => { el.classList.remove('entra'); void el.offsetWidth; el.className = cls; el.classList.add('entra'); };
+
+// ---------- a régua, ao lado de cada campo ----------
+export function regua(termos) {
+  const el = h('p', { class: 'regua-tx' });
+  return { el, medir(txt, max) {
+    const m = medir(txt, getLang(), termos), av = [];
+    if (max && m.caracteres > max) av.push(L(`passou ${m.caracteres - max} do espaço da tela`, `${m.caracteres - max} over the space on screen`));
+    if (m.longa > 20) av.push(L(`uma frase tem ${m.longa} palavras`, `one sentence has ${m.longa} words`));
+    m.dificeis.slice(0, 2).forEach(d => av.push(L(`“${d.p}” pode virar “${d.v}”`, `“${d.p}” could be “${d.v}”`)));
+    m.termos.slice(0, 1).forEach(d => av.push(L(`“${d.usado}” tem outro nome nas outras telas: “${d.certo}”`, `“${d.usado}” goes by another name on other screens: “${d.certo}”`)));
+    el.replaceChildren(h('b', {}, `${m.caracteres}${max ? `/${max}` : ''}`), ` ${L('caracteres', 'characters')} · ${m.palavras} ${m.palavras === 1 ? L('palavra', 'word') : L('palavras', 'words')}`, av.length ? h('span', { class: 'rg-av' }, ` ${av.join('; ')}.`) : '');
+    return m;
+  } };
+}
+const campoDe = (c, rg, aoMudar, ini) => {
+  const id = novoId('tx'), linhas = c.linhas || 1;
+  const inp = linhas > 1 ? h('textarea', { id, rows: String(linhas), class: 'campo-tx', autocomplete: 'off' }) : h('input', { id, type: 'text', class: 'campo-tx', autocomplete: 'off' });
+  inp.value = ini ?? tx(c.ini) ?? ''; inp.setAttribute('aria-describedby', `${id}-r`); rg.el.id = `${id}-r`;
+  inp.addEventListener('input', () => { rg.medir(inp.value, c.max); aoMudar(); }); rg.medir(inp.value, c.max);
+  return { c, inp, el: h('div', { class: 'campo' }, h('label', { for: id }, tx(c.rot)), c.nota ? h('p', { class: 'small campo-nota' }, tx(c.nota)) : null, inp, rg.el) };
+};
+// o quarto quadrinho: a pessoa da história depois de ler a tela
+const FINAL = { ok: ['raios-vd', 'feliz'], falta: ['raios-az', 'confusa'], sobra: ['raios-am', 'neutra'], ambigua: ['raios-co', 'susto'], tom: ['raios-co', 'brava'] };
+const ROSTO = { lia: { feliz: 'feliz', confusa: 'confusa', neutra: 'neutra', susto: 'susto', brava: 'brava', triste: 'triste' }, tatu: { feliz: 'feliz', confusa: 'preocupa', neutra: 'normal', susto: 'preocupa', brava: 'preocupa', triste: 'preocupa' }, garca: { feliz: 'feliz', confusa: 'severa', neutra: 'normal', susto: 'severa', brava: 'severa', triste: 'severa' } };
+const NOME = { lia: 'Lia', tatu: 'Seu Protocolo', garca: 'Dona Vírgula' };
+export function painelFinal(leitor = 'lia') {
+  const el = h('div', { class: 'final espera' }, h('p', { class: 'final-pergunta' }, h('b', { 'aria-hidden': 'true' }, '?'), L('O final depende do seu texto.', 'The ending depends on your text.')));
+  return { el, mostrar(tipo, falaTx) {
+    const [fundo, humor] = FINAL[tipo] || FINAL.falta;
+    vira(el, `final ${tipo}`);
+    el.replaceChildren(quadrinho({ fundo, quem: [`${leitor}-${ROSTO[leitor][humor]}`], falas: [{ de: NOME[leitor], t: falaTx }] }));
+  } };
+}
+const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label': `${L('Quadro', 'Panel')} ${n}: ${tit}` }, h('p', { class: 'tq-n' }, h('b', {}, String(n)), ' ', tit), ...k);
+
+// ---------- tira ----------
+export function tira(ex) {
+  const fim = painelFinal(ex.leitor), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
+  let vezes = 0, travado = false; const confirmadas = new Set();
+  const tela = montarTela(ex.tela), previas = (ex.previas || []).map(p => ({ p, el: h('span', {}) }));
+  const pinta = () => { const x = v(); tela.atualizar(x); previas.forEach(({ p, el }) => { let s = x[p.campo] || ''; for (const [k, w] of Object.entries(p.vars || {})) s = s.replaceAll(`{${k}}`, tx(w)); el.textContent = s || '—'; }); guarda?.(x); };
+  const guardado = ex.rascunho?.ler?.(), guarda = ex.rascunho && (x => ex.rascunho.guardar(x));
+  const campos = ex.campos.map(c => campoDe(c, regua(ex.termos), () => pinta(), guardado?.[c.id]));
+  pinta();
+  const el = h('div', { class: 'tira' },
+    painel(1, L('A situação', 'The situation'), quadrinho(ex.cena)),
+    painel(2, L('A tela', 'The screen'), tela.el),
+    painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, campos.map(c => c.el), previas.length ? h('div', { class: 'previas' }, h('p', { class: 'small' }, L('Como fica com dados de verdade:', 'How it looks with real data:')), h('dl', {}, previas.map(({ p, el: e }) => h('div', {}, h('dt', {}, tx(p.rot)), h('dd', {}, e))))) : null)),
+    painel(4, L('O final', 'The ending'), fim.el));
+  return { el, focar: () => campos[0].inp, recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (travado) return; campos.forEach(c => { c.inp.value = tx(c.c.ini) || ''; c.inp.dispatchEvent(new Event('input')); }); campos[0].inp.focus(); } }, L('Recomeçar', 'Start over')),
+    conferir() {
+      const x = v(), l = getLang();
+      if (Object.values(x).some(s => !s.trim())) return { vazio: L('Preencha todos os textos antes de rodar.', 'Fill in every text before running it.') };
+      if (campos.every(c => c.inp.value.trim() === (tx(c.c.ini) || '').trim())) return { vazio: L('O texto ainda é o original. Mude e rode de novo.', 'The text is still the original. Change it and run it again.') };
+      vezes++;
+      const pend = pendentes(ex.regras, x, l, confirmadas);
+      if (!pend.length) {
+        fim.mostrar('ok', ex.fimOk);
+        return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)) };
+      }
+      const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer');
+      fim.mostrar(r.erro, r.fim || r.msg);
+      const lista = h('ul', { class: 'pendencias' }, pend.map(p => h('li', {}, h('b', {}, `${nomeErro(p.erro)}: `), rico(p.msg, 'span'))));
+      const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já diz isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already says this, you have the last word.')),
+        h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
+      return { ok: false, quase: pend.length === 1, extra: h('div', {}, lista, duvida), detalhe: `pendentes ${pend.map(p => p.id).join(',')}` };
+    },
+    travar() { travado = true; campos.forEach(c => { c.inp.readOnly = true; }); } };
+}
+const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
+
+// ---------- montar ----------
+export function montar(ex) {
+  const fim = painelFinal(ex.leitor), sel = {}, tela = montarTela(ex.tela);
+  const grupos = ex.partes.map(p => {
+    const nome = novoId('mt');
+    return h('fieldset', { class: 'mt-parte' }, h('legend', {}, tx(p.rot)), p.ops.map((o, i) => { const id = novoId('mo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', id, name: nome, value: String(i), onchange: () => { sel[p.id] = i; pinta(); } }), h('span', {}, tx(o.t))); }));
+  });
+  const pinta = () => tela.atualizar(Object.fromEntries(ex.partes.map(p => [p.id, sel[p.id] == null ? '…' : tx(p.ops[sel[p.id]].t)])));
+  pinta();
+  const el = h('div', { class: 'tira' }, painel(1, L('A situação', 'The situation'), quadrinho(ex.cena)), painel(2, L('A tela', 'The screen'), tela.el), painel(3, L('A prancheta', 'The drawing board'), h('div', { class: 'prancheta' }, grupos)), painel(4, L('O final', 'The ending'), fim.el));
+  return { el, focar: () => el.querySelector('input'),
+    conferir() {
+      if (ex.partes.some(p => sel[p.id] == null)) return { vazio: L('Escolha um texto para cada parte da tela.', 'Choose a text for each part of the screen.') };
+      const ruins = ex.partes.map(p => p.ops[sel[p.id]]).filter(o => o.erro), briga = (ex.combina || []).find(c => Object.entries(c.se).every(([k, i]) => sel[k] === i));
+      if (!ruins.length && !briga) { fim.mostrar('ok', ex.fimOk); return { ok: true }; }
+      const r = ruins[0] || briga; fim.mostrar(r.erro, r.fim || r.msg);
+      return { ok: false, quase: ruins.length + (briga ? 1 : 0) === 1, extra: h('ul', { class: 'pendencias' }, [...ruins, !ruins.length && briga].filter(Boolean).map(o => h('li', {}, h('b', {}, `${nomeErro(o.erro)}: `), rico(o.msg, 'span')))), detalhe: `montar ${ex.partes.map(p => sel[p.id]).join('-')}` };
+    },
+    travar() { el.querySelectorAll('input').forEach(i => { i.disabled = true; }); } };
+}
+
+// ---------- cortar ----------
+export function cortar(ex) {
+  const fora = new Set(), conta = h('p', { class: 'ct-conta', role: 'status' });
+  const bs = ex.trechos.map((p, i) => h('button', { type: 'button', class: 'ct-t', 'aria-pressed': 'false', onclick: () => { fora.has(i) ? fora.delete(i) : fora.add(i); pinta(); } }, tx(p.t)));
+  const n = s => s.trim().split(/\s+/).filter(Boolean).length;
+  const pinta = () => { bs.forEach((b, i) => { b.setAttribute('aria-pressed', String(fora.has(i))); b.classList.remove('certo', 'errado'); }); const tot = ex.trechos.reduce((s, p) => s + n(tx(p.t)), 0), fica = ex.trechos.reduce((s, p, i) => s + (fora.has(i) ? 0 : n(tx(p.t))), 0); conta.textContent = L(`${fica} de ${tot} palavras ficaram.`, `${fica} of ${tot} words are left.`); };
+  pinta();
+  return { el: h('div', { class: 'corte' }, h('p', { class: 'instrucao' }, L('Toque nos trechos que podem sair. Toque de novo para trazer de volta.', 'Tap the parts that can go. Tap again to bring them back.')), h('div', { class: 'ct-folha', role: 'group', 'aria-label': L('Trechos do texto', 'Parts of the text') }, bs.flatMap(b => [b, ' '])), conta), focar: () => bs[0],
+    conferir() {
+      if (!fora.size) return { vazio: L('Risque pelo menos um trecho antes de verificar.', 'Strike out at least one part before checking.') };
+      const perdeu = ex.trechos.map((p, i) => ({ p, i })).filter(({ p, i }) => p.fica === true && fora.has(i)), sobrou = ex.trechos.map((p, i) => ({ p, i })).filter(({ p, i }) => p.fica === false && !fora.has(i));
+      bs.forEach(b => b.classList.remove('certo', 'errado'));
+      if (!perdeu.length && !sobrou.length) { bs.forEach((b, i) => { if (fora.has(i)) b.classList.add('certo'); }); return { ok: true }; }
+      perdeu.forEach(({ i }) => bs[i].classList.add('errado'));
+      const li = (k, { p }) => h('li', {}, h('b', {}, `${nomeErro(k)}: `), `“${tx(p.t).replace(/[.,;:]$/, '')}” `, rico(p.porque, 'span'));
+      // o que foi cortado e faz falta aparece inteiro; do que ainda sobra, só um por vez
+      return { ok: false, quase: perdeu.length + sobrou.length === 1, extra: h('ul', { class: 'pendencias' }, perdeu.map(x => li('falta', x)), perdeu.length ? null : h('li', {}, h('b', {}, `${nomeErro('sobra')}: `), L(`ainda dá para tirar ${sobrou.length === 1 ? 'um trecho' : `${sobrou.length} trechos`}. `, `there ${sobrou.length === 1 ? 'is still one part' : `are still ${sobrou.length} parts`} you can take out. `), rico(sobrou[0].p.porque, 'span'))), detalhe: `perdeu ${perdeu.length} sobrou ${sobrou.length}` };
+    },
+    travar() { bs.forEach(b => { b.disabled = true; }); } };
+}
+
+// ---------- achar ----------
+export function achar(ex) {
+  const nome = novoId('ac'), varios = ex.tela.partes.filter(p => p.alvo).length > 1, caixas = [];
+  const tela = montarTela(ex.tela, { parte(el, p, i) { if (p.fixo) return el; const id = novoId('ap'), inp = h('input', { type: varios ? 'checkbox' : 'radio', name: nome, id, class: 'visualmente-oculto' }); caixas.push({ inp, p, i }); const lab = h('label', { class: 'ac-p', for: id }, inp, el, h('span', { class: 'ac-m', 'aria-hidden': 'true' })); return lab; } });
+  tela.el.addEventListener('change', () => caixas.forEach(c => c.inp.parentElement.classList.remove('certa', 'errada')));
+  return { el: h('div', { class: 'achar' }, h('p', { class: 'instrucao' }, varios ? L('Toque em todas as partes da tela que têm o problema.', 'Tap every part of the screen with the problem.') : L('Toque na parte da tela que causa o problema.', 'Tap the part of the screen that causes the problem.')), h('div', { class: 'ac-cena' }, ex.cena ? quadrinho(ex.cena) : null, tela.el)), focar: () => caixas[0].inp,
+    conferir() {
+      const m = caixas.filter(c => c.inp.checked);
+      if (!m.length) return { vazio: L('Toque em uma parte da tela antes de verificar.', 'Tap a part of the screen before checking.') };
+      const erradas = m.filter(c => !c.p.alvo), faltam = caixas.filter(c => c.p.alvo && !c.inp.checked);
+      m.forEach(c => c.inp.parentElement.classList.add(c.p.alvo ? 'certa' : 'errada'));
+      if (!erradas.length && !faltam.length) return { ok: true };
+      return { ok: false, quase: erradas.length + faltam.length === 1, porque: erradas[0]?.p.porque, msg: faltam.length && !erradas.length ? L(`Certo até aqui. Falta ${faltam.length === 1 ? 'uma parte' : `${faltam.length} partes`}.`, `Right so far. ${faltam.length === 1 ? 'One part is' : `${faltam.length} parts are`} missing.`) : null, detalhe: `erradas ${erradas.length} faltam ${faltam.length}` };
+    },
+    travar() { caixas.forEach(c => { c.inp.disabled = true; }); } };
+}
+
+// ---------- banca: o teste de compreensão ----------
+export function banca(ex) {
+  const nq = novoId('bq'), nc = novoId('bc'); let q = null, c = null;
+  const respostas = h('div', { class: 'bn-resp', role: 'status' }), conclui = h('fieldset', { class: 'mt-parte', hidden: true }, h('legend', {}, L('2. O que essas respostas permitem dizer?', '2. What do these answers let you say?')), ex.conclusoes.map((o, i) => { const id = novoId('bo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nc, id, onchange: () => { c = i; } }), rico(o.t, 'span')); }));
+  const LEITORES = ex.leitores || [['Lia', '24'], ['Ivo', '67'], ['Jana', '41'], ['Téo', '15'], ['Nair', '58']];
+  const roda = h('button', { type: 'button', class: 'btn mini', disabled: true, onclick: () => { respostas.replaceChildren(h('p', { class: 'q-tit' }, L('O que cinco pessoas responderam', 'What five people answered')), h('ul', {}, ex.perguntas[q].r.map((r, i) => h('li', {}, h('b', {}, `${LEITORES[i][0]}, ${LEITORES[i][1]} ${L('anos', '')}`.trim()), h('span', { class: 'bn-balao' }, tx(r)))))); conclui.hidden = false; rodou = q; } }, L('Chamar os cinco leitores', 'Call in the five readers'));
+  let rodou = null;
+  const el = h('div', { class: 'banca' }, ex.tela ? montarTela(ex.tela).el : null, h('div', { class: 'bn-corpo' }, h('fieldset', { class: 'mt-parte' }, h('legend', {}, L('1. Que pergunta você faz depois que a pessoa lê?', '1. What do you ask once the person has read it?')), ex.perguntas.map((p, i) => { const id = novoId('bp'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nq, id, onchange: () => { q = i; roda.disabled = false; if (rodou !== null && rodou !== i) { respostas.replaceChildren(); conclui.hidden = true; } } }), rico(p.t, 'span')); })), roda, respostas, conclui));
+  return { el, focar: () => el.querySelector('input'),
+    conferir() {
+      if (q == null) return { vazio: L('Escolha a pergunta do teste.', 'Choose the test question.') };
+      if (rodou !== q) return { vazio: L('Chame os leitores para ver o que eles respondem.', 'Call in the readers to see what they answer.') };
+      if (c == null) return { vazio: L('Escolha o que as respostas permitem dizer.', 'Choose what the answers let you say.') };
+      const okQ = ex.perguntas[q].boa, okC = ex.conclusoes[c].certa;
+      if (okQ && okC) return { ok: true, porque: ex.conclusoes[c].porque };
+      return { ok: false, quase: okQ || okC, porque: okQ ? ex.conclusoes[c].porque : ex.perguntas[q].porque, detalhe: `pergunta ${q} conclusao ${c}` };
+    },
+    travar() { el.querySelectorAll('input, button').forEach(i => { i.disabled = true; }); } };
+}

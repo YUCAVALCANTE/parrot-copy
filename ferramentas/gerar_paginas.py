@@ -6,7 +6,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo/jogo.json").read_text(encoding="utf-8"))
 S = json.loads((RAIZ / "conteudo/site.json").read_text(encoding="utf-8"))["mundos"]
-V = 2  # versão do CSS: suba ao mudar css/
+V = 3  # versão do CSS: suba ao mudar css/
 URL = "https://yucavalcante.com/parrot-copy/"
 HORAS = 14
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; "
@@ -83,7 +83,7 @@ def pe(r):
     return f'''</main>
 <footer class="rodape">
   <p>{vai("Parrot.copy faz parte da Code Fauna. Gratuito e de código aberto. Os personagens, os serviços e as telas são fictícios; os problemas são de verdade.", "Parrot.copy is part of Code Fauna. Free and open source. The characters, services and screens are fictional; the problems are real.")}</p>
-  <p class="links"><a href="/code-fauna/">{vai("Todos os jogos da Code Fauna", "All Code Fauna games")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="{r}#/ave">{vai(*FRASES["ave"])}</a><a href="{r}#/fontes">{vai(*FRASES["fontes"])}</a><a href="https://github.com/YUCAVALCANTE/parrot-copy">{vai(*FRASES["codigo"])}</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos de uso", "Terms of use")}</a></p>
+  <p class="links"><a href="/code-fauna/">{vai("Todos os jogos", "All games")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="{r}#/ave">{vai(*FRASES["ave"])}</a><a href="{r}#/fontes">{vai(*FRASES["fontes"])}</a><a href="https://github.com/YUCAVALCANTE/parrot-copy">{vai(*FRASES["codigo"])}</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos de uso", "Terms of use")}</a></p>
 </footer>
 </body>
 </html>
@@ -221,7 +221,7 @@ def aula(m):
 for m in C["mundos"]: aula(m)
 indice = "".join(f'<li><a href="{m["numero"]:02d}/">{quadro("../", m["numero"])}<b>{m["numero"]}. {vai(S[m["numero"]-1]["nome_pt"], S[m["numero"]-1]["nome"])}</b>{duas("small", m["tema"]["pt"], m["tema"]["en"])}</a></li>' for m in C["mundos"])
 saida["aulas/index.html"] = cabeca("../", "aulas/", "Aulas para ler: UX writing · Parrot.copy", "As 10 aulas do Parrot.copy em texto: botões, corte, rótulos, formulários, erros, voz e tom, honestidade, guia e teste.",
-    {"@context": "https://schema.org", "@type": "ItemList", "name": "Aulas do Parrot.copy", "itemListElement": [{"@type": "ListItem", "position": m["numero"], "name": S[m["numero"]-1]["nome_pt"], "url": f"{URL}aulas/{m['numero']:02d}/"} for m in C["mundos"]]}) + topo("../") + f'''<div class="pagina larga"><header class="papel">{img("../", "vinheta-aulas.webp", 1100, 340, "vinheta", "")}<h1>{vai("Para ler com calma", "To read at your own pace")}</h1>{duas("p", "As mesmas lições do jogo, para ler ou imprimir. A prática, em que você escreve e vê o que a pessoa entendeu, fica no jogo.", "The same lessons as the game, to read or print. The practice, where you write and see what the person understood, is in the game.", "lead")}<p class="acoes"><a class="btn tinta" href="../">{vai("Começar a jogar", "Start playing")}</a><a class="btn vazado" href="../ementa/">{vai("Ver a ementa", "See the syllabus")}</a></p></header>
+    {"@context": "https://schema.org", "@type": "ItemList", "name": "Aulas do Parrot.copy", "itemListElement": [{"@type": "ListItem", "position": m["numero"], "name": S[m["numero"]-1]["nome_pt"], "url": f"{URL}aulas/{m['numero']:02d}/"} for m in C["mundos"]]}) + topo("../") + f'''<div class="pagina larga"><header class="papel"><picture><source media="(max-width: 760px)" srcset="../img/vinheta-aulas-cel.webp">{img("../", "vinheta-aulas.webp", 1100, 340, "vinheta", "")}</picture><h1>{vai("Para ler com calma", "To read at your own pace")}</h1>{duas("p", "As mesmas lições do jogo, para ler ou imprimir. A prática, em que você escreve e vê o que a pessoa entendeu, fica no jogo.", "The same lessons as the game, to read or print. The practice, where you write and see what the person understood, is in the game.", "lead")}<p class="acoes"><a class="btn tinta" href="../">{vai("Começar a jogar", "Start playing")}</a><a class="btn vazado" href="../ementa/">{vai("Ver a ementa", "See the syllabus")}</a></p></header>
 <ol class="indice">{indice}</ol></div>''' + pe("../")
 # ---------- 404 (caminhos absolutos: ela aparece em qualquer endereço)
 B = "/parrot-copy/"

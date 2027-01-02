@@ -22,7 +22,10 @@ for n, nome, tema in MUNDOS:
     mundos.append({"numero": n, "nome": nome, "tema": tema, "ato": int(s["ato"]), "missao": s["missao"], "sabe": s["sabe"], "missoes": ms})
 # as respostas de teste saem do jogo e vão para o CI
 escrita = []
+vez = 0
 def separa(onde, e):
+    global vez
+    if e["tipo"] in ("tira", "montar"): e["pose"] = vez % 3; vez += 1  # a pose do final muda de um exercício para o outro
     t = e.pop("_teste", None)
     if t: escrita.append({"onde": onde, "regras": e["regras"], "campos": [c["id"] for c in e["campos"]], "ini": {c["id"]: c["ini"] for c in e["campos"]}, **t})
 for m in missoes:

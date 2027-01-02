@@ -117,10 +117,11 @@ export function telaCertificado(C, raiz) {
   // sem nome não há o que certificar: o botão avisa e leva ao campo, em vez de imprimir um papel em branco
   const avisoNome = h('p', { class: 'cert-sem-nome', role: 'status' });
   const imprimir = h('button', { class: 'btn tinta', type: 'button', onclick: () => {
-    if (!(st.certificado?.nome || nomeAtual())) { avisoNome.textContent = L('Escreva o seu nome para imprimir.', 'Write your name to print it.'); campo.focus(); campo.scrollIntoView({ block: 'center' }); return; }
+    if (!(st.certificado?.nome || nomeAtual())) { faltaNome(); campo.focus(); campo.scrollIntoView({ block: 'center' }); return; }
     print();
   } }, L('Imprimir ou salvar em PDF', 'Print or save as PDF'));
-  campo.addEventListener('input', () => { avisoNome.textContent = ''; });
+  const faltaNome = () => { avisoNome.textContent = st.certificado?.nome || nomeAtual() ? '' : L('Escreva o seu nome acima para imprimir.', 'Write your name above to print.'); };
+  campo.addEventListener('input', faltaNome); faltaNome();
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
   // carga horária: a mesma tabela de todos os jogos, no ajudante do hub (só aparece se ele responder)

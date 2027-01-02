@@ -16,7 +16,7 @@ def ITEM(t, v, **e): return {"k": "item", "t": t, "v": v, **e}
 def CHECA(t, on=False, **e): return {"k": "checa", "t": t, "on": on, **e}
 def CAMPO(rot, **e): return {"k": "campo", "rot": rot, **e}
 def SMS(de, t, **e): return {"k": "sms", "de": de, "t": t, **e}
-def cena(fundo, quem, legenda, *falas): return {"fundo": fundo, "quem": [quem] if isinstance(quem, str) else quem, "legenda": legenda, **({"falas": list(falas)} if falas else {})}
+def cena(fundo, quem, legenda, *falas, depois=None): return {"fundo": fundo, **({"depois": depois} if depois else {}), "quem": [quem] if isinstance(quem, str) else quem, "legenda": legenda, **({"falas": list(falas)} if falas else {})}
 NOMES = {"lia": "Lia", "tatu": "Seu Protocolo", "garca": "Dona Vírgula", "parrot": "Parrot"}
 def fala(de, t, **e): return {"de": NOMES.get(de, de), "t": t, **e}
 

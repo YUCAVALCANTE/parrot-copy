@@ -76,6 +76,6 @@ const LARGURA = [660, 600, 600, 660, 740, 580, 620, 580, 620, 740];
 export const cena = (n, estado = 'pronto', classe = '') => h('img', { class: `cena ${classe}`, src: `img/cena-${String(n).padStart(2, '0')}${getLang() === 'en' && (n === 3 || n === 8) ? '-en' : ''}-${estado}.webp`, alt: '', width: LARGURA[n - 1], height: 480, decoding: 'sync' });
 
 export const rodape = () => h('footer', { class: 'rodape' }, h('p', {}, t('rodape')),
-  h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: L('ementa/', 'ementa/?lang=en') }, t('ementa')), h('a', { href: L('aulas/', 'aulas/?lang=en') }, L('Aulas para ler', 'Lessons to read')),
+  h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos', 'All games')), h('a', { href: L('ementa/', 'ementa/?lang=en') }, t('ementa')), h('a', { href: L('aulas/', 'aulas/?lang=en') }, L('Aulas para ler', 'Lessons to read')),
     h('a', { href: '#/ave' }, t('ave')), h('a', { href: '#/fontes' }, t('fontes')), h('a', { href: 'https://github.com/YUCAVALCANTE/parrot-copy' }, t('codigo')),
     h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso'))));

@@ -112,7 +112,7 @@ const TIPOS = {
         // o item errado não fica só na cor: ganha o ✕ e o aviso escrito, e o retorno repete quais são
         grupos.forEach((g, i) => {
           const err = esc[i] !== g.it.cat;
-          g.fs.classList.toggle('errado', err);
+          g.fs.classList.toggle('errado', err); g.fs.classList.toggle('certo', !err && esc.every((v, k) => v === grupos[k].it.cat));
           g.fs.querySelector('.cl-aviso')?.remove();
           if (err) g.fs.querySelector('legend').append(h('span', { class: 'cl-aviso' }, h('span', { 'aria-hidden': 'true' }, '✕ '), L('reveja este', 'check this one')));
         });
@@ -157,7 +157,7 @@ const TIPOS = {
     };
     pintar();
     return {
-      el: h('div', {}, h('p', { class: 'instrucao' }, L('Use Subir e Descer até a ordem fazer sentido.', 'Use Up and Down until the order makes sense.')), h('div', { class: `ord-quadro${ex.desenho ? ` des-${ex.desenho}` : ''}` }, lista)),
+      el: h('div', {}, h('p', { class: 'instrucao' }, L('Use as setas ▲ e ▼ até a ordem fazer sentido.', 'Use the ▲ and ▼ arrows until the order makes sense.')), h('div', { class: `ord-quadro${ex.desenho ? ` des-${ex.desenho}` : ''}` }, lista)),
       focar: () => lista.querySelector('button:not([disabled])'),
       conferir() {
         const fora = ordem.filter((x, i) => x !== i).length;

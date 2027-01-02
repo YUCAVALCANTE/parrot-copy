@@ -25,7 +25,7 @@ export async function responder(p, ex, certo = true) {
       await corpo.locator('fieldset.item-cl').nth(i).locator('.gaveta-op').nth(k).click();
     }
   } else if (ex.tipo === 'ordenar') {
-    const certos = ex.itens.map(o => limpa(tx(o)));
+    const lg = (await p.evaluate(() => document.documentElement.lang)).slice(0, 2), certos = ex.itens.map(o => limpa(tx(o, lg)));
     for (let pos = 0; pos < certos.length; pos++) {
       for (let g = 0; g < 20; g++) {
         const atuais = (await corpo.locator('.ord-item .ft').allTextContents()).map(limpa);
@@ -81,7 +81,7 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
 export async function registrarPasso(p, k, certo = true) {
   const d = C.projeto.decisoes[k], antes = await p.locator('.foco-corpo .kicker').first().textContent();
   await responder(p, d.lab, certo);
-  await botao(p, /Registrar|Record/).click();
+  await botao(p, /Registrar|Save this step/).click();
   await p.waitForFunction(t => document.querySelector('.parecer') || document.querySelector('.foco-corpo .kicker')?.textContent !== t, antes, { timeout: 8000 });
 }
 export async function fazerProjeto(p, base) {

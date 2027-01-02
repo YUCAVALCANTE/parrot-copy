@@ -11,7 +11,7 @@ import * as E from './estado.js';
 
 const botao = (rot, cls, fn) => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn }, rot);
 const campo = (id, rot, el, nota) => { el.id = id; return h('div', { class: 'campo' }, h('label', { for: id }, rot), nota ? h('p', { class: 'small campo-nota' }, nota) : null, el); };
-const area = (linhas = 2, v = '') => { const x = h('textarea', { rows: String(linhas), class: 'campo-tx', autocomplete: 'off' }); x.value = v; return x; };
+const area = (linhas = 2, v = '') => { const x = h('textarea', { rows: String(linhas), class: 'campo-tx', autocomplete: 'off' }); x.value = v; const cresce = () => { if (!x.scrollHeight) return; x.style.height = 'auto'; x.style.height = `${x.scrollHeight + x.offsetHeight - x.clientHeight}px`; }; x.addEventListener('input', cresce); requestAnimationFrame(cresce); return x; };
 const mesa = (n, tit, intro, ...k) => h('section', { class: 'of-mesa', 'aria-labelledby': `of-${n}` }, h('h2', { id: `of-${n}` }, tit), h('p', {}, intro), ...k);
 
 // ---------- mesa 1: a régua e a voz ----------
@@ -45,11 +45,13 @@ const imagem = src => { if (!imagens.has(src)) { const i = new Image(); i.src = 
 function linhasDe(g, s, larg) { const sai = []; let l = ''; for (const p of s.split(/\s+/)) { const x = l ? `${l} ${p}` : p; if (l && g.measureText(x).width > larg) { sai.push(l); l = p; } else l = x; } if (l) sai.push(l); return sai; }
 function mesaTira() {
   const quadros = lerRascunho('tira') || TIRA0(), tela = h('canvas', { width: 1860, height: 800, class: 'of-tira', role: 'img' }); let vez = 0;
-  async function desenhar() {
+  // no celular os três quadros aparecem um embaixo do outro; o arquivo baixado sai sempre deitado
+  const estreita = matchMedia('(max-width: 760px)'); estreita.addEventListener('change', () => { if (tela.isConnected) desenhar(); });
+  async function desenhar(deitada = !estreita.matches) {
     const eu = ++vez, imgs = await Promise.all(quadros.flatMap(q => [imagem(`img/fundos/${q.f}.webp`), imagem(`img/bichos/${q.g}.webp`)])); await document.fonts.load("700 30px 'Nunito'"); if (eu !== vez) return;
-    const g = tela.getContext('2d'), INK = '#1c1a1a', W = 600, H = 760; g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 1860, 800);
+    tela.width = deitada ? 1860 : 630; tela.height = deitada ? 800 : 2345; const g = tela.getContext('2d'), INK = '#1c1a1a', W = 600, H = 760; g.fillStyle = '#fffaf0'; g.fillRect(0, 0, tela.width, tela.height);
     quadros.forEach((q, k) => {
-      const x = 15 + k * 615, y = 20, fundo = imgs[k * 2], bicho = imgs[k * 2 + 1]; g.save(); g.beginPath(); g.rect(x, y, W, H); g.clip();
+      const x = deitada ? 15 + k * 615 : 15, y = deitada ? 20 : 15 + k * 775, fundo = imgs[k * 2], bicho = imgs[k * 2 + 1]; g.save(); g.beginPath(); g.rect(x, y, W, H); g.clip();
       if (fundo) { const e = Math.max(W / fundo.width, H / fundo.height); g.drawImage(fundo, x + (W - fundo.width * e) / 2, y + H - fundo.height * e, fundo.width * e, fundo.height * e); }
       let topo = y + 22; g.textBaseline = 'top'; g.textAlign = 'left';
       if (q.l.trim()) { g.font = "700 27px 'Nunito'"; const ls = linhasDe(g, q.l, W - 90).slice(0, 3), a = ls.length * 35 + 20, w = Math.max(...ls.map(s => g.measureText(s).width)) + 36; g.fillStyle = '#ffd94a'; g.strokeStyle = INK; g.lineWidth = 5; g.fillRect(x + 20, topo, w, a); g.strokeRect(x + 20, topo, w, a); g.fillStyle = INK; ls.forEach((s, i) => g.fillText(s, x + 38, topo + 11 + i * 35)); topo += a + 20; }
@@ -64,13 +66,13 @@ function mesaTira() {
     tela.setAttribute('aria-label', quadros.map((q, k) => `${L('Quadro', 'Panel')} ${k + 1}: ${[q.l, q.b].filter(Boolean).join(' ')}`).join('. '));
   }
   const sel = (q, k, lista) => { const s = h('select', { class: 'campo-tx', onchange: () => { q[k] = s.value; mudou(); } }, lista.map(([v, pt, en]) => h('option', { value: v, selected: q[k] === v }, L(pt, en)))); return s; };
-  const txt = (q, k, max) => { const i = h('input', { type: 'text', class: 'campo-tx', maxlength: String(max), autocomplete: 'off', oninput: () => { q[k] = i.value; mudou(); } }); i.value = q[k]; return i; };
+  const txt = (q, k, max) => { const i = area(2, q[k]); i.maxLength = max; i.addEventListener('input', () => { q[k] = i.value.replace(/\n/g, ' '); mudou(); }); return i; };
   let espera; const mudou = () => { clearTimeout(espera); espera = setTimeout(() => { guardarRascunho('tira', quadros); desenhar(); }, 200); };
   desenhar();
   return mesa(2, L('A sua tira', 'Your strip'), L('Conte em três quadros um texto que deu errado e como você consertou. É um bom jeito de mostrar a um colega por que uma palavra importa.', 'Tell in three panels about a text that went wrong and how you fixed it. It is a good way to show a colleague why a word matters.'),
     h('div', { class: 'of-rolagem', tabindex: '0', role: 'group', 'aria-label': L('A tira pronta', 'The finished strip') }, tela),
     h('div', { class: 'of-tres' }, quadros.map((q, k) => h('fieldset', { class: 'of-qd' }, h('legend', {}, `${L('Quadro', 'Panel')} ${k + 1}`), campo(`of-f${k}`, L('Lugar', 'Place'), sel(q, 'f', FUNDOS)), campo(`of-g${k}`, L('Quem aparece', 'Who appears'), sel(q, 'g', GENTE)), campo(`of-l${k}`, L('Legenda (opcional)', 'Caption (optional)'), txt(q, 'l', 60)), campo(`of-b${k}`, L('Fala', 'Speech'), txt(q, 'b', 110))))),
-    h('p', { class: 'acoes' }, botao(L('Baixar a tira (PNG)', 'Download the strip (PNG)'), 'tinta', async () => { clearTimeout(espera); await desenhar(); tela.toBlob(b => { baixar('parrot-copy-tira.png', b); anunciar(L('Tira baixada.', 'Strip downloaded.')); }, 'image/png'); })));
+    h('p', { class: 'acoes' }, botao(L('Baixar a tira (PNG)', 'Download the strip (PNG)'), 'tinta', async () => { clearTimeout(espera); await desenhar(true); tela.toBlob(b => { baixar('parrot-copy-tira.png', b); anunciar(L('Tira baixada.', 'Strip downloaded.')); desenhar(); }, 'image/png'); })));
 }
 
 // ---------- mesa 3: a edição de um serviço seu ----------

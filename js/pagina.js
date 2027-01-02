@@ -1,7 +1,8 @@
 // Parrot.copy: idioma das páginas de leitura (ementa, aulas e 404) e a pergunta da ementa.
 import { idiomaInicial, setLang, getLang, L } from './jogo/i18n.js';
+import { ajustarBaloes } from './jogo/tela.js';
 const prova = document.querySelector('[data-prova]');
-// a pergunta da capa da ementa: escolher uma linha do código e ver por que
+// a pergunta da ementa: tocar num botão da tela e ver por que
 function pintarProva() {
   if (!prova) return;
   const v = prova.querySelector('input:checked')?.value;
@@ -15,7 +16,7 @@ function pintar() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   // em português fica o título completo da página (é o que a busca mostra); em inglês, o do topo da página
   const h = document.querySelector('h1'); document.title = l === 'pt' || !h ? TITULO : `${[...h.querySelectorAll(`[data-l=${l}]`)].map(x => x.textContent).join(' ')} · Parrot.copy`;
-  pintarProva();
+  pintarProva(); ajustarBaloes(document);
 }
 setLang(idiomaInicial());
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang, true); pintar(); }));

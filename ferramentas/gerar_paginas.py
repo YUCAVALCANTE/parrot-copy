@@ -6,7 +6,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo/jogo.json").read_text(encoding="utf-8"))
 S = json.loads((RAIZ / "conteudo/site.json").read_text(encoding="utf-8"))["mundos"]
-V = 1  # versão do CSS: suba ao mudar css/
+V = 2  # versão do CSS: suba ao mudar css/
 URL = "https://yucavalcante.com/parrot-copy/"
 HORAS = 14
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; "
@@ -27,6 +27,7 @@ def d(tag, o, cls="", f=neg):
     if isinstance(o, str): return f"<{tag}>{f(o)}</{tag}>"
     return duas(tag, o["pt"], o["en"], cls, f)
 vai = lambda pt, en: f'<span data-l="pt">{neg(pt)}</span><span data-l="en" lang="en" hidden>{neg(en)}</span>'
+FRASES = {"ave": ("O papagaio de verdade", "The real parrot"), "fontes": ("Fontes e limites", "Sources and limits"), "codigo": ("Código no GitHub", "Code on GitHub")}
 QUEM = {"parrot": ("Parrot", "Parrot"), "lia": ("Lia", "Lia"), "tatu": ("Seu Protocolo", "Seu Protocolo"), "garca": ("Dona Vírgula", "Dona Vírgula")}
 ATO = [(a["nome"]["pt"], a["nome"]["en"], a["frase"]["pt"], a["frase"]["en"]) for a in C["atos"]]
 img = lambda r, nome, w, h, cls="", extra=' loading="lazy"': f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{r}img/{nome}" alt="" width="{w}" height="{h}"{extra}>'
@@ -81,8 +82,8 @@ def topo(r):
 def pe(r):
     return f'''</main>
 <footer class="rodape">
-  <p>{vai("Parrot.copy faz parte da Code Fauna: jogos educacionais gratuitos e de código aberto, por Yury Cavalcante.", "Parrot.copy is part of Code Fauna: free, open source educational games by Yury Cavalcante.")}</p>
-  <p class="links"><a href="{r}">{vai("Jogar", "Play")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="/code-fauna/">{vai("Todos os jogos", "All games")}</a><a href="https://github.com/YUCAVALCANTE/parrot-copy">GitHub</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos", "Terms")}</a></p>
+  <p>{vai("Parrot.copy faz parte da Code Fauna. Gratuito e de código aberto. Os personagens, os serviços e as telas são fictícios; os problemas são de verdade.", "Parrot.copy is part of Code Fauna. Free and open source. The characters, services and screens are fictional; the problems are real.")}</p>
+  <p class="links"><a href="/code-fauna/">{vai("Todos os jogos da Code Fauna", "All Code Fauna games")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="{r}#/ave">{vai(*FRASES["ave"])}</a><a href="{r}#/fontes">{vai(*FRASES["fontes"])}</a><a href="https://github.com/YUCAVALCANTE/parrot-copy">{vai(*FRASES["codigo"])}</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos de uso", "Terms of use")}</a></p>
 </footer>
 </body>
 </html>
@@ -155,7 +156,7 @@ bruto = lambda s: s
 LINHAS = [("a", "Cancelar", "Cancel", "Ela queria manter a entrega e tocou em “Cancelar” para sair do aviso. A entrega foi cancelada. Metade da cidade lê “cancelar o aviso”; a outra metade, “cancelar a entrega”.", "She wanted to keep the delivery and tapped “Cancel” to leave the message. The delivery was cancelled. Half the city reads “cancel the message”; the other half, “cancel the delivery”."),
  ("b", "OK", "OK", "“OK” para quê? Para cancelar ou para deixar como está? Ela tocou porque parecia o botão de fechar, e a entrega sumiu.", "“OK” to what? To cancelling, or to leaving it as it is? She tapped it because it looked like the close button, and the delivery was gone."),
  ("c", "Manter a entrega", "Keep the delivery", "Isso. O botão diz o que vai acontecer, e dá para entender sem ler a pergunta. O par dele seria “Cancelar a entrega”. É a primeira lição do jogo.", "That's it. The button says what will happen, and it makes sense even without reading the question. Its pair would be “Cancel the delivery”. This is the first lesson of the game.")]
-linhas = "".join(f'<label><input type="radio" name="linha" value="{v}">{vai(p, i)}</label>' for v, p, i, _, _ in LINHAS)
+linhas = "".join(f'<label><input type="radio" name="linha" value="{v}" class="visualmente-oculto"><span class="tl-b tl-b2">{vai(p, i)}</span></label>' for v, p, i, _, _ in LINHAS)
 porques = "".join(f'<p data-porque="{v}" data-l="pt" hidden>{neg(p)}</p><p data-porque="{v}" data-l="en" lang="en" hidden>{neg(i)}</p>' for v, _, _, p, i in LINHAS)
 saida["ementa/index.html"] = cabeca("../", "ementa/", "Ementa: curso de UX writing · Parrot.copy", "Os 10 mundos do Parrot.copy: botões, rótulos, formulários, erros, voz e tom, honestidade, guia de escrita e teste de compreensão.", curso(URL + "ementa/")) + topo("../") + f"""<section class="entrada">
   <div class="entrada-tx">
@@ -166,11 +167,11 @@ saida["ementa/index.html"] = cabeca("../", "ementa/", "Ementa: curso de UX writi
   </div>
   <div class="capa-parrot">{img("../", "bichos/parrot-feliz.webp", 420, 520, "no-cartaz", "")}<p class="placa">{vai("Diga. Corte. Teste.", "Say it. Cut it. Test it.")}</p><span class="placa-pe" aria-hidden="true"></span></div>
 </section>
-<ul class="fatos"><li><b>{NQ}</b> {vai("missões", "missions")}</li><li><b>{HORAS} h</b> {vai("de curso", "of course")}</li><li><b>PT · EN</b> {vai("nos dois idiomas", "in both languages")}</li><li><b>R$ 0</b> {vai("com certificado", "certificate included")}</li></ul>
+<ul class="fatos"><li><b>{NQ}</b> {vai("missões", "missions")}</li><li><b>{HORAS} h</b> {vai("de curso", "course")}</li><li><b>PT · EN</b> {vai("nos dois idiomas", "in both languages")}</li><li data-l="pt"><b>R$ 0</b> com certificado</li><li data-l="en" lang="en" hidden><b>Free</b> certificate included</li></ul>
 <section class="papel prova" aria-labelledby="prova-t">
   <div class="prova-cena"><figure class="quadrinho" data-fundo="rua">{img("../", "fundos/rua.webp", 900, 560, "qd-fundo")}<p class="qd-fala treme">{vai("“Deseja cancelar a entrega?” Não! Quero receber. Onde eu toco?", "“Do you want to cancel the delivery?” No! I want it. Where do I tap?")}</p><div class="qd-gente" aria-hidden="true">{img("../", "bichos/lia-confusa.webp", 330, 450, "qd-b qd-lia")}</div></figure></div>
   <div><h2 id="prova-t">{vai("Experimente: que botão salva a entrega?", "Try it: which button saves the delivery?")}</h2>
-  <div data-prova><fieldset class="linhas"><legend class="visualmente-oculto">{vai("Escolha o botão", "Choose the button")}</legend>{linhas}</fieldset><div class="porques" aria-live="polite">{duas("p", "Toque em um botão para ver o que acontece.", "Tap a button to see what happens.", "toque")}{porques}</div></div></div>
+  <div data-prova class="pv-duas"><div class="celular"><p class="tl-st" aria-hidden="true">9:41<i></i></p><p class="tl-app">{vai("Entregas", "Deliveries")}</p><div class="tl-corpo"><p class="tl-h">{vai("Deseja cancelar a entrega?", "Do you want to cancel the delivery?")}</p><fieldset class="linhas"><legend class="visualmente-oculto">{vai("Escolha o botão", "Choose the button")}</legend>{linhas}</fieldset></div></div><div class="porques" aria-live="polite">{duas("p", "Toque em um botão para ver o que acontece.", "Tap a button to see what happens.", "toque")}{porques}</div></div></div>
 </section>
 <div id="rolo" class="rolo">{partes}</div>
 <section class="papel projeto-em"><div>
@@ -220,7 +221,7 @@ def aula(m):
 for m in C["mundos"]: aula(m)
 indice = "".join(f'<li><a href="{m["numero"]:02d}/">{quadro("../", m["numero"])}<b>{m["numero"]}. {vai(S[m["numero"]-1]["nome_pt"], S[m["numero"]-1]["nome"])}</b>{duas("small", m["tema"]["pt"], m["tema"]["en"])}</a></li>' for m in C["mundos"])
 saida["aulas/index.html"] = cabeca("../", "aulas/", "Aulas para ler: UX writing · Parrot.copy", "As 10 aulas do Parrot.copy em texto: botões, corte, rótulos, formulários, erros, voz e tom, honestidade, guia e teste.",
-    {"@context": "https://schema.org", "@type": "ItemList", "name": "Aulas do Parrot.copy", "itemListElement": [{"@type": "ListItem", "position": m["numero"], "name": S[m["numero"]-1]["nome_pt"], "url": f"{URL}aulas/{m['numero']:02d}/"} for m in C["mundos"]]}) + topo("../") + f'''<div class="pagina larga"><header class="papel"><h1>{vai("Para ler com calma", "To read at your own pace")}</h1>{duas("p", "As mesmas lições do jogo, para ler ou imprimir. A prática, em que você escreve e vê o que a pessoa entendeu, fica no jogo.", "The same lessons as the game, to read or print. The practice, where you write and see what the person understood, is in the game.", "lead")}<p class="acoes"><a class="btn tinta" href="../">{vai("Começar a jogar", "Start playing")}</a><a class="btn vazado" href="../ementa/">{vai("Ver a ementa", "See the syllabus")}</a></p></header>
+    {"@context": "https://schema.org", "@type": "ItemList", "name": "Aulas do Parrot.copy", "itemListElement": [{"@type": "ListItem", "position": m["numero"], "name": S[m["numero"]-1]["nome_pt"], "url": f"{URL}aulas/{m['numero']:02d}/"} for m in C["mundos"]]}) + topo("../") + f'''<div class="pagina larga"><header class="papel">{img("../", "vinheta-aulas.webp", 1100, 340, "vinheta", "")}<h1>{vai("Para ler com calma", "To read at your own pace")}</h1>{duas("p", "As mesmas lições do jogo, para ler ou imprimir. A prática, em que você escreve e vê o que a pessoa entendeu, fica no jogo.", "The same lessons as the game, to read or print. The practice, where you write and see what the person understood, is in the game.", "lead")}<p class="acoes"><a class="btn tinta" href="../">{vai("Começar a jogar", "Start playing")}</a><a class="btn vazado" href="../ementa/">{vai("Ver a ementa", "See the syllabus")}</a></p></header>
 <ol class="indice">{indice}</ol></div>''' + pe("../")
 # ---------- 404 (caminhos absolutos: ela aparece em qualquer endereço)
 B = "/parrot-copy/"

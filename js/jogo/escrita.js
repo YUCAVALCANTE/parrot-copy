@@ -41,19 +41,21 @@ const FINAL = { ok: ['raios-vd', 'feliz'], falta: ['raios-az', 'confusa'], sobra
 const MODO = { ok: 'macio', falta: 'treme', sobra: 'treme', ambigua: 'grito', tom: 'grito', inventa: 'grito' }; // a forma do balão acompanha o tom
 const ROSTO = { lia: { feliz: 'feliz', confusa: 'confusa', neutra: 'neutra', susto: 'susto', brava: 'brava', triste: 'triste' }, tatu: { feliz: 'feliz', confusa: 'preocupa', neutra: 'normal', susto: 'preocupa', brava: 'preocupa', triste: 'preocupa' }, garca: { feliz: 'feliz', confusa: 'severa', neutra: 'normal', susto: 'severa', brava: 'severa', triste: 'severa' } };
 const NOME = { lia: 'Lia', tatu: 'Seu Protocolo', garca: 'Dona Vírgula' };
-export function painelFinal(leitor = 'lia') {
+// o final acontece no lugar da história, e a pose muda a cada tentativa
+export function painelFinal(leitor = 'lia', cena = null) {
+  let vez = [...JSON.stringify(cena?.falas || cena?.legenda || '')].length % 3;
   const el = h('div', { class: 'final espera' }, h('p', { class: 'final-pergunta' }, h('b', { 'aria-hidden': 'true' }, '?'), L('O final depende do seu texto.', 'The ending depends on your text.')));
   return { el, mostrar(tipo, falaTx) {
     const [fundo, humor] = FINAL[tipo] || FINAL.falta;
-    vira(el, `final ${tipo}`);
-    el.replaceChildren(quadrinho({ fundo, quem: [`${leitor}-${ROSTO[leitor][humor]}`], falas: [{ de: NOME[leitor], t: falaTx, modo: MODO[tipo] || 'treme' }] }));
+    vira(el, `final ${tipo}`); el.closest('.tira')?.classList.toggle('venceu', tipo === 'ok'); vez = (vez + 1) % 3;
+    el.replaceChildren(quadrinho({ fundo: cena?.fundo && !/^raios/.test(cena.fundo) ? cena.fundo : fundo, final: true, quem: [`${leitor}-${ROSTO[leitor][humor]}-${vez + 1}`], falas: [{ de: NOME[leitor], t: falaTx, modo: MODO[tipo] || 'treme' }] }));
   } };
 }
 const painel = (n, tit, ...k) => h('section', { class: `tq tq-${n}`, 'aria-label': `${L('Quadro', 'Panel')} ${n}: ${tit}` }, h('p', { class: 'tq-n' }, h('b', {}, String(n)), ' ', tit), ...k);
 
 // ---------- tira ----------
 export function tira(ex) {
-  const fim = painelFinal(ex.leitor), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
+  const fim = painelFinal(ex.leitor, ex.cena), v = () => Object.fromEntries(campos.map(c => [c.c.id, c.inp.value]));
   let vezes = ex.segunda ? 1 : 0, travado = false; const confirmadas = new Set();
   const tela = montarTela(ex.tela), previas = (ex.previas || []).map(p => ({ p, el: h('span', {}) }));
   const pinta = () => { const x = v(); tela.atualizar(x); previas.forEach(({ p, el }) => { let s = x[p.campo] || ''; for (const [k, w] of Object.entries(p.vars || {})) s = s.replaceAll(`{${k}}`, tx(w)); el.textContent = s || '—'; }); guarda?.(x); };
@@ -91,7 +93,7 @@ const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'r
 
 // ---------- montar ----------
 export function montar(ex) {
-  const fim = painelFinal(ex.leitor), sel = {}, tela = montarTela(ex.tela);
+  const fim = painelFinal(ex.leitor, ex.cena), sel = {}, tela = montarTela(ex.tela);
   const grupos = ex.partes.map(p => {
     const nome = novoId('mt');
     return h('fieldset', { class: 'mt-parte' }, h('legend', {}, tx(p.rot)), p.ops.map((o, i) => { const id = novoId('mo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', id, name: nome, value: String(i), onchange: () => { sel[p.id] = i; pinta(); } }), h('span', {}, tx(o.t))); }));
@@ -110,6 +112,8 @@ export function montar(ex) {
     travar() { el.querySelectorAll('input').forEach(i => { i.disabled = true; }); } };
 }
 
+// a explicação continua a frase que começou no trecho citado: “até 10 de março” é o prazo
+const emenda = s => (/^(Lia|Seu|Dona|Parrot|[A-ZÀ-Ý]{2,}|I\b)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 // ---------- cortar ----------
 export function cortar(ex) {
   const fora = new Set(), conta = h('p', { class: 'ct-conta', role: 'status' });
@@ -124,7 +128,7 @@ export function cortar(ex) {
       bs.forEach(b => b.classList.remove('certo', 'errado'));
       if (!perdeu.length && !sobrou.length) { bs.forEach((b, i) => { if (fora.has(i)) b.classList.add('certo'); }); return { ok: true }; }
       perdeu.forEach(({ i }) => bs[i].classList.add('errado'));
-      const li = (k, { p }) => h('li', {}, h('b', {}, `${nomeErro(k)}: `), `“${tx(p.t).replace(/[.,;:]$/, '')}” `, rico(p.porque, 'span'));
+      const li = (k, { p }) => h('li', {}, h('b', {}, `${nomeErro(k)}: `), `“${tx(p.t).trim().replace(/[.,;:]$/, '')}”${/^(É |That's |It's )/.test(tx(p.porque)) ? '' : ':'} `, rico(emenda(tx(p.porque)), 'span'));
       // o que foi cortado e faz falta aparece inteiro; do que ainda sobra, só um por vez
       return { ok: false, quase: perdeu.length + sobrou.length === 1, extra: h('ul', { class: 'pendencias' }, perdeu.map(x => li('falta', x)), perdeu.length ? null : h('li', {}, h('b', {}, `${nomeErro('sobra')}: `), L(`ainda dá para tirar ${sobrou.length === 1 ? 'um trecho' : `${sobrou.length} trechos`}. `, `there ${sobrou.length === 1 ? 'is still one part' : `are still ${sobrou.length} parts`} you can take out. `), rico(sobrou[0].p.porque, 'span'))), detalhe: `perdeu ${perdeu.length} sobrou ${sobrou.length}` };
     },
@@ -151,19 +155,21 @@ export function achar(ex) {
 // ---------- banca: o teste de compreensão ----------
 export function banca(ex) {
   const nq = novoId('bq'), nc = novoId('bc'); let q = null, c = null;
-  const respostas = h('div', { class: 'bn-resp', role: 'status' }), conclui = h('fieldset', { class: 'mt-parte', hidden: true }, h('legend', {}, L('2. O que essas respostas permitem dizer?', '2. What do these answers let you say?')), ex.conclusoes.map((o, i) => { const id = novoId('bo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nc, id, onchange: () => { c = i; } }), rico(o.t, 'span')); }));
+  const respostas = h('div', { class: 'bn-resp', role: 'status' }), conclui = h('fieldset', { class: 'mt-parte', hidden: true }, h('legend', { tabindex: '-1' }, L('2. O que essas respostas permitem dizer?', '2. What do these answers let you say?')), ex.conclusoes.map((o, i) => { const id = novoId('bo'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nc, id, onchange: () => { c = i; limpa(conclui); } }), rico(o.t, 'span')); }));
   const LEITORES = [['Lia', '24'], ['Ivo', '67'], ['Jana', '41'], ['Téo', '15'], ['Nair', '58']];
   const roda = h('button', { type: 'button', class: 'btn mini', disabled: true, onclick: () => { respostas.replaceChildren(h('p', { class: 'q-tit' }, ex.leitores ? L(`O que responderam ${tx(ex.leitores)}`, `What ${tx(ex.leitores)} answered`) : L('O que cinco pessoas responderam', 'What five people answered')), h('ul', {}, ex.perguntas[q].r.map((r, i) => h('li', {}, h('b', {}, `${LEITORES[i][0]}, ${LEITORES[i][1]} ${L('anos', '')}`.trim()), h('span', { class: 'bn-balao' }, tx(r)))))); conclui.hidden = false; rodou = q; } }, L('Chamar os cinco leitores', 'Call in the five readers'));
-  let rodou = null;
-  const el = h('div', { class: 'banca' }, ex.tela ? montarTela(ex.tela).el : null, h('div', { class: 'bn-corpo' }, h('fieldset', { class: 'mt-parte' }, h('legend', {}, L('1. Que pergunta você faz depois que a pessoa lê?', '1. What do you ask once the person has read it?')), ex.perguntas.map((p, i) => { const id = novoId('bp'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nq, id, onchange: () => { q = i; roda.disabled = false; if (rodou !== null && rodou !== i) { respostas.replaceChildren(); conclui.hidden = true; } } }), rico(p.t, 'span')); })), roda, respostas, conclui));
+  let rodou = null; const limpa = b => b.querySelectorAll('.mt-op').forEach(x => x.classList.remove('certa', 'errada'));
+  const el = h('div', { class: 'banca' }, ex.tela ? montarTela(ex.tela).el : null, h('div', { class: 'bn-corpo' }, h('fieldset', { class: 'mt-parte' }, h('legend', { tabindex: '-1' }, L('1. Que pergunta você faz depois que a pessoa lê?', '1. What do you ask once the person has read it?')), ex.perguntas.map((p, i) => { const id = novoId('bp'); return h('label', { class: 'mt-op', for: id }, h('input', { type: 'radio', name: nq, id, onchange: () => { q = i; limpa(el); roda.disabled = false; if (rodou !== null && rodou !== i) { respostas.replaceChildren(); conclui.hidden = true; } } }), rico(p.t, 'span')); })), roda, respostas, conclui));
   return { el, focar: () => el.querySelector('input'),
     conferir() {
       if (q == null) return { vazio: L('Escolha a pergunta do teste.', 'Choose the test question.') };
       if (rodou !== q) return { vazio: L('Chame os leitores para ver o que eles respondem.', 'Call in the readers to see what they answer.') };
       if (c == null) return { vazio: L('Escolha o que as respostas permitem dizer.', 'Choose what the answers let you say.') };
-      const okQ = ex.perguntas[q].boa, okC = ex.conclusoes[c].certa;
+      const okQ = !!ex.perguntas[q].boa, okC = !!ex.conclusoes[c].certa, [b1, b2] = el.querySelectorAll('.mt-parte');
+      [[b1, q, okQ], [b2, c, okC]].forEach(([b, i, ok]) => { limpa(b); b.querySelectorAll('.mt-op')[i].classList.add(ok ? 'certa' : 'errada'); });
+      const volta = (b, n) => h('button', { type: 'button', class: 'volta-a', onclick: () => { b.scrollIntoView({ block: 'start' }); b.querySelector('legend').focus({ preventScroll: true }); } }, L(`Pergunta ${n}`, `Question ${n}`), ':');
       if (okQ && okC) return { ok: true, porque: ex.conclusoes[c].porque };
-      return { ok: false, quase: okQ || okC, porque: okQ ? ex.conclusoes[c].porque : ex.perguntas[q].porque, detalhe: `pergunta ${q} conclusao ${c}` };
+      return { ok: false, quase: okQ || okC, extra: h('p', {}, okQ ? volta(b2, 2) : volta(b1, 1), ' ', rico(okQ ? ex.conclusoes[c].porque : ex.perguntas[q].porque, 'span')), detalhe: `pergunta ${q} conclusao ${c}` };
     },
     travar() { el.querySelectorAll('input, button').forEach(i => { i.disabled = true; }); } };
 }

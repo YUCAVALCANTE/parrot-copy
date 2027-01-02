@@ -115,7 +115,7 @@ function moveis() {
       const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && m.missoes.includes(prox);
       const estado = f === n ? 'pronto' : lib ? 'traco' : 'tracejado';
       const corpo = [cena(m.numero, estado), null,
-        h('span', { class: 'tr-nome' }, aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`, getLang() === 'pt' ? h('i', { lang: 'en' }, NOME_MUNDO[m.numero - 1][1]) : null), h('span', { class: 'tr-tema' }, tx(m.tema)),
+        h('span', { class: 'tr-nome' }, aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`), h('span', { class: 'tr-tema' }, tx(m.tema)),
           h('span', { class: 'tr-riscos', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`))];
       return h('li', { class: `trecho-mapa ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'tr-in' }, corpo), aqui ? viajante() : null);
     })));
@@ -166,7 +166,7 @@ function telaDiario() {
 }
 
 function telaConquistas() {
-  const lista = calcularConquistas(C, E.estado());
+  const lista = calcularConquistas(C, E.estado()).sort((a, b) => b.ganha - a.ganha);
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('conquistas')), h('p', { class: 'lead' }, L('Adesivos por coisas que o jogo viu você fazer. Não liberam nada: são só bons de ganhar.', 'Stickers for things the game saw you do. They unlock nothing: they\'re just nice to earn.')),
     h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : 'falta' }, selo(c, c.ganha), h('b', {}, tx(c.nome)), h('small', {}, tx(c.desc)), h('small', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))), rodape()));
   raiz.querySelector('h1').focus();

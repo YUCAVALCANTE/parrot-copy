@@ -52,12 +52,12 @@ def multipla(enunciado, opcoes, explica, pistas, contexto=None, apoio=None):
     assert any(c for _, c in opcoes) and not all(c for _, c in opcoes), enunciado
     return _base("multipla", enunciado, explica, pistas, contexto, apoio=apoio, opcoes=[{"texto": t, "certa": c} for t, c in opcoes])
 
-def classificar(enunciado, categorias, itens, explica, pistas, contexto=None, apoio=None):
+def classificar(enunciado, categorias, itens, explica, pistas, contexto=None, apoio=None, desenho=None):
     ids = {c[0] for c in categorias}; assert all(i[1] in ids for i in itens), enunciado
-    return _base("classificar", enunciado, explica, pistas, contexto, apoio=apoio, categorias=[{"id": i, "nome": n} for i, n in categorias], itens=[{"texto": t, "cat": c} for t, c in itens])
+    return _base("classificar", enunciado, explica, pistas, contexto, apoio=apoio, desenho=desenho, categorias=[{"id": i, "nome": n} for i, n in categorias], itens=[{"texto": t, "cat": c} for t, c in itens])
 
-def ordenar(enunciado, itens, explica, pistas, contexto=None, apoio=None):
-    return _base("ordenar", enunciado, explica, pistas, contexto, apoio=apoio, itens=itens)
+def ordenar(enunciado, itens, explica, pistas, contexto=None, apoio=None, desenho=None):
+    return _base("ordenar", enunciado, explica, pistas, contexto, apoio=apoio, desenho=desenho, itens=itens)
 
 def numero(enunciado, resposta, explica, pistas, contexto=None, unidade=None, tolerancia=0.05, rotulo=None, dica_erro=None, apoio=None):
     return _base("numero", enunciado, explica, pistas, contexto, apoio=apoio, resposta=resposta, unidade=unidade, tolerancia=tolerancia, rotulo=rotulo, dicaErro=dica_erro)

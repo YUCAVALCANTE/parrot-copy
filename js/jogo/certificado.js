@@ -114,6 +114,13 @@ export function telaCertificado(C, raiz) {
     carga, h('p', { class: 'cert-data' }, dataLonga(quando)), validacao,
     h('div', { class: 'cert-pe' }, h('img', { src: 'img/retrato-parrot-feliz.webp', alt: '', width: 200, height: 200 }), h('p', { class: 'cert-assina' }, h('b', {}, 'Parrot'), h('small', {}, L('papagaio-chefe da redação', 'parrot-in-chief, the newsroom'))), h('img', { src: 'img/selos/projeto.webp', alt: '', width: 160, height: 160 })));
 
+  // sem nome não há o que certificar: o botão avisa e leva ao campo, em vez de imprimir um papel em branco
+  const avisoNome = h('p', { class: 'cert-sem-nome', role: 'status' });
+  const imprimir = h('button', { class: 'btn tinta', type: 'button', onclick: () => {
+    if (!(st.certificado?.nome || nomeAtual())) { avisoNome.textContent = L('Escreva o seu nome para imprimir.', 'Write your name to print it.'); campo.focus(); campo.scrollIntoView({ block: 'center' }); return; }
+    print();
+  } }, L('Imprimir ou salvar em PDF', 'Print or save as PDF'));
+  campo.addEventListener('input', () => { avisoNome.textContent = ''; });
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);
   // carga horária: a mesma tabela de todos os jogos, no ajudante do hub (só aparece se ele responder)
@@ -125,8 +132,8 @@ export function telaCertificado(C, raiz) {
   limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
     h('h1', { tabindex: '-1' }, titulo),
     blocoNome, certificado,
+    h('div', { class: 'acoes cert-imprimir' }, imprimir, avisoNome),
     h('p', { class: 'cert-nota' }, L('Parrot.copy é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Parrot.copy is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
     blocoEmitir,
-    conquistas.length ? h('div', { class: 'cert-selos' }, h('p', { class: 'kicker' }, L('Selos ganhos', 'Badges earned')), conquistas.map(c => h('span', { class: 'cert-selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
-    h('div', { class: 'acoes esq' }, h('button', { class: 'btn vazado', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))), rodape());
+    conquistas.length ? h('div', { class: 'cert-selos' }, h('p', { class: 'kicker' }, L('Selos ganhos', 'Badges earned')), conquistas.map(c => h('span', { class: 'cert-selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null), rodape());
 }

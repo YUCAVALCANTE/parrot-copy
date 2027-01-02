@@ -16,7 +16,7 @@ import { totalFeitas, proximaMissao } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const DIM = () => ({ clareza: L('Clareza', 'Clarity'), honestidade: L('Honestidade', 'Honesty'), consistencia: L('Consistência', 'Consistency'), teste: L('Teste', 'Testing') });
-const ESCREVE = d => (d.lab.tipo === 'tira' ? L('escrever', 'writing') : null);
+const ESCREVE = d => (d.lab.tipo === 'tira' ? L('você escreve', 'you write') : null);
 
 export function telaProjeto(C, raiz) {
   const P = C.projeto, N = P.decisoes.length;
@@ -31,13 +31,15 @@ export function telaProjeto(C, raiz) {
   const foco = () => { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
   const aprovado = () => !!E.estado().missoes['projeto-final']?.concluida;
   function abertura() {
-    F.progresso(0, { atual: 0, total: N }); F.pedirConfirmacao(false);
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)), fala('parrot', rico(P.cenario)),
-      h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), ricoBlocos(P.como), h('ol', { class: 'pf-passos' }, P.decisoes.map(d => h('li', {}, tx(d.tema), ESCREVE(d) ? h('small', {}, ESCREVE(d)) : null)))));
+    aprovado() ? F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Aprovado', 'Passed') }) : F.progresso(0, { atual: 0, total: N }); F.pedirConfirmacao(false);
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)), aprovado() ? h('p', { class: 'pj-aprovado' }, `${L('Aprovado', 'Passed')}${E.estado().missoes['projeto-final'].nota ? ` · ${E.estado().missoes['projeto-final'].nota} ${L('de', 'out of')} 100` : ''}`) : null, fala('parrot', rico(P.cenario)),
+      h('section', { class: 'ideia' }, h('h2', {}, aprovado() ? L('O que você fez', 'What you did') : L('Como funciona', 'How it works')), aprovado() ? null : ricoBlocos(P.como), h('ol', { class: `pf-passos${aprovado() ? ' feitos' : ''}` }, P.decisoes.map(d => h('li', {}, tx(d.tema), ESCREVE(d) ? h('small', {}, ESCREVE(d)) : null)))));
     dizer(L('Hoje a edição é sua. Eu só leio em voz alta.', 'Today the edition is yours. I just read it out loud.')); G.reagir('feliz');
     const g = guardado(), zero = () => { guardarRascunho('projeto', null); feitos = []; textos = []; segunda = false; fila = todos(); passo(); };
-    limpar(F.botoes).append(aprovado() && lerRascunho('edicao') ? h('button', { type: 'button', class: 'btn vazado', onclick: fechar }, L('Ver a minha edição', 'See my edition')) : null, g ? h('button', { type: 'button', class: 'btn vazado', onclick: zero }, L('Começar de novo', 'Start over')) : null,
-      h('button', { type: 'button', class: 'btn tinta', onclick: g ? () => { feitos = g.e; textos = g.t || []; fila = g.fila; segunda = !!g.segunda; passo(); } : zero }, g ? L(`Continuar do passo ${g.fila[0] + 1}`, `Continue from step ${g.fila[0] + 1}`) : L('Começar o projeto', 'Start the project'))); foco();
+    const pronto = aprovado() && !g;
+    limpar(F.botoes).append(g ? h('button', { type: 'button', class: 'btn vazado', onclick: zero }, L('Começar de novo', 'Start over')) : null,
+      h('button', { type: 'button', class: `btn ${pronto ? 'vazado' : 'tinta'}`, onclick: g ? () => { feitos = g.e; textos = g.t || []; fila = g.fila; segunda = !!g.segunda; passo(); } : zero }, g ? L(`Continuar do passo ${g.fila[0] + 1}`, `Continue from step ${g.fila[0] + 1}`) : pronto ? L('Refazer o projeto', 'Redo the project') : L('Começar o projeto', 'Start the project')),
+      !aprovado() ? null : lerRascunho('edicao') ? h('button', { type: 'button', class: `btn ${pronto ? 'tinta' : 'vazado'}`, onclick: fechar }, L('Ver a minha edição', 'See my edition')) : h('a', { class: `btn ${pronto ? 'tinta' : 'vazado'}`, href: '#/certificado' }, t('certificado'))); foco();
   }
   function passo() {
     const i = fila[0]; F.progresso((N - fila.length) / N, { atual: i + 1, total: N }); F.pedirConfirmacao(true); G.reagir(null);
@@ -73,6 +75,8 @@ export function telaProjeto(C, raiz) {
     const novas = novasDesde(C, E.estado(), antes), D = DIM(); antes = idsGanhas(C, E.estado());
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, ok ? L('A edição está na rua!', 'The edition is out!') : L('Quase: a prova voltou para a prancheta', 'Almost: the proof is back on the drawing board')),
       h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`)),
+      ok ? null : h('p', { class: 'pj-falta' }, essenciais ? L(`Ainda não aprovado: faltam ${P.minimo - nota} pontos.`, `Not passed yet: ${P.minimo - nota} points to go.`) : (n => L(`Ainda não aprovado: ${n.length > 1 ? `faltam os passos ${n.join(' e ')}, que são essenciais` : `falta o passo ${n[0]}, que é essencial`}.`, `Not passed yet: ${n.length > 1 ? `steps ${n.join(' and ')} are essential` : `step ${n[0]} is essential`} and came back.`))(P.decisoes.map((d, k) => (d.essencial && !feitos[k].ok ? k + 1 : 0)).filter(Boolean))),
+      h('img', { class: 'vinheta', src: 'img/vinheta-parecer.webp', alt: '', width: 1100, height: 340 }),
       essenciais ? null : h('p', { class: 'retorno aviso' }, L('Um passo essencial ficou com problema. Os outros acertos não compensam: um “reservado” que não aconteceu ou uma regra antiga esquecida faz a pessoa perder a viagem.', 'An essential step has a problem. Other right answers don\'t make up for it: a “reserved” that never happened, or an old rule left behind, sends someone on a wasted trip.')), avisoNovas(novas),
       h('ul', { class: 'rubrica' }, Object.keys(D).map(dim => { const ds = P.decisoes.map((d, k) => [d, k]).filter(([d]) => d.dimensao === dim); return h('li', {}, h('span', {}, D[dim]), h('b', {}, `${ds.reduce((s, [d, k]) => s + pts(d, k), 0)}/${ds.reduce((s, [d]) => s + d.pontos, 0)}`)); })),
       h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => h('li', { class: feitos[k].ok ? 'cheio' : 'parcial' }, h('p', { class: 'par-tit' }, h('b', {}, tx(d.tema)), d.essencial ? h('small', {}, L('essencial', 'essential')) : null, h('span', {}, `${feitos[k].ok ? '✓ ' : ''}${pts(d, k)}/${d.pontos}`)), feitos[k].ok ? rico(d.porque_ok) : faltou(d, k)))));
@@ -86,7 +90,7 @@ export function telaProjeto(C, raiz) {
   const velhos = t => P.decisoes.flatMap((d, k) => (d.edicao && d.edicao !== 'guia' && t?.[k] ? d.lab.campos.filter(c => VELHA.test(t[k][c.id] || '')).map(c => ({ d, k, c })) : []));
   function fechar() {
     const t0 = lerRascunho('edicao')?.t || textos, lista = velhos(t0); if (!lista.length) { edicao(); return; }
-    F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Edição pronta', 'Edition finished') }); F.pedirConfirmacao(false); G.reagir(null);
+    F.progresso(1, { atual: N, total: N, fim: true, semConta: true, concluido: lista.length === 1 ? L('Falta revisar 1 texto', '1 text to update') : L(`Falta revisar ${lista.length} textos`, `${lista.length} texts to update`) }); F.pedirConfirmacao(false); G.reagir(null);
     const campos = lista.map(({ d, k, c }, i) => { const rg = regua(), a = h('textarea', { id: `pj-r${i}`, rows: '3', class: 'campo-tx', autocomplete: 'off' }); a.value = t0[k][c.id]; rg.medir(a.value, c.max); a.addEventListener('input', () => rg.medir(a.value, c.max)); return { k, c, a, el: h('div', { class: 'campo' }, h('label', { for: `pj-r${i}` }, `${tx(d.tema)}: ${tx(c.rot)}`), a, rg.el) }; }), ret = h('div', { class: 'retorno nao', hidden: true, role: 'status' });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, L('Falta atualizar os seus textos', 'Your own texts need updating')), h('p', { class: 'sub' }, L('Você escreveu isto quando o empréstimo era de 7 dias. Agora são 14: quem retira na quinta, 5 de agosto, devolve até 19 de agosto. Troque a regra antiga antes de imprimir.', 'You wrote this when loans lasted 7 days. Now it is 14: whoever picks up on Thursday 5 August returns it by 19 August. Replace the old rule before printing.')), campos.map(c => c.el), ret);
     dizer(L('A regra antiga também mora nos textos bons.', 'The old rule lives in good copy too.'));

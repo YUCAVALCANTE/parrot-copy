@@ -63,12 +63,12 @@ export function telaMissao(C, raiz, id) {
     let pista = 0, pedidas = 0, demo = false, resolvido = false, certeza = null;
     const n = ex.pistas.length;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
-      [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); }));
+      [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); })), marcou = h('p', { class: 'cz-marcou', hidden: true });
     limpar(F.corpo).append(kicker(transf ? t('casoNovo') : null), rico(ex.enunciado, 'h1', { tabindex: '-1' }), transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null, (ex.contexto || []).map(contexto), x.el,
-      certezaEl, retorno);
+      certezaEl, marcou, retorno);
     // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
-    if (certezaEl) ['change', 'input', 'click'].forEach(e => x.el.addEventListener(e, () => { if (!resolvido) certezaEl.hidden = false; }));
+    if (certezaEl) ['change', 'input', 'click'].forEach(e => x.el.addEventListener(e, () => { if (!resolvido) { certezaEl.hidden = false; marcou.hidden = true; } }));
     reagir(null);
     dizer(transf ? L('Situação nova, mesma ideia. Você consegue.', 'New situation, same idea. You can do it.') : ex.tipo === 'tira' ? L('Escreva e rode a tira. Pode rodar quantas vezes quiser.', 'Write and run the strip. Run it as many times as you like.') : ex.tipo === 'montar' ? L('Troque os textos e veja como a história termina.', 'Swap the words and see how the story ends.')
       : ex.tipo === 'cortar' ? L('Tire até doer. Se fizer falta, a Lia vai sentir.', 'Cut until it hurts. If it was needed, Lia will notice.') : ex.tipo === 'banca' ? L('Pergunte, escute e só depois conclua.', 'Ask, listen, and only then conclude.') : ex.tipo === 'achar' ? L('Se você lesse só isto, o que faria?', 'If you read only this, what would you do?') : L('Leia com calma. A dica está logo abaixo, se precisar.', 'Take your time. There\'s a hint just below if you need it.'));
@@ -96,9 +96,10 @@ export function telaMissao(C, raiz, id) {
       if (r.vazio) { limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.vazio)); retorno.className = 'retorno aviso'; anunciar(r.vazio); mostrar(retorno); return; }
       ev('resposta', { licao: id, exercicio: `${id}.${transf ? 'T' : indice + 1}`, acertou: !!r.ok, detalhe: r.detalhe });
       if (certeza) E.registrarPrevisao(id, transf ? 'transf' : indice, { certeza, acertou: !!r.ok });
+      // depois de verificar, a pergunta de certeza vira um registro; ela volta quando a resposta muda
+      if (certezaEl) { certezaEl.hidden = true; marcou.hidden = !certeza; if (certeza) marcou.textContent = `${L('Você marcou', 'You marked')}: ${t(`certeza${certeza}`)}`; }
       if (r.ok) {
         resolvido = true; x.travar(); if (ex.tipo === 'tira') guardarRascunho(gaveta, null);
-        if (certezaEl) { if (certeza) certezaEl.querySelectorAll('input').forEach(i => { i.disabled = true; }); else certezaEl.hidden = true; }
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
         E.registrarEtapa(id, indice, { pista: pedidas, demo, transf });
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
@@ -110,13 +111,12 @@ export function telaMissao(C, raiz, id) {
       } else {
         E.registrarErro(id, r.detalhe || '');
         retorno.className = 'retorno nao';
-        const dar = pista === 0 && !['tira', 'montar', 'cortar'].includes(ex.tipo); // nessas, a lista do que falta já é a dica
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')), certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
-          r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, r.extra || null, dar ? dica(0) : null);
-        if (dar) { pista = 1; bDica.textContent = rotDica(); }
+          r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, r.extra || null);
         dizer(L('Meu balão amassou. Leia o motivo e tente outra versão: todo texto bom já foi ruim.', 'My balloon crumpled. Read the reason and try another version: every good text was once a bad one.')); reagir('preocupa'); som.erro();
       }
-      mostrar(retorno); anunciar(retorno.textContent);
+      if (!r.ok && r.alvo && !largo()) r.alvo.scrollIntoView({ block: 'center' }); else mostrar(r.ok && lab && x.el.querySelector('.venceu .tq-4') || retorno);
+      anunciar(retorno.textContent);
     }
   }
 

@@ -58,7 +58,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       caixa.setAttribute('aria-valuenow', String(Math.round(p * 100)));
       if (passos && passos.total) {
         // um pingo de tinta por passo; atual 0 = ainda na abertura do projeto
-        const { atual, total, fim, concluido, faltam = [] } = passos, certos = total - faltam.length;
+        const { atual, total, fim, concluido, faltam = [], semConta } = passos, certos = total - faltam.length;
         caixa.classList.add('por-passos'); caixa.classList.toggle('muitos', total > 6);
         caixa.classList.toggle('concluida', !!fim);
         const palavra = fim ? (concluido || L('Missão concluída', 'Mission complete')) : L('Passo', 'Step');
@@ -66,7 +66,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
           rotulo.replaceChildren(`${total}\u00a0${L('passos', 'steps')}`);
           caixa.setAttribute('aria-valuetext', `${total} ${L('passos', 'steps')}, ${L('nenhum feito', 'none done')}`);
         } else {
-          rotulo.replaceChildren(h('span', { class: 'fb-palavra' }, `${palavra}${fim ? ' · ' : ' '}`), fim ? `${faltam.length ? '' : '✓\u00a0'}${certos}/${total}` : `${atual}/${total}`);
+          rotulo.replaceChildren(h('span', { class: 'fb-palavra' }, `${palavra}${semConta ? '' : fim ? ' · ' : ' '}`), fim ? (semConta ? '' : `${faltam.length ? '' : '✓\u00a0'}${certos}/${total}`) : `${atual}/${total}`);
           caixa.setAttribute('aria-valuetext', fim ? `${palavra}, ${certos}/${total}` : `${palavra} ${atual} ${L('de', 'of')} ${total}`);
         }
         trilho.replaceChildren(...Array.from({ length: total }, (_, k) => h('span', { class: `fb-passo${faltam.includes(k) ? ' falta' : fim || k + 1 < atual ? ' feito' : k + 1 === atual ? ' atual' : ''}` }, String(k + 1))));

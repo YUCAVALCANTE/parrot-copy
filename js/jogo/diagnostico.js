@@ -19,7 +19,7 @@ export function telaDiagnostico(C, raiz, ato) {
       h('ul', { class: 'lista-atos' }, C.atos.map((a, i) => { const ms = C.mundos.filter(m => m.ato === i + 1); return h('li', {}, h('a', { class: 'ato-placa', href: `#/diagnostico/${i + 1}` },
         h('span', { class: 'ato-vinhetas', 'aria-hidden': 'true' }, ms.map(m => h('img', { src: `img/cena-${String(m.numero).padStart(2, '0')}-pronto.webp`, alt: '', width: 120, height: 86 }))),
         h('span', { class: 'ato-tx' }, h('b', {}, `${t('ato', { n: i + 1 })} · ${tx(a.nome)}`), h('small', {}, ms.map(m => nomeMundo(m.numero)).join(' · '))),
-        h('span', { class: 'ato-seta', 'aria-hidden': 'true' }, '›'))); })));
+        h('span', { class: 'btn mini' }, L('Fazer 4 perguntas', 'Take 4 questions')))); })));
     dizer(L('Ninguém precisa recomeçar do zero.', 'Nobody needs to start from scratch.'));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
     return;

@@ -32,8 +32,8 @@ for (let k = 3; k < N; k++) await registrarPasso(p, k);
 await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'projeto retomado é aprovado'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 1, 'a aprovação mostra o selo novo');
 await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes .btn').first().waitFor(); ok(await botao(p, 'Ver a minha edição').count() === 1, 'aprovado, dá para voltar à edição'); ok(await botao(p, 'Continuar').count() === 0, 'refazer começa do zero');
 // tudo errado: reprova, guarda a nota antiga e mostra o que faltou em cada passo
-await botao(p, 'Começar').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, false);
-await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && await p.locator('.parecer .parcial').count() === N, 'tudo errado reprova os onze passos'); ok(await p.locator('.parecer .pendencias li').count() >= 8, 'o parecer diz o que faltou em cada texto'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
+await botao(p, 'Refazer o projeto').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, false);
+await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && await p.locator('.parecer .parcial').count() === N, 'tudo errado reprova os doze passos'); ok(await p.locator('.parecer .pendencias li').count() >= 8, 'o parecer diz o que faltou em cada texto'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
 ok(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).missoes['projeto-final'].nota, CHAVE) === 100, 'a melhor nota continua valendo');
 // só o essencial errado também reprova; ao refazer, o jogo diz na hora o que falta
 await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Começar de novo').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, k !== 3);

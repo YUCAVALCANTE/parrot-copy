@@ -190,7 +190,7 @@ D.append(dec(L("Depois do teste", "After the test"), "teste", tira(
      quer("dat", ["#19 agosto", "19/8", "19/08"], ["#19 august", "august #19", "19/8", "8/19", "#19 aug", "aug #19"], "falta", L("Dê a data: 19 de agosto.", "Give the date: 19 August."), None),
      quer("hor", ["#18", "seis da tarde"], ["#6", "6pm", "six", "#18"], "falta", L("Dê a hora: até as 18h.", "Give the time: by 6 pm."), None),
      maximo("t", 100, L("O texto passou de 100 caracteres.", "The text is over 100 characters."))],
-    L("Chamei mais cinco pessoas. Cinco disseram: “quinta, dia 19, até as 18h”.", "I called in five more people. All five said: “Thursday the 19th, by 6 pm”."),
+    L("Chamei mais cinco pessoas. As cinco acertaram o dia e a hora da devolução.", "I called in five more people. All five got the return day and time right."),
     [("Devolva até quinta, 19 de agosto, às 18h.", "Return it by 6 pm on Thursday, 19 August.", L("Nenhuma conta para quem lê.", "No sums for the reader.")), ("Você tem 14 dias: a devolução é até 19 de agosto, às 18h.", "You have 14 days: it's due back by 19 August at 6 pm.", L("O prazo e a conta pronta.", "The period, with the sum already done."))],
     {"pt": ["Devolver em 19/8, até 18h", "Traga de volta até as 18h do dia 19 de agosto", "Entregue a furadeira até 19 de agosto às 18 horas"], "en": ["Return by August 19, 6 pm", "Bring it back before 6pm on 19 August", "Due back on Thursday 19 August by 6 pm"]},
     {"pt": [("Devolva em 14 dias, até as 18h.", "dat"), ("Devolva até quinta, 19 de agosto.", "hor"), ("Até 19 de agosto, às 18h.", "dev")], "en": [("Return it in 14 days, by 6 pm.", "dat"), ("Return it by Thursday, 19 August.", "hor"), ("Until 19 August, 6 pm.", "dev")]},

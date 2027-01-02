@@ -40,7 +40,13 @@ export function montarTela(tela, { valores = {}, parte: envolve } = {}) {
 }
 // Um quadrinho: fundo impresso, quem está em cena, legenda amarela em cima e balões. O texto é HTML e o quadro cresce com ele.
 // q = { fundo, quem: ['lia-neutra', ...], legenda, falas: [{ de, t }], alt }
-export const quadrinho = (q, ...dentro) => h('figure', { class: `quadrinho${q.grande ? ' grande' : ''}`, 'data-fundo': q.fundo }, h('img', { class: 'qd-fundo', src: `img/fundos/${q.fundo}.webp`, alt: '', width: 900, height: 560 }),
+// O balão fica da largura da linha mais comprida: o texto muda com o idioma, com a fonte e com a tela, então a medida é na hora.
+const ajusta = p => { p.style.width = ''; const r = document.createRange(); r.selectNodeContents(p.querySelector('[data-l]:not([hidden])') || p.lastChild); const w = Math.max(0, ...[...r.getClientRects()].map(x => x.width)), e = getComputedStyle(p); if (w) p.style.width = `${Math.ceil(w + parseFloat(e.paddingLeft) + parseFloat(e.paddingRight)) + 1}px`; };
+const olho = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(l => l.forEach(x => x.target.querySelectorAll('.qd-fala').forEach(ajusta)));
+export const ajustarBaloes = el => el.querySelectorAll('.quadrinho').forEach(q => { q.querySelectorAll('.qd-fala').forEach(ajusta); olho?.observe(q); });
+export const quadrinho = (q, ...dentro) => { const el = montaQuadro(q, ...dentro); olho?.observe(el); return el; };
+const TAM = { p: [420, 520], t: [376, 450], g: [370, 526], l: [330, 450] };
+const montaQuadro = (q, ...dentro) => h('figure', { class: `quadrinho${q.grande ? ' grande' : ''}`, 'data-fundo': q.fundo }, h('img', { class: 'qd-fundo', src: `img/fundos/${q.fundo}.webp`, alt: '', width: 900, height: 560 }),
   q.legenda ? h('figcaption', { class: 'qd-leg' }, tx(q.legenda)) : null,
   (q.falas || []).map(f => h('p', { class: `qd-fala${f.modo ? ` ${f.modo}` : f.grito ? ' grito' : ''}${f.lado === 'd' ? ' direita' : ''}` }, h('span', { class: 'visualmente-oculto' }, `${tx(f.de)}: `), tx(f.t))),
-  dentro, q.quem?.length ? h('div', { class: 'qd-gente', 'aria-hidden': 'true' }, q.quem.map(b => h('img', { class: `qd-b qd-${b.split('-')[0]}`, src: `img/bichos/${b}.webp`, alt: '', width: { p: 420, t: 376, g: 370, l: 330 }[b[0]], height: { p: 520, t: 450, g: 526, l: 450 }[b[0]] }))) : null);
+  dentro, q.quem?.length ? h('div', { class: 'qd-gente', 'aria-hidden': 'true' }, q.quem.map(b => h('img', { class: `qd-b qd-${b.split('-')[0]}${q.final ? ' qd-final' : ''}`, src: `img/${q.final ? 'finais' : 'bichos'}/${b}.webp`, alt: '', width: q.final ? 460 : TAM[b[0]][0], height: q.final ? 520 : TAM[b[0]][1] }))) : null);

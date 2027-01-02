@@ -81,7 +81,7 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
 export async function registrarPasso(p, k, certo = true) {
   const d = C.projeto.decisoes[k], antes = await p.locator('.foco-corpo .kicker').first().textContent();
   await responder(p, d.lab, certo);
-  await botao(p, 'Registrar').click();
+  await botao(p, /Registrar|Record/).click();
   await p.waitForFunction(t => document.querySelector('.parecer') || document.querySelector('.foco-corpo .kicker')?.textContent !== t, antes, { timeout: 8000 });
 }
 export async function fazerProjeto(p, base) {

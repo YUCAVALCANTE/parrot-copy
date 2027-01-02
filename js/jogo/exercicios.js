@@ -13,7 +13,6 @@ import { montarTela, quadrinho } from './tela.js';
 
 // nome do grupo em caixa baixa e sem parêntese: “Projeto (temporário, resultado único)” vira “Projeto: temporário, resultado único”
 const nomeGrupo = c => tx(c.nome).replace(/^(.+?)\s*\((.+)\)\s*$/, '$1: $2');
-const curtoGrupo = c => tx(c.nome).replace(/\s*[(:].*$/, '');
 
 let serie = 0;
 const novoId = p => `${p}-${++serie}`;
@@ -33,7 +32,7 @@ function tabela(colunas, linhas, legenda, marcar) {
   return h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': tx(legenda) || L('Tabela', 'Table') },
     h('table', { class: 'tab-papel' },
       legenda ? h('caption', {}, tx(legenda)) : null,
-      h('thead', {}, h('tr', {}, colunas.map(c => h('th', { scope: 'col' }, tx(c))))),
+      h('thead', {}, h('tr', {}, colunas.map((c, k) => h('th', { scope: 'col', class: linhas.every(l => typeof l[k] === 'number') ? 'num' : null }, tx(c))))),
       h('tbody', {}, linhas.map((l, i) => {
         const tr = h('tr', {}, l.map(v => v === '' || v == null
           ? h('td', { class: 'vazio' }, h('span', { 'aria-hidden': 'true' }, '—'), h('span', { class: 'visualmente-oculto' }, L('vazio', 'empty')))
@@ -87,7 +86,7 @@ const TIPOS = {
         limparVeredito(lista);
         if (!faltam && !sobram) { inputs.forEach(x => { if (x.checked) fichaDe(x).classList.add('certa'); }); return { ok: true }; }
         inputs.forEach((x, i) => { if (x.checked && !ex.opcoes[i].certa) fichaDe(x).classList.add('errada'); });
-        const msg = [faltam ? L(`Falta marcar ${faltam}.`, `${faltam} still unmarked.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''}.`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply.`) : ''].join(' ').trim();
+        const msg = [faltam ? L(`Falta marcar ${faltam}: leia de novo as que ficaram em branco.`, `${faltam} still unmarked: read the blank ones again.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''}: releia o que está com ✕ e compare com a pergunta.`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply: reread what has a ✕ and compare it with the question.`) : ''].join(' ').trim();
         return { ok: false, quase: faltam + sobram === 1, msg, detalhe: `faltam ${faltam} sobram ${sobram}` };
       },
       travar() { inputs.forEach(x => { x.disabled = true; }); },
@@ -105,7 +104,7 @@ const TIPOS = {
       return { fs, radios, it };
     });
     return {
-      el: h('div', { class: 'classificar' }, grupos.map(g => g.fs)), focar: () => grupos[0].radios[0].r,
+      el: h('div', { class: `classificar${ex.desenho ? ` des-${ex.desenho}` : ''}` }, grupos.map(g => g.fs)), focar: () => grupos[0].radios[0].r,
       conferir() {
         const esc = grupos.map(g => g.radios.find(x => x.r.checked)?.r.value);
         if (esc.some(v => !v)) return { vazio: t('classifiqueTodos') };
@@ -115,11 +114,11 @@ const TIPOS = {
           const err = esc[i] !== g.it.cat;
           g.fs.classList.toggle('errado', err);
           g.fs.querySelector('.cl-aviso')?.remove();
-          if (err) { const c = ex.categorias.find(k => k.id === esc[i]); g.fs.querySelector('legend').append(h('span', { class: 'cl-aviso' }, h('span', { 'aria-hidden': 'true' }, '✕ '), c ? L(`não é ${curtoGrupo(c).toLowerCase()}`, `not ${curtoGrupo(c).toLowerCase()}`) : L('classificação errada', 'wrong group'))); }
+          if (err) g.fs.querySelector('legend').append(h('span', { class: 'cl-aviso' }, h('span', { 'aria-hidden': 'true' }, '✕ '), L('reveja este', 'check this one')));
         });
         if (!erradas.length) return { ok: true };
         const nomes = erradas.map(g => `“${tx(g.it.texto).replace(/\*/g, '')}”`).join(erradas.length > 2 ? '; ' : L(' e ', ' and '));
-        return { ok: false, quase: erradas.length === 1, msg: L(`${erradas.length > 1 ? `${erradas.length} itens estão com a classificação errada` : 'Um item está com a classificação errada'} (marcado${erradas.length > 1 ? 's' : ''} com ✕): ${nomes}.`, `${erradas.length > 1 ? `${erradas.length} items are` : 'One item is'} in the wrong group (marked with ✕): ${nomes}.`), detalhe: `erradas ${erradas.length}` };
+        return { ok: false, quase: erradas.length === 1, alvo: erradas[0].fs, msg: L(`${erradas.length > 1 ? `${erradas.length} itens estão com a classificação errada` : 'Um item está com a classificação errada'} (marcado${erradas.length > 1 ? 's' : ''} com ✕): ${nomes}.`, `${erradas.length > 1 ? `${erradas.length} items are` : 'One item is'} in the wrong group (marked with ✕): ${nomes}.`), detalhe: `erradas ${erradas.length}` };
       },
       travar() { grupos.forEach(g => { g.fs.classList.remove('errado'); g.fs.querySelector('.cl-aviso')?.remove(); g.radios.forEach(x => { x.r.disabled = true; }); }); },
     };
@@ -158,12 +157,13 @@ const TIPOS = {
     };
     pintar();
     return {
-      el: h('div', {}, h('p', { class: 'instrucao' }, L('Use Subir e Descer até a ordem fazer sentido.', 'Use Up and Down until the order makes sense.')), lista),
+      el: h('div', {}, h('p', { class: 'instrucao' }, L('Use Subir e Descer até a ordem fazer sentido.', 'Use Up and Down until the order makes sense.')), h('div', { class: `ord-quadro${ex.desenho ? ` des-${ex.desenho}` : ''}` }, lista)),
       focar: () => lista.querySelector('button:not([disabled])'),
       conferir() {
         const fora = ordem.filter((x, i) => x !== i).length;
         if (!fora) return { ok: true };
-        return { ok: false, quase: fora === 2, msg: L(`${fora} etapas fora do lugar.`, `${fora} steps out of place.`), detalhe: `fora ${fora}` };
+        const primeira = ordem.findIndex((x, i) => x !== i);
+        return { ok: false, quase: fora === 2, msg: L(primeira ? `${fora} partes estão fora do lugar. Até a posição ${primeira} está certo; reveja a partir da ${primeira + 1}.` : `${fora} partes estão fora do lugar. A primeira não é esta: o que a pessoa precisa saber antes de tudo?`, primeira ? `${fora} parts are out of place. It's right up to position ${primeira}; look again from ${primeira + 1}.` : `${fora} parts are out of place. The first one isn't this: what does the person need to know before anything else?`), detalhe: `fora ${fora}` };
       },
       travar() { travado = true; pintar(); },
     };
@@ -182,7 +182,7 @@ const TIPOS = {
         if (!isFinite(v)) return { vazio: t('digiteNumero') };
         const ok = Math.abs(v - ex.resposta) <= (ex.tolerancia ?? 0.05) + 1e-9;
         if (ok) return { ok: true };
-        return { ok: false, porque: ex.dicaErro, detalhe: 'numero' };
+        return { ok: false, porque: ex.dicaErro || { pt: 'Não é este número. Refaça a conta com os dados da tela, ou peça uma dica.', en: 'That\'s not the number. Work it out again with the data on the screen, or ask for a hint.' }, detalhe: 'numero' };
       },
       travar() { inp.disabled = true; },
     };

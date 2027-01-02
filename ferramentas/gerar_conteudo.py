@@ -5,6 +5,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from conteudo import ATOS, MUNDOS
+import variacoes
 RAIZ = AQUI.parent
 SITE = json.loads((RAIZ / "conteudo" / "site.json").read_text(encoding="utf-8"))
 missoes = []
@@ -26,6 +27,7 @@ vez = 0
 def separa(onde, e):
     global vez
     if e["tipo"] in ("tira", "montar"): e["pose"] = vez % 3; vez += 1  # a pose do final muda de um exercício para o outro
+    if e.get("regras"): variacoes.aplicar(onde, e["regras"], {})
     t = e.pop("_teste", None)
     if t: escrita.append({"onde": onde, "regras": e["regras"], "campos": [c["id"] for c in e["campos"]], "ini": {c["id"]: c["ini"] for c in e["campos"]}, **t})
 for m in missoes:

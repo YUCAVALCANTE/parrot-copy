@@ -3,7 +3,7 @@
 // Com 1/3, 2/3 ou 3/3, joga só aquele terço das missões (com as anteriores já feitas): os três podem correr ao mesmo tempo. Sem isso, joga tudo.
 import fs from 'fs';
 import { createRequire } from 'module';
-import { C, CHAVE, jogarMissao, fazerProjeto, responder, botao } from './ajudante.mjs';
+import { C, CHAVE, jogarMissao, fazerProjeto, responder, botao, tem } from './ajudante.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 const [PARTE, PARTES] = (process.argv[3] || '1/1').split('/').map(Number), TAM = Math.ceil(C.ordem.length / PARTES), MINHAS = C.ordem.slice((PARTE - 1) * TAM, PARTE * TAM), FIM = PARTE === PARTES;
@@ -35,14 +35,14 @@ ok(await p.locator('a[href="/code-fauna/privacidade/"]').count() === 1, 'link de
 const m1 = C.missoes.m01a;
 await p.goto(`${BASE}#/missao/m01a`);
 await botao(p, 'Começar a missão').click();
-await p.locator('[data-verificar]').click();
+await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click();
 ok(await p.locator('.retorno.aviso').count() === 1, 'rodar com o texto original avisa');
 await responder(p, m1.etapas[0], false);
-await p.locator('[data-verificar]').click();
+await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click();
 ok(await p.locator('.retorno.nao').count() === 1, 'resposta errada mostra o retorno de erro');
 ok((await p.locator('.balao').textContent()).length > 10, 'o Parrot fala depois do erro');
-for (let k = 0; k < m1.etapas[0].pistas.length; k++) await p.locator('.piso-botoes .btn').first().click();
-await p.locator('.piso-botoes .btn').first().click();
+for (let k = 0; k < m1.etapas[0].pistas.length; k++) await p.locator('.piso-botoes:not([data-novo]) .btn').first().click();
+await p.locator('.piso-botoes:not([data-novo]) .btn').first().click();
 ok(await p.locator('.foco-corpo .raciocinio .rac-tit').count() === 1 && (await p.locator('.raciocinio').textContent()).length > 40, 'a última dica mostra o raciocínio inteiro na folha');
 // sair no meio da missão pede confirmação; "continuar" fica na missão
 await p.locator('.foco-fechar').click();
@@ -58,7 +58,7 @@ for (const id of MINHAS) {
   await jogarMissao(p, BASE, id, { aoExercicio: ex => tipos.add(ex.tipo) });
   const t1 = await p.locator('.fim h1').textContent();
   ok(t1.length > 4, `${id} concluída (${t1})`);
-  ok(await botao(p, id === C.ordem.at(-1) ? 'Projeto final' : 'Próxima missão').count() === 1, `${id}: botão para seguir`);
+  ok(await tem(p, id === C.ordem.at(-1) ? 'Projeto final' : 'Próxima missão').count() === 1, `${id}: botão para seguir`);
 }
 if (PARTES === 1) ok(['escolha', 'multipla', 'classificar', 'ordenar', 'numero', 'tira', 'montar', 'cortar', 'achar', 'banca'].every(t => tipos.has(t)), `todos os tipos jogados (${[...tipos].join(', ')})`);
 if (FIM) {
@@ -128,7 +128,7 @@ const ato2 = C.mundos.filter(m => m.ato === 2);
 for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[(k + Math.floor(k / ato2.length)) % 2])) {
   const ex = C.missoes[id].revisao[0];
   await q.locator('.foco-corpo .fichas label').nth(ex.opcoes.findIndex(o => o.certa)).click();
-  await q.locator('.piso-botoes .btn').click();
+  await q.locator('.piso-botoes:not([data-novo]) .btn').click();
 }
 await q.goto(BASE);
 await q.locator('.entrada h1').waitFor();

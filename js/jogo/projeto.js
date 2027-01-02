@@ -44,9 +44,9 @@ export function telaProjeto(C, raiz) {
   function passo() {
     const i = fila[0]; F.progresso((N - fila.length) / N, { atual: i + 1, total: N }); F.pedirConfirmacao(true); G.reagir(null);
     const d = P.decisoes[i], lab = { ...d.lab, segunda, ...(d.lab.tipo === 'tira' ? { rascunho: { ler: () => textos[i], guardar: v => { textos[i] = v; guardar(); } } } : {}) }, x = montarExercicio(lab);
-    const ret = h('div', { class: 'retorno aviso', hidden: true, role: 'status' });
+    const ret = h('div', { class: 'retorno aviso', hidden: true });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${tx(d.tema)}`), rico(d.enunciado, 'h1', { tabindex: '-1' }), segunda ? h('div', { class: 'pj-volta' }, h('p', { class: 'retorno-tit' }, L('O que voltou do parecer', 'What came back from the review')), faltou(d, i)) : null, x.el, ret);
-    x.el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) { e.preventDefault(); F.botoes.querySelector('.tinta').click(); } });
+    x.el.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat && e.target.matches('input[type=text]')) { e.preventDefault(); F.botoes.querySelector('.tinta').click(); } });
     dizer(segunda ? L('Agora eu digo na hora o que ainda falta.', 'This time I\'ll tell you right away what\'s still missing.') : d.lab.tipo === 'tira' ? L('Aqui não tem dica. Leia em voz alta antes de registrar.', 'No hints here. Read it out loud before you record it.') : L('Pense em quem vai ler sem você por perto.', 'Think of who will read it without you around.'));
     const registrar = r => { feitos[i] = { ok: !!r.ok, pend: r.pend }; if (r.valores) textos[i] = r.valores; fila = fila.slice(1); guardar(); fila.length ? passo() : parecer(); };
     limpar(F.botoes).append(x.recomecar, h('button', { type: 'button', class: 'btn tinta', 'data-verificar': '', onclick: async e => {
@@ -54,7 +54,7 @@ export function telaProjeto(C, raiz) {
       if (r.vazio) { ret.hidden = false; ret.className = 'retorno aviso'; limpar(ret).append(h('p', { class: 'retorno-tit' }, r.vazio)); anunciar(r.vazio); return; }
       if (!segunda || r.ok) { if (segunda) som.certo(); registrar(r); return; }
       ret.hidden = false; ret.className = 'retorno nao'; limpar(ret).append(h('p', { class: 'retorno-tit' }, t(r.quase ? 'quase' : 'ainda')), r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, r.extra);
-      G.reagir('preocupa'); som.erro(); anunciar(ret.textContent);
+      G.reagir('preocupa'); som.erro(); anunciar(ret.innerText);
       if (!F.botoes.querySelector('.pj-assim')) F.botoes.prepend(h('button', { type: 'button', class: 'btn vazado pj-assim', onclick: async () => registrar(await x.conferir()) }, L('Deixar assim', 'Leave it as it is')));
     } }, L('Registrar', 'Save this step'))); foco();
   }

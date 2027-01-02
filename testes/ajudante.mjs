@@ -55,7 +55,8 @@ export async function responder(p, ex, certo = true) {
 }
 
 export const CHAVE = 'parrot-copy:v1';
-export const botao = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome });
+export const tem = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome });
+export const botao = (p, nome) => p.locator('.piso-botoes:not([data-novo]) .btn', { hasText: nome }) /* o botão recém-criado recusa o clique duplo por 0,4 s */;
 
 // Joga uma missão inteira; devolve a página na tela de fim
 export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
@@ -68,7 +69,7 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
     await p.locator('.foco-corpo h1').waitFor();
     if (aoExercicio) await aoExercicio(ex, k);
     await responder(p, ex);
-    await p.locator('[data-verificar]').click();
+    await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click();
     await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(async () => {
       throw new Error(`${id} exercício ${k + 1} (${ex.tipo}) não ficou certo: ${await p.locator('.retorno').textContent().catch(() => '')}`);
     });

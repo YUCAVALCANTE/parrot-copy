@@ -7,7 +7,7 @@
 //   tira, montar, cortar, achar e banca ficam em js/jogo/escrita.js
 // Contextos (antes das opções): tela do celular, duas telas lado a lado, quadrinho, tabela, nota e o que o leitor de tela diz.
 import { t, tx, L } from './i18n.js';
-import { h, rico, numeroBR } from './ui.js';
+import { h, rico, anunciar, numeroBR } from './ui.js';
 import { tira, montar, cortar, achar, banca } from './escrita.js';
 import { montarTela, quadrinho } from './tela.js';
 
@@ -152,8 +152,7 @@ const TIPOS = {
       const novo = pos + d;
       [ordem[pos], ordem[novo]] = [ordem[novo], ordem[pos]];
       pintar([novo, d]);
-      const vivo = document.getElementById('anuncio');
-      if (vivo) vivo.textContent = `${tx(ex.itens[ordem[novo]])}: ${t('posicao', { a: novo + 1, b: n })}`;
+      anunciar(`${tx(ex.itens[ordem[novo]])}: ${t('posicao', { a: novo + 1, b: n })}`);
     };
     pintar();
     return {

@@ -62,7 +62,10 @@
 "~deix*",
 "~entreg*",
 "~guard*",
-"~fic*"
+"~fic*",
+"~peg*",
+"~aceit* & porteir*",
+"~fica*"
 ],
 "en": [
 "keep",
@@ -71,7 +74,11 @@
 "hold",
 "~leav*",
 "~deliver*",
-"~drop*"
+"~drop*",
+"~take",
+"~accept* & doorman",
+"~accept*",
+"~pass"
 ]
 }
 },
@@ -256,7 +263,13 @@
 "ir a",
 "comparec*",
 "mant*",
-"estarei"
+"estarei",
+"pode* & contar",
+"pode* & esper*",
+"vou sim",
+"eu vou",
+"estou dentro",
+"la estarei"
 ],
 "en": [
 "confirm*",
@@ -267,7 +280,12 @@
 "keep*",
 "attend*",
 "see you",
-"coming"
+"coming",
+"can go",
+"make it",
+"be there",
+"count me in",
+"i can"
 ]
 }
 },
@@ -294,7 +312,15 @@
 "nao irei",
 "liber*",
 "troc*",
-"mud*"
+"mud*",
+"nao consigo",
+"nao da",
+"nao vai dar",
+"outro dia",
+"outra data",
+"outro horario",
+"nao poderei",
+"nao estarei"
 ],
 "en": [
 "cancel*",
@@ -307,7 +333,14 @@
 "free up",
 "release",
 "chang*",
-"give up"
+"give up",
+"another",
+"different day",
+"different time",
+"new date",
+"find & date",
+"not able",
+"unable"
 ]
 }
 },
@@ -448,6 +481,27 @@
 "onde": "m01b.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"vaga +fica +guardada",
+"vaga +continua",
+"nao +perde"
+],
+"en": [
+"place +is +saved",
+"keep +your +place",
+"wont +lose"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Quem sai do curso perde a vaga. O aviso está dizendo o contrário.",
+"en": "People who leave the course lose their place. The notice says the opposite."
+}
+},
+{
 "id": "perde",
 "tipo": "quer",
 "erro": "falta",
@@ -465,7 +519,8 @@
 "vaga",
 "fila",
 "lugar",
-"perde*"
+"perde*",
+"passa para"
 ],
 "en": [
 "place",
@@ -525,7 +580,10 @@
 "larg*",
 "cancel* & curso",
 "cancel* & vaga",
-"encerr*"
+"encerr*",
+"abr* & mao",
+"quero sair",
+"liber* & vaga"
 ],
 "en": [
 "cancel* & regist*",
@@ -535,7 +593,9 @@
 "give up",
 "cancel* & place",
 "drop*",
-"end*"
+"end*",
+"leaving",
+"release"
 ]
 }
 },
@@ -590,7 +650,11 @@
 "fic*",
 "nao sair",
 "seguir",
-"quero & curso"
+"quero & curso",
+"guard* & vaga",
+"nao quero sair",
+"quero a vaga",
+"nao largar"
 ],
 "en": [
 "keep*",
@@ -598,7 +662,12 @@
 "remain*",
 "dont leave",
 "not leave",
-"continu*"
+"continu*",
+"save & place",
+"save & spot",
+"hold & place",
+"im staying",
+"i want & place"
 ]
 }
 },
@@ -906,7 +975,15 @@
 "ponto & padaria",
 "embarq*",
 "~para na",
-"~para em"
+"~para em",
+"para +na",
+"parando",
+"parada & transferid*",
+"transferid*",
+"caminh*",
+"nao para mais",
+"fica +na",
+"fica +em"
 ],
 "en": [
 "mov*",
@@ -921,7 +998,13 @@
 "stop & flores",
 "stop & baker*",
 "board*",
-"~stops"
+"~stops",
+"walk",
+"find it",
+"no longer",
+"head to",
+"get it",
+"pick it up"
 ]
 }
 },
@@ -1062,6 +1145,27 @@
 "onde": "m02a.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"idosos +pagam",
+"idoso +paga",
+"so +quem +tem"
+],
+"en": [
+"seniors +pay",
+"only +over",
+"only +people +over"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Quem tem mais de 65 anos não paga. Do jeito que está, parece que só essa pessoa paga.",
+"en": "People over 65 don't pay. As written, it sounds as if only they do."
+}
+},
+{
 "id": "que",
 "tipo": "quer",
 "erro": "falta",
@@ -1133,12 +1237,15 @@
 "p": {
 "pt": [
 "#65",
-"idos*"
+"idos*",
+"mais velh*"
 ],
 "en": [
 "#65",
 "older",
-"senior*"
+"senior*",
+"over #65",
+"65s"
 ]
 }
 },
@@ -1158,7 +1265,9 @@
 "pt": [
 "multa",
 "2%",
-"#2"
+"#2",
+"acrescimo",
+"mais caro"
 ],
 "en": [
 "fine",
@@ -1166,7 +1275,9 @@
 "2%",
 "surcharge",
 "late fee",
-"#2"
+"#2",
+"extra",
+"goes up"
 ]
 }
 },
@@ -1383,6 +1494,26 @@
 "onde": "m02b.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"equipe +nao",
+"nao +vamos",
+"nao +vem"
+],
+"en": [
+"team +wont",
+"not +coming"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "A equipe vai, sim, na quinta. O aviso está dizendo o contrário.",
+"en": "The team is coming on Thursday. The notice says the opposite."
+}
+},
+{
 "id": "quem",
 "tipo": "quer",
 "erro": "falta",
@@ -1403,7 +1534,10 @@
 "profissiona*",
 "nos",
 "vamos",
-"nossa*"
+"nossa*",
+"a gente",
+"instalador*",
+"encanador*"
 ],
 "en": [
 "technician*",
@@ -1415,7 +1549,11 @@
 "well",
 "our",
 "worker*",
-"someone from"
+"someone from",
+"were",
+"plumber*",
+"someone",
+"a fitter"
 ]
 }
 },
@@ -1460,7 +1598,9 @@
 "#8",
 "manha",
 "meio-dia",
-"#12"
+"#12",
+"8",
+"12"
 ],
 "en": [
 "#8",
@@ -1469,7 +1609,8 @@
 "midday",
 "noon",
 "#12",
-"12pm"
+"12pm",
+"8-12"
 ]
 }
 },
@@ -1494,7 +1635,12 @@
 "maior de & casa",
 "alguem & casa",
 "precis* & casa",
-"adult* & receb*"
+"adult* & receb*",
+"adulto & porta",
+"ter & adulto",
+"adulto & abrir",
+"tenha & adulto",
+"deix* & adulto"
 ],
 "en": [
 "adult",
@@ -1505,7 +1651,11 @@
 "over 18",
 "must be in",
 "be in",
-"stay in"
+"stay in",
+"adult* & home",
+"someone & in",
+"let us in",
+"someone at home"
 ]
 }
 },
@@ -1901,7 +2051,12 @@
 "baixar & conta",
 "imprimir & conta",
 "conta & luz",
-"#2a via"
+"#2a via",
+"fatura*",
+"conta de novo",
+"minha conta",
+"emitir & conta",
+"pegar & conta"
 ],
 "en": [
 "copy & bill",
@@ -1914,7 +2069,12 @@
 "reprint*",
 "my bills",
 "past bills",
-"!bills"
+"!bills",
+"bill copies",
+"copies & bill*",
+"past bill*",
+"my bill",
+"bill again"
 ]
 }
 },
@@ -2001,7 +2161,13 @@
 "trocar & dono",
 "mudar & dono",
 "transfer*",
-"troca & titular*"
+"troca & titular*",
+"outro nome",
+"novo titular",
+"novo dono",
+"outro titular",
+"passar & conta",
+"titularidade"
 ],
 "en": [
 "chang* & name",
@@ -2013,7 +2179,13 @@
 "chang* & owner",
 "updat* & holder",
 "updat* & name",
-"account holder"
+"account holder",
+"someone else",
+"new name",
+"another name",
+"new owner",
+"new holder",
+"bill & name"
 ]
 }
 },
@@ -2192,6 +2364,30 @@
 "onde": "m03b.3",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"negad*",
+"recusad*",
+"equipe +nao",
+"nao +aprovad*"
+],
+"en": [
+"denied",
+"rejected",
+"turned +down",
+"team +wont",
+"not +approved"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "O pedido foi aceito e a equipe vai. O aviso está dizendo o contrário.",
+"en": "The request was accepted and the team is going. The notice says the opposite."
+}
+},
+{
 "id": "ped",
 "tipo": "quer",
 "erro": "ambigua",
@@ -2255,10 +2451,16 @@
 "onde": "b",
 "p": {
 "pt": [
-"equipe*"
+"equipe*",
+"tecnico*",
+"pessoal da"
 ],
 "en": [
-"team*"
+"team*",
+"crew",
+"workers",
+"engineer*",
+"technician*"
 ]
 }
 },
@@ -2451,12 +2653,22 @@
 "pt": [
 "buraco*",
 "{busca}",
-"sua busca"
+"sua busca",
+"essas palavras",
+"essa palavra",
+"esse nome",
+"esse termo",
+"essa busca"
 ],
 "en": [
 "pothole*",
 "{busca}",
-"your search"
+"your search",
+"hole",
+"those words",
+"that word",
+"that name",
+"that search"
 ]
 }
 },
@@ -2753,7 +2965,9 @@
 "dele",
 "aluno",
 "filho*",
-"sobrinho"
+"sobrinho",
+"menino",
+"menina"
 ],
 "en": [
 "child*",
@@ -2764,7 +2978,11 @@
 "their",
 "his",
 "kid*",
-"person taking"
+"person taking",
+"nephew*",
+"niece*",
+"boy",
+"girl"
 ]
 }
 },
@@ -3163,14 +3381,24 @@
 "se quiser",
 "nao e obrigatorio",
 "nao obrigatorio",
-"se preferir"
+"se preferir",
+"nao precisa",
+"pode pular",
+"pode deixar em branco",
+"so se quiser"
 ],
 "en": [
 "optional",
 "if you want",
 "if you like",
 "not required",
-"you dont have"
+"you dont have",
+"can skip",
+"skip this",
+"if you wish",
+"dont need",
+"no need",
+"leave & blank"
 ]
 }
 },
@@ -3225,7 +3453,10 @@
 "nunca",
 "sem propaganda",
 "nada de",
-"unic*"
+"unic*",
+"sem +spam",
+"mais nada",
+"so isso"
 ],
 "en": [
 "only",
@@ -3237,7 +3468,11 @@
 "nothing else",
 "no advert*",
 "no marketing",
-"no spam"
+"no spam",
+"dont send",
+"only if",
+"not for ads",
+"dont & ads"
 ]
 }
 },
@@ -3458,11 +3693,17 @@
 "p": {
 "pt": [
 "foto*",
-"fotograf*"
+"fotograf*",
+"print",
+"imagem"
 ],
 "en": [
 "photo*",
-"picture*"
+"picture*",
+"snapshot",
+"pic",
+"snap",
+"scan"
 ]
 }
 },
@@ -3514,7 +3755,11 @@
 "iniciar & inscr*",
 "quero & inscr*",
 "quero & particip*",
-"particip*"
+"particip*",
+"preench* & inscr*",
+"abrir & inscr*",
+"inscr* & agora",
+"garantir & vaga"
 ],
 "en": [
 "start & sign*",
@@ -3523,7 +3768,12 @@
 "apply*",
 "start & applic*",
 "start & regist*",
-"regist*"
+"regist*",
+"form",
+"start & form",
+"enrol*",
+"enroll*",
+"application"
 ]
 }
 },
@@ -3770,7 +4020,10 @@
 "#10 numeros",
 "dez numeros",
 "incompleto",
-"menos"
+"menos",
+"faltando",
+"falta 1",
+"falta um"
 ],
 "en": [
 "#9",
@@ -3780,7 +4033,10 @@
 "eight",
 "incomplete",
 "too short",
-"short"
+"short",
+"one character",
+"one digit",
+"1 digit"
 ]
 }
 },
@@ -3814,7 +4070,13 @@
 "escrev*",
 "inclu*",
 "sao #11",
-"preench*"
+"preench*",
+"coloqu*",
+"tente de novo",
+"tent* & outra vez",
+"falta* & digit*",
+"conferida",
+"coloc*"
 ],
 "en": [
 "check",
@@ -3830,7 +4092,12 @@
 "needs",
 "write",
 "include",
-"must have"
+"must have",
+"another go",
+"try again",
+"put in",
+"retype",
+"look at it again"
 ]
 }
 },
@@ -3980,6 +4247,30 @@
 "onde": "m05b.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"~cobramos",
+"~foi +cobrado",
+"~foi +cobrada",
+"~nao +devolvemos",
+"cancelou"
+],
+"en": [
+"~we +charged",
+"~been +charged",
+"~was +charged",
+"~were +charged"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Nada foi cobrado, e a vaga está guardada. O aviso está dizendo outra coisa.",
+"en": "Nothing was charged, and the place is held. The notice says something else."
+}
+},
+{
 "id": "cob",
 "tipo": "quer",
 "erro": "falta",
@@ -4005,7 +4296,13 @@
 "cobranca & nao",
 "nao & descont*",
 "nada & descont*",
-"nenhum* & descont*"
+"nenhum* & descont*",
+"dinheiro & na sua conta",
+"nao & pago",
+"dinheiro continua",
+"nao & feito",
+"antes do pagamento",
+"antes da cobranca"
 ],
 "en": [
 "not & charg*",
@@ -4020,7 +4317,13 @@
 "not taken",
 "nothing was taken",
 "no payment",
-"payment & not"
+"payment & not",
+"havent paid",
+"not paid",
+"didnt go through",
+"did not go through",
+"before charging",
+"still have your money"
 ]
 }
 },
@@ -4042,14 +4345,20 @@
 "sistema",
 "de nossa parte",
 "do nosso lado",
-"nossa*"
+"nossa*",
+"tivemos",
+"a culpa foi da gente",
+"nosso site"
 ],
 "en": [
 "our",
 "ours",
 "system",
 "on our side",
-"we had"
+"we had",
+"on our end",
+"our site",
+"our fault"
 ]
 }
 },
@@ -4365,13 +4674,20 @@
 "pelo menos",
 "no minimo",
 "minimo",
-"a partir de"
+"a partir de",
+"para cima",
+"nao & menos"
 ],
 "en": [
 "or more",
 "at least",
 "minimum",
-"or longer"
+"or longer",
+"no fewer",
+"no less",
+"not & less",
+"not & fewer",
+"and up"
 ]
 }
 },
@@ -4638,7 +4954,10 @@
 "descobr*",
 "ir para",
 "naveg*",
-"abrir"
+"abrir",
+"conhec*",
+"quero ver",
+"olhar"
 ],
 "en": [
 "see",
@@ -4651,7 +4970,10 @@
 "discover",
 "view",
 "go to",
-"open"
+"open",
+"show me",
+"discover*",
+"all recipes"
 ]
 }
 },
@@ -4938,7 +5260,10 @@
 "nao & como voltar",
 "nao poder* & desf*",
 "nao & revert*",
-"impossivel & recuper*"
+"impossivel & recuper*",
+"nao & recuperar",
+"de vez",
+"perde & fotos"
 ],
 "en": [
 "cant & back",
@@ -4953,7 +5278,10 @@
 "no way back",
 "cant be undone",
 "never",
-"impossible"
+"impossible",
+"no undo",
+"gone for good",
+"no getting them back"
 ]
 }
 },
@@ -5297,6 +5625,26 @@
 "onde": "m06b.3",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"~cancelad*",
+"sem +documento"
+],
+"en": [
+"~cancelled",
+"~canceled",
+"without +id"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "A consulta está marcada, e o documento é obrigatório. O aviso está dizendo outra coisa.",
+"en": "The appointment is booked and ID is required. The notice says something else."
+}
+},
+{
 "id": "marc",
 "tipo": "quer",
 "erro": "falta",
@@ -5314,13 +5662,22 @@
 "consulta*",
 "marcad*",
 "agendad*",
-"dentista"
+"dentista",
+"tudo certo & terca",
+"esperamos",
+"ate terca",
+"te vemos",
+"confirmad*"
 ],
 "en": [
 "appointment*",
 "booked",
 "dentist",
-"see you"
+"see you",
+"all set for",
+"expecting you",
+"confirmed",
+"we will see"
 ]
 }
 },
@@ -5551,6 +5908,26 @@
 "onde": "m06c.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"~para +quinta",
+"~para +amanha",
+"~virou +quinta"
+],
+"en": [
+"~to +thursday",
+"~to +tomorrow"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "A aula sai de quinta e vai para sexta. O aviso trocou os dias.",
+"en": "The class moves from Thursday to Friday. The notice swapped the days."
+}
+},
+{
 "id": "que",
 "tipo": "quer",
 "erro": "falta",
@@ -5624,7 +6001,13 @@
 "vai para",
 "troc*",
 "nao & amanha",
-"nao & quinta"
+"nao & quinta",
+"ficou para",
+"virou",
+"fica para",
+"nao & mais amanha",
+"sera na",
+"sexta & em vez"
 ],
 "en": [
 "mov*",
@@ -5637,7 +6020,12 @@
 "will be",
 "not & tomorrow",
 "no & tomorrow",
-"no & thursday"
+"no & thursday",
+"now",
+"friday this week",
+"instead",
+"friday & not",
+"not & thursday"
 ]
 }
 },
@@ -6090,6 +6478,27 @@
 "onde": "m07b.2",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"nao +vai +mais +acabar",
+"nao +acaba",
+"nao +vai +acabar"
+],
+"en": [
+"not +ending",
+"wont +end",
+"wont +stop"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "A linha 31 vai acabar. O aviso está dizendo o contrário.",
+"en": "Bus 31 is ending. The notice says the opposite."
+}
+},
+{
 "id": "fim",
 "tipo": "quer",
 "erro": "ambigua",
@@ -6118,7 +6527,16 @@
 "nao passa*",
 "~acab*",
 "~termin*",
-"~encerr*"
+"~encerr*",
+"deix* de",
+"so +roda",
+"so +vai",
+"so +circula",
+"roda ate",
+"vai ate",
+"acab*",
+"para em",
+"vai acabar"
 ],
 "en": [
 "end*",
@@ -6128,7 +6546,12 @@
 "wont run",
 "clos*",
 "will not run",
-"finish*"
+"finish*",
+"going away",
+"last",
+"is ending",
+"runs until",
+"only until"
 ]
 }
 },
@@ -6168,12 +6591,19 @@
 "primeiro & agosto",
 "1/8",
 "01/08",
-"agosto"
+"agosto",
+"31 julho",
+"31/7",
+"fim de julho"
 ],
 "en": [
 "august",
 "aug",
-"1/8"
+"1/8",
+"31 july",
+"july 31",
+"end of july",
+"31/7"
 ]
 }
 },
@@ -6539,7 +6969,11 @@
 "minha barraca",
 "inscr*",
 "ter uma barraca",
-"montar & barraca"
+"montar & barraca",
+"sua barraca",
+"ser feirante",
+"particip* & feira",
+"trabalh* & feira"
 ],
 "en": [
 "stallholder*",
@@ -6549,7 +6983,12 @@
 "apply*",
 "get a stall",
 "own stall",
-"seller*"
+"seller*",
+"have a stall",
+"your stall",
+"become a",
+"run a stall",
+"trade"
 ]
 }
 },
@@ -6728,6 +7167,24 @@
 "onde": "m07c.4",
 "regras": [
 {
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"#300 +para +#900",
+"#300 +a +#900"
+],
+"en": [
+"#300 +to +#900"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Os números estão trocados: eram 900 e ficaram 300.",
+"en": "The numbers are swapped: it was 900 and became 300."
+}
+},
+{
 "id": "visitas",
 "tipo": "quer",
 "erro": "falta",
@@ -6771,7 +7228,12 @@
 "cair*",
 "caem",
 "caindo",
-"caid*"
+"caid*",
+"despenc*",
+"encolh*",
+"so +#300",
+"apenas +#300",
+"perdeu"
 ],
 "en": [
 "fell",
@@ -6781,7 +7243,14 @@
 "decreas*",
 "down",
 "fewer",
-"less"
+"less",
+"just +#300",
+"only +#300",
+"went from",
+"shrank",
+"shrink*",
+"plummet*",
+"sank"
 ]
 }
 },
@@ -6999,6 +7468,15 @@
 "29.90",
 "#29"
 ]
+},
+"ex": {
+"pt": [
+"358,80 ano 29,90"
+],
+"en": [
+"358.80 year 29.90",
+"358.80 annual* 29.90"
+]
 }
 },
 {
@@ -7087,7 +7565,11 @@
 "sem custo",
 "sem cobranca",
 "nenhuma cobranca",
-"nao custa"
+"nao custa",
+"de graca",
+"nao & paga*",
+"nao & gasta",
+"custa nada"
 ],
 "en": [
 "not & charg*",
@@ -7099,7 +7581,13 @@
 "no charge",
 "costs nothing",
 "free of charge",
-"nothing to pay"
+"nothing to pay",
+"owe nothing",
+"its free",
+"it is free",
+"dont owe",
+"stays free",
+"wont cost"
 ]
 }
 },
@@ -7152,13 +7640,17 @@
 "teste*",
 "testar",
 "assin*",
-"experiment*"
+"experiment*",
+"gratis",
+"comecar & dias"
 ],
 "en": [
 "trial",
 "try",
 "subscri*",
-"test"
+"test",
+"start & days",
+"start my free"
 ]
 }
 },
@@ -7407,6 +7899,17 @@
 "en": [
 "experience"
 ]
+},
+"ex": {
+"pt": [
+"nao & piora",
+"igual",
+"nada muda"
+],
+"en": [
+"same",
+"nothing changes"
+]
 }
 },
 {
@@ -7487,7 +7990,11 @@
 "normalmente",
 "do mesmo jeito",
 "sem eles",
-"igual"
+"igual",
+"nada muda",
+"nao muda",
+"nao & piora",
+"sem diferenca"
 ],
 "en": [
 "work*",
@@ -7495,7 +8002,12 @@
 "as normal",
 "normally",
 "without them",
-"same"
+"same",
+"nothing changes",
+"doesnt change",
+"no difference",
+"wont change",
+"fine without"
 ]
 }
 },
@@ -7758,8 +8270,8 @@
 "triste*",
 "nos deixar",
 "vai embora",
-"perdera",
-"perder"
+"~perder",
+"~perdera"
 ],
 "en": [
 "leaving us",
@@ -7768,8 +8280,8 @@
 "sad",
 "sorry to see",
 "abandon*",
-"lose",
-"losing"
+"~lose",
+"~losing"
 ]
 }
 },
@@ -7845,7 +8357,11 @@
 "nada & cobr*",
 "nao & pag*",
 "nao & renov*",
-"cobranca* & par*"
+"cobranca* & par*",
+"cobranca* & para",
+"sem mais cobranca*",
+"nao & cobranca*",
+"ultima cobranca"
 ],
 "en": [
 "not & charg*",
@@ -7857,7 +8373,13 @@
 "wont & bill*",
 "not & bill*",
 "not & renew*",
-"wont & renew*"
+"wont & renew*",
+"no more payments",
+"no more charges",
+"payments stop",
+"billing stops",
+"nothing more to pay",
+"last payment"
 ]
 }
 },
@@ -7908,13 +8430,19 @@
 "sair & assinatura",
 "cancelar & assinatura",
 "parar",
-"termin*"
+"termin*",
+"cancel*",
+"quero sair",
+"~sair"
 ],
 "en": [
 "end*",
 "leave & subscri*",
 "cancel subscription",
-"stop*"
+"stop*",
+"cancel*",
+"leave",
+"quit"
 ]
 }
 },
@@ -7932,12 +8460,18 @@
 "mant*",
 "continu*",
 "ficar",
-"seguir"
+"seguir",
+"nao cancelar",
+"nao sair",
+"quero ficar"
 ],
 "en": [
 "keep*",
 "stay",
-"continue*"
+"continue*",
+"dont cancel",
+"not now",
+"carry on"
 ]
 }
 },
@@ -8235,6 +8769,28 @@
 {
 "onde": "m09a.2",
 "regras": [
+{
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"remov* +some +para",
+"remov* +some +de",
+"apag* +so +sai",
+"apag* +so +tira"
+],
+"en": [
+"remov* +is +gone",
+"delet* +only +takes",
+"delet* +just +takes"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Os dois verbos estão trocados: “Apagar” é o que não tem volta.",
+"en": "The two verbs are swapped: “Delete” is the one that can't be undone."
+}
+},
 {
 "id": "vago",
 "tipo": "evita",
@@ -8730,7 +9286,9 @@
 "sem",
 "nao",
 "ninguem",
-"vazi*"
+"vazi*",
+"em dia",
+"tudo lido"
 ],
 "en": [
 "no",
@@ -8741,7 +9299,10 @@
 "dont",
 "havent",
 "arent",
-"empty"
+"empty",
+"all caught up",
+"up to date",
+"all read"
 ]
 }
 },
@@ -9008,14 +9569,20 @@
 "alguem & esper*",
 "fila",
 "alguem & ped*",
-"alguem & quis*"
+"alguem & quis*",
+"espera",
+"outro leitor",
+"mais alguem"
 ],
 "en": [
 "reserv*",
 "someone else",
 "someone & wait*",
 "request*",
-"someone & want*"
+"someone & want*",
+"another person",
+"another reader",
+"waiting list"
 ]
 }
 },
@@ -9205,7 +9772,10 @@
 ],
 "en": [
 "spay*",
-"neuter*"
+"neuter*",
+"fixed",
+"desex*",
+"snip"
 ]
 }
 },
@@ -9322,6 +9892,19 @@
 "younger than #6",
 "up to #6"
 ]
+},
+"ex": {
+"pt": [
+"esper*",
+"crescer",
+"ainda nao"
+],
+"en": [
+"wait",
+"too young",
+"not yet",
+"cant"
+]
 }
 },
 {
@@ -9392,7 +9975,11 @@
 "agend*",
 "pedir",
 "castr*",
-"cadastr*"
+"cadastr*",
+"fazer & inscricao",
+"comecar & inscricao",
+"quero & castr*",
+"inscricao"
 ],
 "en": [
 "sign*",
@@ -9401,7 +9988,9 @@
 "apply",
 "request",
 "spay*",
-"neuter*"
+"neuter*",
+"enrol*",
+"put & name"
 ]
 }
 },
@@ -9658,7 +10247,12 @@
 "cerca",
 "estim*",
 "nao precisa ser exato",
-"uns"
+"uns",
+"chute",
+"nao precisa ser & exato",
+"nao precisa ser & peso",
+"de cabeca",
+"no olho"
 ],
 "en": [
 "approximat*",
@@ -9667,7 +10261,12 @@
 "estimat*",
 "doesnt have to be exact",
 "more or less",
-"rough"
+"rough",
+"guess",
+"not exact",
+"no need to be exact",
+"ballpark",
+"or so"
 ]
 }
 },
@@ -9984,7 +10583,12 @@
 "nao & de novo",
 "um toque",
 "toque uma vez",
-"uma vez so"
+"uma vez so",
+"ja esta",
+"so esperar",
+"ja recebemos",
+"ja foi",
+"nao precisa & de novo"
 ],
 "en": [
 "weve got",
@@ -10000,7 +10604,13 @@
 "only need to",
 "only once",
 "one tap",
-"tap once"
+"tap once",
+"already",
+"signed up",
+"already have",
+"dont press",
+"just wait",
+"no need to press"
 ]
 }
 },
@@ -10019,12 +10629,10 @@
 "p": {
 "pt": [
 "solicitac*",
-"requerimento",
-"pedido*"
+"requerimento"
 ],
 "en": [
 "request",
-"application",
 "submission"
 ]
 }
@@ -10329,7 +10937,13 @@
 "com* & ate",
 "ultima refeicao",
 "retir* & racao",
-"tir* & racao"
+"tir* & racao",
+"guard* & racao",
+"ultima comida",
+"ultima racao",
+"nao & comida",
+"nao & alimente",
+"tir* & pote"
 ],
 "en": [
 "no food",
@@ -10342,7 +10956,14 @@
 "no more food",
 "fast*",
 "eat* & until",
-"last meal"
+"last meal",
+"not & food",
+"take & bowl",
+"no meals",
+"last food",
+"nothing after",
+"empty & bowl",
+"not & feed"
 ]
 }
 },
@@ -10604,7 +11225,10 @@
 "spay*",
 "neuter*",
 "surgery",
-"popcorn*"
+"popcorn*",
+"booked",
+"operation",
+"op"
 ]
 }
 },
@@ -10625,7 +11249,10 @@
 "nao sera",
 "remarc*",
 "transfer*",
-"agora"
+"agora",
+"nao mais",
+"em vez de",
+"e nao +mais"
 ],
 "en": [
 "postpon*",
@@ -10633,7 +11260,11 @@
 "chang*",
 "new date",
 "reschedul*",
-"now"
+"now",
+"moves",
+"moving",
+"move",
+"instead"
 ]
 }
 },
@@ -10974,13 +11605,21 @@
 "pegue*",
 "pegar",
 "leve",
-"levar"
+"levar",
+"leva",
+"levam",
+"retir*",
+"usa",
+"use"
 ],
 "en": [
 "borrow*",
 "lend*",
 "loan*",
-"take"
+"take",
+"pick up",
+"use",
+"yours for"
 ]
 }
 },
@@ -11349,7 +11988,12 @@
 "quando & pront*",
 "chamar",
 "sms",
-"contar quando"
+"contar quando",
+"dizer que",
+"so para dizer",
+"contar que",
+"ligar quando",
+"falar quando"
 ],
 "en": [
 "tell you",
@@ -11359,7 +12003,11 @@
 "when & ready",
 "notify",
 "alert",
-"text"
+"text",
+"so we can tell",
+"say when",
+"call you",
+"contact you"
 ]
 }
 },
@@ -11609,7 +12257,13 @@
 "reserv* & depois",
 "qual fica",
 "retir*",
-"selecion*"
+"selecion*",
+"fique com",
+"esper*",
+"volte & depois",
+"qual & sair",
+"abr* & mao",
+"fica com"
 ],
 "en": [
 "untick*",
@@ -11621,7 +12275,14 @@
 "take one off",
 "leave",
 "drop one",
-"select"
+"select",
+"unselect*",
+"wait",
+"which",
+"take out",
+"keep two",
+"keep 2",
+"put & back"
 ]
 }
 },
@@ -11765,12 +12426,10 @@
 "onde": "a",
 "p": {
 "pt": [
-"sucesso",
 "tudo certo",
 "falhou",
 "nao foi reservada",
 "reserva nao foi feita",
-"garantida",
 "^furadeira reservada",
 "^reservada",
 "^reserva feita",
@@ -11780,7 +12439,11 @@
 "^sua reserva esta confirmada",
 "^sua furadeira foi",
 "^sua furadeira esta",
-"^a furadeira foi reservada"
+"^a furadeira foi reservada",
+"~garantida",
+"~sucesso",
+"^furadeira confirmada",
+"^ferramenta confirmada"
 ],
 "en": [
 "success*",
@@ -11794,7 +12457,8 @@
 "^your reservation is confirmed",
 "^your drill is reserved",
 "^your drill has been reserved",
-"^youre booked"
+"^youre booked",
+"^drill confirmed"
 ]
 }
 },
@@ -11813,12 +12477,10 @@
 "onde": "b",
 "p": {
 "pt": [
-"sucesso",
 "tudo certo",
 "falhou",
 "nao foi reservada",
 "reserva nao foi feita",
-"garantida",
 "^furadeira reservada",
 "^reservada",
 "^reserva feita",
@@ -11828,7 +12490,9 @@
 "^sua reserva esta confirmada",
 "^sua furadeira foi",
 "^sua furadeira esta",
-"^a furadeira foi reservada"
+"^a furadeira foi reservada",
+"~garantida",
+"~sucesso"
 ],
 "en": [
 "success*",
@@ -11866,7 +12530,12 @@
 "nao & respond*",
 "falta a confirmacao",
 "estamos confirmando",
-"sem resposta"
+"sem resposta",
+"nao temos & resposta",
+"pode & ou nao",
+"ainda & resposta",
+"nao chegou",
+"ainda sem"
 ],
 "en": [
 "dont know",
@@ -11882,7 +12551,14 @@
 "still checking",
 "yet to",
 "still confirming",
-"arent sure"
+"arent sure",
+"waiting to",
+"may not",
+"cant say yet",
+"cant tell yet",
+"no word yet",
+"hasnt replied",
+"havent heard"
 ]
 }
 },
@@ -11933,7 +12609,14 @@
 "nao repita",
 "nao refaca",
 "nao & outro",
-"nao tente"
+"nao tente",
+"so esper*",
+"basta esperar",
+"espere & mensagem",
+"nao faca",
+"nao peca",
+"duas reservas",
+"reservar & duas"
 ],
 "en": [
 "dont & again",
@@ -11942,7 +12625,14 @@
 "dont & another",
 "dont repeat",
 "dont need",
-"without trying again"
+"without trying again",
+"twice",
+"just wait",
+"please wait",
+"double book*",
+"do not reserve",
+"dont reserve",
+"please dont"
 ]
 }
 },
@@ -12118,6 +12808,28 @@
 {
 "onde": "projeto.5",
 "regras": [
+{
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"devol* +em +5/8",
+"devol* +ate +5/8",
+"retir* +em +12/8",
+"retir* +dia +12"
+],
+"en": [
+"return +by +5",
+"collect* +on +12",
+"pick +up +on +12"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "As datas estão trocadas: retira em 5 de agosto e devolve até 12.",
+"en": "The dates are swapped: pick up on 5 August, return by 12."
+}
+},
 {
 "id": "sol",
 "tipo": "evita",
@@ -12424,6 +13136,27 @@
 {
 "onde": "projeto.7",
 "regras": [
+{
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"nao +tem +outra",
+"nao +ha +outra",
+"sem +outra"
+],
+"en": [
+"no +other",
+"isnt +another",
+"not +another"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "Há outra furadeira na Vila Nova. O aviso está dizendo o contrário.",
+"en": "There is another drill at Vila Nova. The notice says the opposite."
+}
+},
 {
 "id": "enr",
 "tipo": "evita",
@@ -12786,7 +13519,11 @@
 "organiz*",
 "ambig*",
 "duvida*",
-"entend*"
+"entend*",
+"outro jeito",
+"diferente*",
+"leit*",
+"le* & errado"
 ],
 "en": [
 "countr*",
@@ -12801,7 +13538,13 @@
 "misread*",
 "mistake*",
 "understand*",
-"us"
+"us",
+"different*",
+"elsewhere",
+"read & other",
+"other places",
+"two ways",
+"abroad"
 ]
 }
 },
@@ -13028,6 +13771,25 @@
 {
 "onde": "projeto.11",
 "regras": [
+{
+"id": "contra",
+"tipo": "evita",
+"p": {
+"pt": [
+"depois +de +19/8",
+"depois +de +#19"
+],
+"en": [
+"after +19",
+"after +august"
+]
+},
+"erro": "inventa",
+"msg": {
+"pt": "O dia 19 é o último dia, não o primeiro.",
+"en": "The 19th is the last day, not the first."
+}
+},
 {
 "id": "dev",
 "tipo": "quer",

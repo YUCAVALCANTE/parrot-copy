@@ -20,7 +20,7 @@ const FALAS_OK = [
 ];
 
 export function telaMissao(C, raiz, id) {
-  const mi = C.missoes[id];
+  const mi = Object.hasOwn(C.missoes, id || '') && C.missoes[id];
   if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
   const mundo = C.mundos[mi.mundo - 1], nn = String(mundo.numero).padStart(2, '0');
   const reg = E.missao(id);
@@ -78,11 +78,11 @@ export function telaMissao(C, raiz, id) {
     const caixaDicas = h('div', { class: 'dicas', role: 'status' }); retorno.before(caixaDicas);
     const bDica = botao(rotDica(), 'vazado', () => {
       if (pista < n) { caixaDicas.append(dica(pista)); pista++; pedidas++; bDica.textContent = rotDica(); }
-      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica))); bDica.disabled = true; }
+      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica))); bDica.disabled = true; caixaDicas.lastElementChild.tabIndex = -1; caixaDicas.lastElementChild.focus({ preventScroll: true }); }
       mostrar(caixaDicas.lastElementChild);
     });
     const bVer = botao(['tira', 'montar'].includes(ex.tipo) ? L('Rodar a tira', 'Run the strip') : t('verificar'), 'tinta', conferir); bVer.dataset.verificar = '';
-    x.el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) { e.preventDefault(); bVer.click(); } });
+    x.el.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat && e.target.matches('input[type=text]')) { e.preventDefault(); bVer.click(); } });
     limpar(F.botoes).append(bDica, x.recomecar || null, bVer);
     focarTitulo();
 
@@ -116,7 +116,7 @@ export function telaMissao(C, raiz, id) {
         dizer(L('Meu balão amassou. Leia o motivo e tente outra versão: todo texto bom já foi ruim.', 'My balloon crumpled. Read the reason and try another version: every good text was once a bad one.')); reagir('preocupa'); som.erro();
       }
       if (!r.ok && r.alvo && !largo()) r.alvo.scrollIntoView({ block: 'center' }); else mostrar(r.ok && lab && x.el.querySelector('.venceu .tq-4') || retorno);
-      anunciar(retorno.textContent);
+      anunciar(retorno.innerText);
     }
   }
 

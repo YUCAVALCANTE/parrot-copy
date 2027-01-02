@@ -14,6 +14,11 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const corpo = h('div', { class: 'foco-corpo' });
   const lado = h('aside', { class: 'foco-lado', 'aria-label': L('O Parrot e as palavras novas', 'Parrot and the new words') });
   const botoes = h('div', { class: 'piso-botoes' });
+  // botão que acabou de nascer não aceita o segundo toque do clique duplo nem a tecla que ficou presa: a explicação não é pulada
+  let trava;
+  new MutationObserver(() => { botoes.dataset.novo = ''; clearTimeout(trava); trava = setTimeout(() => delete botoes.dataset.novo, 400); }).observe(botoes, { childList: true });
+  botoes.addEventListener('click', e => { if (e.isTrusted && 'novo' in botoes.dataset) { e.preventDefault(); e.stopPropagation(); } }, true);
+  botoes.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }, true);
   const piso = h('div', { class: 'piso-dentro' }, botoes);
   // sair no meio da missão pede confirmação num diálogo próprio (nada de window.confirm); o progresso fica salvo
   const sair = h('button', { type: 'button', class: 'btn vazado' }, '');

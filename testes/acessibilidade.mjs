@@ -4,7 +4,7 @@
 // Uso: node testes/acessibilidade.mjs http://localhost:8765/ [0, 1 ou 2: só computador, iPhone ou 320 px] [pt ou en]
 import fs from 'fs';
 import { createRequire } from 'module';
-import { C, CHAVE, responder, botao } from './ajudante.mjs';
+import { C, CHAVE, responder, botao, tem } from './ajudante.mjs';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
 const AXE = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -59,7 +59,7 @@ for (const [rot, disp] of telas) {
     let vez = 0;
     const ir = async hash => { const m = hash.match(/missao\/(\w+)/); if (m) await p.evaluate(([id, k]) => { const e = JSON.parse(localStorage.getItem(k)); if (e?.missoes?.[id]) { e.missoes[id].passo = 0; localStorage.setItem(k, JSON.stringify(e)); } }, [m[1], CHAVE]).catch(() => {}); await p.goto(`${BASE}?a=${++vez}${hash}`); await p.locator('main h1, .foco-corpo h1').first().waitFor(); };
     await ir('#/'); await auditar(p, n('início'));
-    await p.locator('.topo-acoes .botao-icone:not(.conta-btn)').first().click(); await p.locator('dialog.ajustes').waitFor(); await auditar(p, n('ajustes')); await p.keyboard.press('Escape');
+    await p.locator('.topo-acoes .botao-icone:not(.conta-btn)').first().click(); await p.locator('dialog.ajustes').waitFor(); await p.locator('dialog .perigo').first().click(); await auditar(p, n('ajustes, com a pergunta de apagar')); await p.keyboard.press('Escape');
     await ir('#/mundo/7'); await auditar(p, n('mundo aberto'));
     await ir('#/diario'); await auditar(p, n('guia'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
@@ -69,12 +69,12 @@ for (const [rot, disp] of telas) {
     await ir('#/diagnostico'); await auditar(p, n('já sei um pouco'));
     await ir('#/projeto'); await auditar(p, n('projeto final'));
     // o projeto passo a passo
-    await p.locator('.piso-botoes .btn').last().click(); await p.locator('.foco-corpo .tira').waitFor(); await auditar(p, n('projeto final, passo 1'));
+    await p.locator('.piso-botoes:not([data-novo]) .btn').last().click(); await p.locator('.foco-corpo .tira').waitFor(); await auditar(p, n('projeto final, passo 1'));
     // reprovado: o parecer diz o que faltou, e o passo refeito traz as pendências
-    for (const k of C.projeto.decisoes.keys()) { await responder(p, C.projeto.decisoes[k].lab, k !== 3); const t0 = await p.locator('.foco-corpo .kicker').first().textContent(); await p.locator('[data-verificar]').click(); await p.waitForFunction(t => document.querySelector('.parecer') || document.querySelector('.foco-corpo .kicker')?.textContent !== t, t0); }
-    await auditar(p, n('parecer')); await p.locator('.piso-botoes .tinta').click(); await p.locator('.pj-volta').waitFor(); await p.locator('[data-verificar]').click(); await auditar(p, n('passo refeito'));
-    await responder(p, C.projeto.decisoes[3].lab); await p.locator('[data-verificar]').click(); await p.locator('.parecer').waitFor(); await p.locator('.piso-botoes .tinta').click(); await p.locator('.foco-corpo textarea').first().waitFor(); await auditar(p, n('atualizar o prazo'));
-    for (const a of await p.locator('.foco-corpo textarea').all()) await a.fill('14 · 19/8'); await p.locator('.piso-botoes .tinta').click(); await p.locator('.edicao').waitFor(); await p.waitForTimeout(700); await auditar(p, n('edição pronta'));
+    for (const k of C.projeto.decisoes.keys()) { await responder(p, C.projeto.decisoes[k].lab, k !== 3); const t0 = await p.locator('.foco-corpo .kicker').first().textContent(); await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await p.waitForFunction(t => document.querySelector('.parecer') || document.querySelector('.foco-corpo .kicker')?.textContent !== t, t0); }
+    await auditar(p, n('parecer')); await p.locator('.piso-botoes:not([data-novo]) .tinta').click(); await p.locator('.pj-volta').waitFor(); await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await auditar(p, n('passo refeito'));
+    await responder(p, C.projeto.decisoes[3].lab); await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await p.locator('.parecer').waitFor(); await p.locator('.piso-botoes:not([data-novo]) .tinta').click(); await p.locator('.foco-corpo textarea').first().waitFor(); await auditar(p, n('atualizar o prazo'));
+    for (const a of await p.locator('.foco-corpo textarea').all()) await a.fill('14 · 19/8'); await p.locator('.piso-botoes:not([data-novo]) .tinta').click(); await p.locator('.edicao').waitFor(); await p.waitForTimeout(700); await auditar(p, n('edição pronta'));
     await p.evaluate(k => { const e = JSON.parse(localStorage.getItem(k)); delete e.missoes['projeto-final']; localStorage.setItem(k, JSON.stringify(e)); }, CHAVE);
     // o projeto ainda fechado: tira uma missão do estado e volta com ela depois
     const marcar = v => p.evaluate(([k, id, v]) => { const e = JSON.parse(localStorage.getItem(k)); e.missoes[id].concluida = v; localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, ULTIMA, v]);
@@ -89,20 +89,20 @@ for (const [rot, disp] of telas) {
       for (const a of alvos) {
         const mi = C.missoes[a.id], nome = a.tipo;
         await ir(`#/missao/${a.id}`);
-        await p.locator('.piso-botoes .btn').last().click();
-        for (let k = 0; k < a.k; k++) { await responder(p, mi.etapas[k]); await p.locator('[data-verificar]').click(); await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(() => { throw new Error(`${a.id} etapa ${k + 1}`); }); await botao(p, 'Seguir').click(); }
+        await p.locator('.piso-botoes:not([data-novo]) .btn').last().click();
+        for (let k = 0; k < a.k; k++) { await responder(p, mi.etapas[k]); await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(() => { throw new Error(`${a.id} etapa ${k + 1}`); }); await botao(p, 'Seguir').click(); }
         await auditar(p, n(`pergunta (${nome})`));
         // "Verificar" antes de responder: diz o que ainda falta
-        await p.locator('[data-verificar]').click(); await auditar(p, n(`aviso (${nome})`));
+        await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await auditar(p, n(`aviso (${nome})`));
         await botao(p, 'Dica').click();
         await responder(p, mi.etapas[a.k]);
-        await p.locator('[data-verificar]').click();
+        await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click();
         await p.locator('.retorno.ok').waitFor({ timeout: 60000 });
         await auditar(p, n(`acerto (${nome})`));
       }
       // erro, regra para o diário e fim
-      await ir('#/missao/m01a'); await p.locator('.piso-botoes .btn').last().click();
-      await responder(p, C.missoes.m01a.etapas[0], false); await p.locator('[data-verificar]').click(); await auditar(p, n('erro'));
+      await ir('#/missao/m01a'); await p.locator('.piso-botoes:not([data-novo]) .btn').last().click();
+      await responder(p, C.missoes.m01a.etapas[0], false); await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await auditar(p, n('erro'));
     }
     await ctx.close();
   }

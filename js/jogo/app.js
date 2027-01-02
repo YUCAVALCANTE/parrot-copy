@@ -32,6 +32,16 @@ document.addEventListener('click', e => {
   vozDoBicho();
 });
 
+// "Pular para o conteúdo": leva ao título da tela aberta. O endereço não muda, porque aqui o # é a rota.
+document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); (raiz.querySelector('h1[tabindex]') || raiz).focus(); });
+// sem espaço ou sem permissão para guardar: o aviso fica escrito no alto da tela, até a pessoa fechar
+let avisado = false;
+document.addEventListener('sem-armazenamento', () => {
+  if (avisado) return; avisado = true;
+  const el = h('div', { class: 'sem-arm', role: 'alert' }, h('p', {}, t('semArmazenamento')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: () => el.remove() }, '✕'));
+  document.body.prepend(el);
+});
+
 const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/mesa/lapis.webp', alt: '', width: 260, height: 260 })); // quem anda pelo mapa até o mundo da vez
 // ---------- ajustes visuais ----------
 function aplicarAjustes() {
@@ -53,17 +63,17 @@ function abrirAjustes() {
     c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
-  let confirmar = false;
-  const apagar = h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => {
-    if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
-  } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
+  // apagar não tem volta: a pergunta abre com o foco na saída segura, longe do lugar do primeiro toque
+  const desistir = h('button', { type: 'button', class: 'btn tinta', onclick: () => { certeza.hidden = true; apagar.hidden = false; apagar.focus(); } }, L('Manter meu progresso', 'Keep my progress'));
+  const certeza = h('div', { class: 'aj-certeza', hidden: true, role: 'group', 'aria-labelledby': 'aj-q' }, h('p', { id: 'aj-q' }, h('b', {}, t('apagarQ')), ' ', t('apagarTx')),
+    h('p', { class: 'acoes' }, desistir, h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => { E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota(); } }, L('Apagar tudo', 'Delete everything'))));
+  const apagar = h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => { apagar.hidden = true; certeza.hidden = false; desistir.focus(); desistir.scrollIntoView({ block: 'nearest' }); } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),
-      h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'aj-idioma' }, ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => { trocarIdioma(l); fechar(); } }, l === 'pt' ? 'Português' : 'English')))),
+      h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'aj-idioma' }, ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => { fechar(); trocarIdioma(l); topo.querySelector(':scope .topo-acoes > .botao-icone')?.focus(); } }, l === 'pt' ? 'Português' : 'English')))),
     alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', L('Sons do jogo', 'Game sounds')), alternar('somBicho', L('Som do bicho', 'Animal sounds')),
-    alternar('metricas', t('metricas'), t('metricasTx')), h('hr'), apagar);
+    alternar('metricas', t('metricas'), t('metricasTx')), h('hr'), apagar, certeza);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
   dlg.showModal();
@@ -82,7 +92,7 @@ function montarTopo() {
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': t('voltarCf') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/' }, 'Parrot.copy'),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
-      h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
+      h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) { trocarIdioma(l); topo.querySelector('.lang [aria-pressed="true"]')?.focus(); } } }, l.toUpperCase()))),
       h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('ajustes'), onclick: abrirAjustes }, icone('engrenagem')),
       botaoConta())));
 }
@@ -130,7 +140,7 @@ function placar() {
   barra.style.width = `${Math.max(3, frac * 100).toFixed(0)}%`;
   return h('section', { class: 'placar', 'aria-label': L('Seu placar', 'Your score') }, h('dl', {}, h('div', {}, h('dt', {}, t('nivel')), h('dd', {}, `${nv.n} · ${t(`nivelNome${nv.n}`)}`)), h('div', {}, h('dt', {}, 'XP'), h('dd', {}, String(st.xp || 0))), h('div', {}, h('dt', {}, t('sequencia')), h('dd', {}, String(E.sequencia())))),
     h('div', { class: 'regua', role: 'img', 'aria-label': nv.prox ? L(`Faltam ${nv.prox - (st.xp || 0)} XP para o próximo nível`, `${nv.prox - (st.xp || 0)} XP to the next level`) : L('Nível máximo', 'Top level') }, barra), h('p', { class: 'small falta-xp', 'aria-hidden': 'true' }, nv.prox ? L(`Faltam ${nv.prox - (st.xp || 0)} XP para o próximo nível`, `${nv.prox - (st.xp || 0)} XP to the next level`) : L('Nível máximo', 'Top level')),
-    h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, t('meta'), meta ? `: ${t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta })}` : ''), h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); rota(); } }, L(`${n} dias`, `${n} days`))))));
+    h('div', { class: 'meta' }, h('span', { id: 'meta-rot' }, t('meta'), meta ? `: ${t('metaDias', { a: Math.min(E.diasNaSemana(), meta), b: meta })}` : ''), h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'meta-rot' }, [2, 3, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(meta === n), onclick: () => { E.definirMeta(meta === n ? 0 : n); raiz.querySelector('.placar').replaceWith(placar()); raiz.querySelectorAll('.meta button')[[2, 3, 5].indexOf(n)].focus({ preventScroll: true }); } }, L(`${n} dias`, `${n} days`))))));
 }
 
 function prateleira() {
@@ -176,7 +186,6 @@ function telaConquistas() {
 // ---------- roteador ----------
 function rota() {
   if (!C) return;
-  document.querySelectorAll('dialog[open]').forEach(d => { if (!d.classList.contains('ajustes')) return; });
   const [, tela, arg] = (location.hash || '#/').replace(/^#/, '').split('/');
   fecharFoco();
   montarTopo();
@@ -220,10 +229,11 @@ async function iniciar() {
   aplicarAjustes();
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', aplicarAjustes);
   await baixar();
-  addEventListener('hashchange', rota);
+  addEventListener('hashchange', () => { document.querySelectorAll('dialog[open]').forEach(d => { d.close(); d.remove(); }); rota(); });
   iniciarMetricas();
   rota();
-  if (!E.armazenamentoOk()) anunciar(t('semArmazenamento'));
+  let guarda = E.armazenamentoOk(); try { localStorage.setItem('parrot-copy:teste', '1'); localStorage.removeItem('parrot-copy:teste'); } catch { guarda = false; }
+  if (!guarda) document.dispatchEvent(new Event('sem-armazenamento'));
   const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); };
   // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
   let quem = usuario()?.id;

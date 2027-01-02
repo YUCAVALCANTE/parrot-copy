@@ -20,7 +20,8 @@ export const feitasNoMundo = mundo => mundo.missoes.filter(feita).length;
 export function proximaMissao(C) {
   const ult = E.estado().ultima;
   if (ult && C.missoes[ult] && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
-  return C.ordem.find(id => !feita(id) && liberada(C, id)) || null;
+  // quem pulou um ato pelo teste segue no que é novo; o que foi pulado volta a ser sugerido no fim
+  return C.ordem.find(id => !passou(id) && liberada(C, id)) || C.ordem.find(id => !feita(id) && liberada(C, id)) || null;
 }
 // Marca da missão: 1 com o raciocínio pronto, 2 sem ver o raciocínio, 3 tudo sem pedir dica, até o caso novo (a dica que vem com o erro não conta)
 export function dominio(C, id) {

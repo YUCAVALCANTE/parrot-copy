@@ -2,7 +2,7 @@
 // insiste que o texto já diz aquilo, digita número torto e abre endereço que não existe.
 // Uso: node testes/teimoso.mjs http://localhost:8765/
 import { createRequire } from 'module';
-import { C, CHAVE, ESCRITA, tx, responder, registrarPasso, botao } from './ajudante.mjs';
+import { C, CHAVE, ESCRITA, tx, responder, registrarPasso, botao, tem } from './ajudante.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 let falhas = 0, oks = 0;
@@ -19,7 +19,7 @@ async function abrir(id, i) {
   await p.goto(`${BASE}?n=${n++}#/missao/${id}`); await p.locator('.foco-corpo h1').waitFor();
   const m = C.missoes[id]; return [...m.etapas, m.transf][i];
 }
-const ver = async () => { await p.locator('[data-verificar]').click(); await p.waitForFunction(() => { const r = document.querySelector('.retorno:not([hidden])'); return r && r.textContent; }, null, { timeout: 60000 }); await p.waitForTimeout(150); return p.locator('.retorno').evaluate(e => `${e.className} ${e.textContent}`); };
+const ver = async () => { await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); await p.waitForFunction(() => { const r = document.querySelector('.retorno:not([hidden])'); return r && r.textContent; }, null, { timeout: 60000 }); await p.waitForTimeout(150); return p.locator('.retorno').evaluate(e => `${e.className} ${e.textContent}`); };
 
 // projeto final: sair no meio guarda os passos e os textos
 const P = C.projeto, N = P.decisoes.length, passo = () => p.locator('.foco-corpo .kicker').first().textContent(), titulo = () => p.locator('.foco-corpo h1').textContent();
@@ -30,7 +30,7 @@ await p.goto(`${BASE}?n=${n++}#/projeto`);
 await botao(p, 'Continuar do passo 4').click(); ok(await passo() === quarto, 'o projeto continua do passo em que parou'); ok(await p.locator('.campo-tx').first().inputValue() === 'Meio texto', 'o texto pela metade continua lá');
 for (let k = 3; k < N; k++) await registrarPasso(p, k);
 await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'projeto retomado é aprovado'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 1, 'a aprovação mostra o selo novo');
-await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes .btn').first().waitFor(); ok(await botao(p, 'Ver a minha edição').count() === 1, 'aprovado, dá para voltar à edição'); ok(await botao(p, 'Continuar').count() === 0, 'refazer começa do zero');
+await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes:not([data-novo]) .btn').first().waitFor(); ok(await tem(p, 'Ver a minha edição').count() === 1, 'aprovado, dá para voltar à edição'); ok(await tem(p, 'Continuar').count() === 0, 'refazer começa do zero');
 // tudo errado: reprova, guarda a nota antiga e mostra o que faltou em cada passo
 await botao(p, 'Refazer o projeto').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, false);
 await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && await p.locator('.parecer .parcial').count() === N, 'tudo errado reprova os doze passos'); ok(await p.locator('.parecer .pendencias li').count() >= 8, 'o parecer diz o que faltou em cada texto'); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
@@ -39,7 +39,7 @@ ok(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).missoes['projeto-fi
 await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Começar de novo').click(); for (let k = 0; k < N; k++) await registrarPasso(p, k, k !== 3);
 await p.locator('.parecer').waitFor(); ok(/Quase/.test(await titulo()) && /90 de 100/.test(await p.locator('.fim-xp').textContent()), 'um essencial errado reprova, mesmo com 90 pontos');
 await p.goto(`${BASE}?n=${n++}#/projeto`); await botao(p, 'Continuar do passo 4').click(); ok(await p.locator('.pj-volta').count() === 1, 'quem sai do parecer volta só ao que faltou');
-await p.locator('[data-verificar]').click(); ok(await p.locator('.retorno.nao').isVisible(), 'na volta, o retorno aparece antes de registrar'); ok(await botao(p, 'Deixar assim').count() === 1, 'dá para seguir sem acertar');
+await p.locator('.piso-botoes:not([data-novo]) [data-verificar]').click(); ok(await p.locator('.retorno.nao').isVisible(), 'na volta, o retorno aparece antes de registrar'); ok(await tem(p, 'Deixar assim').count() === 1, 'dá para seguir sem acertar');
 await registrarPasso(p, 3); await p.locator('.parecer').waitFor(); ok(/está na rua/.test(await titulo()), 'refazer só o passo que voltou aprova');
 
 // escrita: vazio, original, HTML, texto enorme, sem acento e em maiúsculas
@@ -64,6 +64,14 @@ await num.fill(String(nx.resposta).replace('.', ',')); await num.press('Enter');
 
 // endereço que não existe no "Já sei um pouco"
 for (const a of ['9', '4', 'x']) { await p.goto(`${BASE}?n=${n++}#/diagnostico/${a}`); await p.locator('main h1, .foco-corpo h1').first().waitFor(); ok((await p.locator('body').innerText()).length > 200, `diagnostico/${a} não fica vazio`); }
+
+// clique duplo, atalho de teclado, avisos para o leitor de tela e apagar o progresso
+{ const ex = await abrir('m01a', 0); await responder(p, ex); await p.waitForTimeout(450); await p.locator('[data-verificar]').dblclick(); await p.waitForTimeout(300);
+  ok(await p.locator('.retorno.ok').count() === 1, 'clique duplo em verificar não pula a explicação'); ok(/Isso/.test(await p.locator('#anuncio').textContent()), 'o retorno chega ao leitor de tela');
+  const onde = p.url(); await p.locator('.pular').focus(); await p.keyboard.press('Enter'); ok(p.url() === onde && await p.evaluate(() => document.activeElement.matches('h1')), '“Pular para o conteúdo” fica na mesma tela');
+  await p.goto(`${BASE}?n=${n++}#/`); await p.getByRole('button', { name: /Ajustes/ }).first().click(); await p.locator('dialog[open] .perigo').first().dblclick(); await p.waitForTimeout(200); ok(await p.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).missoes).length, CHAVE) >= 30, 'clique duplo não apaga o progresso');
+  await p.goto(`${BASE}?n=${n++}#/certificado`); await p.locator('#cert-nome').fill('Ana Souza'); await p.emulateMedia({ media: 'print' }); ok(await p.evaluate(() => [...document.querySelectorAll('.topo, .cert-nome-bloco, .cert-emitir, .rodape')].every(e => !e.getClientRects().length) && document.querySelector('.certificado').getClientRects().length), 'só o certificado vai para o papel'); await p.emulateMedia({ media: 'screen' });
+  const s = await b.newContext({ locale: 'pt-BR' }), q = await s.newPage(); await q.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('cheio'); }; }); await q.goto(BASE); ok(await q.locator('.sem-arm').waitFor().then(() => true, () => false), 'sem espaço para guardar, o aviso aparece'); await s.close(); }
 
 ok(!erros.length, `erros no console: ${erros.slice(0, 3).join(' | ')}`);
 await b.close(); console.log(`teimoso: ${oks} verificações certas, ${falhas} falhas`); process.exit(falhas ? 1 : 0);

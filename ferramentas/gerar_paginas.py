@@ -108,6 +108,7 @@ saida = {}
 lista = "\n".join(f'      <li><a href="aulas/{m["numero"]:02d}/">{e(S[m["numero"] - 1]["nome_pt"])}: {e(m["tema"]["pt"])}</a> ' + "; ".join(e(C["missoes"][i]["titulo"]["pt"]) for i in m["missoes"]) + "</li>" for m in C["mundos"])
 saida["index.html"] = cabeca("", "", "Curso de UX writing grátis em quadrinhos · Parrot.copy", "Aprenda UX writing escrevendo botões, erros, formulários e avisos, e veja o que a pessoa entende. Jogo gratuito, em português e inglês.", curso(URL), jogo=True) + f'''<body>
 <a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
+<div id="anuncio" class="visualmente-oculto" aria-live="polite"></div>
 <header id="topo" class="topo"></header>
 <main id="app" tabindex="-1">
   <div class="carregando">
@@ -183,7 +184,7 @@ saida["ementa/index.html"] = cabeca("../", "ementa/", "Ementa: curso de UX writi
 </section>
 <section class="turma" aria-labelledby="turma-t"><h2 id="turma-t">{vai("Quem vive na Cidade Balão", "Who lives in Balloon City")}</h2><ul>{cast}</ul></section>
 <section class="papel perguntas"><h2>{vai("Perguntas antes de começar", "Questions before you start")}</h2>{"".join(f"<details><summary>{vai(q[0], q[1])}</summary>{duas('p', q[2], q[3], f=bruto)}</details>" for q in perg)}
-  <p class="acoes"><a class="btn tinta grande" href="../">{vai("Começar pelo mundo 1", "Start with world 1")}</a></p></section>
+  <p class="acoes"><a class="btn tinta grande" href="../">{vai("Começar pelo mundo\u00a01", "Start with world\u00a01")}</a></p></section>
 """ + pe("../")
 
 # ---------- aulas para ler

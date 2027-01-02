@@ -93,8 +93,9 @@ def c10():  # a edição especial
     o += [R_(208, 140, 324, 150, '#3a2415', 4)]
     for i, c in enumerate((AM, CO, AZ, VD3)): o.append(G(J(R_(-32,-44,64,88,'#fffaf0',3.6), (f'<rect x="-28" y="-40" width="56" height="18" fill="{c}"/>', ''), R_(-24,-16,48,26,c,2.6), K_([(-22,20),(22,20)],3), K_([(-22,31),(10,31)],3)), 252+i*78, 206))
     fp = J(R_(-50,-60,100,120,'#fffaf0',4.4), (f'<rect x="-44" y="-54" width="88" height="28" fill="{CO}"/>', ''), letreiro('EXTRA!', 0, -31, 25, '#fffaf0', contorno=2), G(grosso(papagaio('feliz', False, False), 3), -27, -24, .125), K_([(-38,42),(38,42)],3.4), K_([(-38,51),(18,51)],3.4))
-    o += [R_(182, 300, 376, 24, '#7a4320', 4.4), G(fp, 330, 388, .9, -4), P_(262, 78, .5, 'feliz', False, False, 'aberta'), sombra(112, 452, 66), T_(28, 154, .68, 'feliz', False), sombra(646, 452, 40, 7), V_(506, 96, .69, 'feliz'), sombra(436, 454, 56), C_(356, 172, .645, 'feliz', False)]
-    r = random.Random(9); o += [G(O([(-8,-4,1),(8,-5,1),(7,5,1),(-8,4,1)], r.choice((AM, CO, VD, AZ)), 2.2, 2), r.uniform(20, 720), r.uniform(10, 120), 1, r.uniform(0, 180)) for _ in range(34)]
+    o += [R_(182, 300, 376, 24, '#7a4320', 4.4), G(fp, 330, 388, .9, -4), P_(262, 78, .5, 'feliz', False, False, 'aberta'), sombra(112, 452, 66), T_(28, 154, .68, 'feliz', False), sombra(646, 452, 40, 7), V_(512, 96, .69, 'feliz'), sombra(436, 454, 56), C_(356, 172, .645, 'feliz', False)]
+    r = random.Random(9); papeis = [(r.choice((AM, CO, VD, AZ)), r.uniform(20, 720), r.uniform(10, 120), r.uniform(0, 180)) for _ in range(34)]
+    o += [G(O([(-8,-4,1),(8,-5,1),(7,5,1),(-8,4,1)], c, 2.2, 2), x, y, 1, a) for c, x, y, a in papeis if not (255 < x < 410 and y > 78)]  # nada em cima do rosto
     return w, o
 # canto de cada quadro: (esq. em cima, dir. em cima, dir. embaixo, esq. embaixo), em px de inclinação; vizinhos combinam
 QUADRO = {1: (0, 22, 0, 0), 2: (22, 0, 0, 0), 3: (0, 0, 22, 0), 4: (0, 0, 0, 22), 5: (0, 26, 0, 0), 6: (26, 0, 20, 0), 7: (0, 0, 0, 20), 8: (0, 0, 24, 0), 9: (0, 22, 0, 24), 10: (22, 0, 0, 0)}

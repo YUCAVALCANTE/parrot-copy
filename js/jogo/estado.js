@@ -57,7 +57,7 @@ export function carregar() {
 }
 
 function gravar() {
-  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { disponivel = false; }
+  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { disponivel = false; if (typeof document !== 'undefined') document.dispatchEvent(new Event('sem-armazenamento')); }
 }
 export function salvar() { gravar(); aoSalvar(); }
 export const armazenamentoOk = () => disponivel;
@@ -150,7 +150,7 @@ function juntarPasso(l, m) {
 
 // Esvazia o aparelho. Com dono (quem está na conta), marca também a conta, e o vazio vale por cima do que está lá.
 export function limparProgresso(dono) {
-  const aj = E.ajustes, agora = Math.max(Date.now(), (E.limpo || 0) + 1);
+  const { nome, oficina, ...aj } = E.ajustes, agora = Math.max(Date.now(), (E.limpo || 0) + 1);
   E = { ...novo(), ajustes: aj, limpo: agora };
   if (dono) { E.zero = agora; E.dono = dono; }
   salvar();

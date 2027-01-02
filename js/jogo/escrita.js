@@ -7,7 +7,7 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, rico } from './ui.js';
 import { montarTela, quadrinho } from './tela.js';
-import { pendentes } from './checador.js';
+import { pendentes, achado } from './checador.js';
 import { medir } from './regua.js';
 
 let serie = 0;
@@ -86,17 +86,17 @@ export function tira(ex) {
         fim.mostrar('ok', ex.fimOk);
         return { ok: true, porque: confirmadas.size ? L('Parte da conferência ficou por sua conta: o jogo não reconheceu as palavras, e você disse que a ideia está lá. Compare com os exemplos abaixo.', 'Part of the check was down to you: the game didn\'t recognise the words, and you said the idea is there. Compare with the examples below.') : null, extra: exemplos(ex, Object.values(x)), valores: x };
       }
-      const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer');
+      const r = pend[0], soIdeias = pend.every(p => p.tipo === 'quer' || p.tipo === 'evita');
       fim.mostrar(r.erro, r.fim);
-      const lista = h('ul', { class: 'pendencias' }, juntar(pend));
-      const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já diz isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already says this, you have the last word.')),
+      const lista = h('ul', { class: 'pendencias' }, juntar(pend, p => p.tipo === 'evita' && achado(p, x, l)));
+      const duvida = vezes >= 2 && soIdeias ? h('div', { class: 'duvida' }, h('p', {}, L('O jogo procura ideias, mas não conhece todas as formas de dizer. Releia: se o seu texto já resolve isso, a palavra final é sua.', 'The game looks for ideas, but it doesn\'t know every way of saying them. Read it again: if your text already handles this, you have the last word.')),
         h('button', { type: 'button', class: 'btn mini vazado', onclick: e => { pend.forEach(p => confirmadas.add(p.id)); e.currentTarget.closest('.foco')?.querySelector('[data-verificar]')?.click(); } }, L('Meu texto já diz isso', 'My text already says this'))) : null;
       return { ok: false, quase: pend.length === 1, extra: h('div', {}, lista, duvida), detalhe: `pendentes ${pend.map(p => p.id).join(',')}`, valores: x, pend: pend.map(p => p.id) };
     },
     travar() { travado = true; campos.forEach(c => { c.inp.readOnly = true; }); } };
 }
 // pendências do mesmo tipo saem debaixo de um título só
-export const juntar = pend => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span')])); });
+export const juntar = (pend, viu = () => null) => [...new Set(pend.map(p => p.erro))].map(e => { const g = pend.filter(p => p.erro === e); return h('li', {}, h('b', {}, `${nomeErro(e)}: `), ...g.flatMap((p, i) => [i ? ' ' : null, rico(p.msg, 'span'), viu(p) ? L(` O que pesou: “${viu(p)}”.`, ` What triggered this: “${viu(p)}”.`) : null])); });
 const exemplos = (ex, meu) => h('div', { class: 'exemplos' }, h('p', { class: 'rac-tit' }, L('Outras respostas que funcionam', 'Other answers that work')), h('ul', {}, ex.exemplos.filter(e => [].concat(tx(e.t)).join('|').toLowerCase() !== meu.map(s => s.trim()).join('|').toLowerCase()).map(e => h('li', {}, h('q', {}, [].concat(tx(e.t)).join(' / ')), ' ', rico(e.nota, 'span', { class: 'small' })))));
 
 // ---------- montar ----------

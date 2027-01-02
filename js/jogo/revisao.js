@@ -68,18 +68,18 @@ export function telaRevisao(C, raiz) {
       if (r.ok) {
         if (!tentou) acertos++;
         x.travar();
-        ret.className = 'retorno ok'; ret.setAttribute('role', 'status');
+        ret.className = 'retorno ok';
         limpar(ret).append(h('p', { class: 'retorno-tit' }, t('certo')), rico(it.ex.explica));
         vivo.reagir('feliz'); som.certo();
         limpar(F.botoes).append(h('button', { type: 'button', class: 'btn tinta', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
         F.botoes.querySelector('button').focus();
       } else {
-        ret.className = 'retorno nao'; ret.setAttribute('role', 'alert');
+        ret.className = 'retorno nao';
         limpar(ret).append(h('p', { class: 'retorno-tit' }, t('ainda')), r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null);
         vivo.reagir('preocupa'); som.erro();
       }
       tentou = true;
-      anunciar(ret.textContent);
+      anunciar(ret.innerText);
     } }, t('verificar'));
     limpar(F.botoes).append(b);
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }

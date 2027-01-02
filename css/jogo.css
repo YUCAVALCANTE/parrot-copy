@@ -321,3 +321,5 @@ dialog { border: 5px solid var(--nanquim); box-shadow: 8px 9px 0 #1c1a1a; } .oi 
 @media (max-width: 760px) { .ed-par, .of-duas, .of-tres { grid-template-columns: minmax(0, 1fr); } }
 @media print { body.em-foco .foco-topo, body.em-foco .piso, .foco-lado, .despedida, .fim-cena { display: none !important; } body:has(.edicao) :is(.topo, .rodape, .voltar, .oficina > h1, .oficina > .lead, .of-mesa > :not(.of-folha), .acoes, .oficina > .of-mesa:not(:has(.edicao)), .foco-corpo > .kicker, .foco-corpo > h1, .foco-corpo > .sub) { display: none !important; } .edicao { border-image: none; border-width: 3px; margin: 0; } }
 @media (max-width: 760px) { .muitos .fb-trilho { display: none; } .muitos .fb-palavra { display: inline; } }
+
+.fb-passo.falta { background: var(--forte); color: #fff; } .parecer .cheio .par-tit > span { color: var(--vd); } .parecer .parcial .par-tit > span { color: var(--forte); }

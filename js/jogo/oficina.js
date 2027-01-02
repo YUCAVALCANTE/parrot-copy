@@ -104,6 +104,6 @@ function mesaEdicao(C) {
 
 export function telaOficina(C, raiz) {
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel oficina' }, h('h1', { tabindex: '-1' }, t('oficina')),
-    h('p', { class: 'lead' }, L('Três mesas sem missão e sem nota. Traga os textos da sua vida e leve o resultado com você.', 'Three tables with no mission and no score. Bring the texts from your life and take the results with you.')), mesaRegua(), mesaTira(), mesaEdicao(C)), rodape()));
+    h('p', { class: 'lead' }, L('Três mesas sem missão e sem nota. Traga os textos da sua vida e leve o resultado com você.', 'Three tables with no mission and no score. Bring the words from your life and take the results with you.')), mesaRegua(), mesaTira(), mesaEdicao(C)), rodape()));
   raiz.querySelector('h1').focus();
 }

@@ -57,22 +57,21 @@
 },
 "p": {
 "pt": [
-"deix*",
-"entreg*",
 "receb*",
-"guard*",
-"fic*",
-"pod* deix*",
-"autoriz*"
+"autoriz*",
+"~deix*",
+"~entreg*",
+"~guard*",
+"~fic*"
 ],
 "en": [
-"leav*",
-"deliver*",
 "keep",
 "hand",
 "giv*",
-"drop*",
-"hold"
+"hold",
+"~leav*",
+"~deliver*",
+"~drop*"
 ]
 }
 },
@@ -151,6 +150,12 @@
 "ruins": [
 [
 {
+"b": "Não deixar com o porteiro"
+},
+"acao"
+],
+[
+{
 "b": "Confirmar"
 },
 "ok"
@@ -194,6 +199,12 @@
 }
 ],
 "ruins": [
+[
+{
+"b": "Don't leave with the doorman"
+},
+"acao"
+],
 [
 {
 "b": "Confirm"
@@ -345,8 +356,8 @@
 "nao": "Remarcar"
 },
 {
-"vou": "Vou à consulta",
-"nao": "Não vou poder ir"
+"vou": "Eu vou",
+"nao": "Não posso ir"
 },
 {
 "vou": "Manter consulta",
@@ -357,8 +368,8 @@
 "nao": "Desmarcar consulta"
 },
 {
-"vou": "Eu vou",
-"nao": "Não posso ir"
+"vou": "Vou à consulta",
+"nao": "Não posso ir à consulta"
 }
 ],
 "ruins": [
@@ -404,8 +415,8 @@
 "nao": "Cancel appointment"
 },
 {
-"vou": "I'm going",
-"nao": "I can't go"
+"vou": "I'm going to the clinic",
+"nao": "I can't go to the clinic"
 }
 ],
 "ruins": [
@@ -513,7 +524,8 @@
 "desist*",
 "larg*",
 "cancel* & curso",
-"cancel* & vaga"
+"cancel* & vaga",
+"encerr*"
 ],
 "en": [
 "cancel* & regist*",
@@ -522,7 +534,8 @@
 "cancel* & course",
 "give up",
 "cancel* & place",
-"drop*"
+"drop*",
+"end*"
 ]
 }
 },
@@ -532,7 +545,7 @@
 "erro": "ambigua",
 "msg": {
 "pt": "No botão de desistir, “Cancelar”, “Não” e “Voltar” ainda deixam dúvida. Diga o que continua valendo.",
-"en": "On the button for backing out, “Cancel”, “No” and “Back” still leave a doubt. Say what stays in place."
+"en": "On the button for backing out, “Cancel”, “No” and “Back” still leave room for doubt. Say what stays in place."
 },
 "fim": {
 "pt": "Cancelar o cancelamento? Meu celular já tem rachadura demais para isso.",
@@ -631,6 +644,11 @@
 "pt": {
 "boas": [
 {
+"aviso": "A vaga vai para a fila de espera.",
+"sair": "Encerrar inscrição",
+"ficar": "Manter inscrição"
+},
+{
 "aviso": "A vaga vai para a fila.",
 "sair": "Sair do curso",
 "ficar": "Ficar no curso"
@@ -693,6 +711,11 @@
 },
 "en": {
 "boas": [
+{
+"aviso": "Your place goes to the waiting list.",
+"sair": "End registration",
+"ficar": "Keep registration"
+},
 {
 "aviso": "Your place goes to the waiting list.",
 "sair": "Leave course",
@@ -843,8 +866,6 @@
 "pt": [
 "mud*",
 "agora",
-"para na",
-"para em",
 "passa",
 "pare",
 "peg*",
@@ -855,12 +876,14 @@
 "novo ponto",
 "ponto novo",
 "ponto & flores",
-"ponto & padaria"
+"ponto & padaria",
+"embarq*",
+"~para na",
+"~para em"
 ],
 "en": [
 "mov*",
 "now",
-"stops",
 "catch",
 "wait",
 "go to",
@@ -869,7 +892,9 @@
 "chang*",
 "use",
 "stop & flores",
-"stop & baker*"
+"stop & baker*",
+"board*",
+"~stops"
 ]
 }
 },
@@ -900,6 +925,9 @@
 "pt": {
 "boas": [
 {
+"a": "Linha 12: embarque na rua das Flores, em frente à padaria"
+},
+{
 "a": "Linha 12: novo ponto na rua das Flores"
 },
 {
@@ -912,10 +940,16 @@
 "a": "O 12 mudou de ponto: agora para na rua das Flores, em frente à padaria."
 },
 {
-"a": "Pegue o 12 na rua das Flores, em frente à padaria. Até 30/3."
+"a": "Pegue o 12 na rua das Flores, em frente à padaria. Até 30 de março."
 }
 ],
 "ruins": [
+[
+{
+"a": "O 12 não para na rua das Flores"
+},
+"muda"
+],
 [
 {
 "a": "O ponto mudou para a rua das Flores"
@@ -945,6 +979,9 @@
 "en": {
 "boas": [
 {
+"a": "Line 12: board on Flores Street, by the bakery"
+},
+{
 "a": "Line 12: new stop on Flores Street"
 },
 {
@@ -961,6 +998,12 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "The 12 never stops on Flores Street"
+},
+"muda"
+],
 [
 {
 "a": "The stop moved to Flores Street"
@@ -1106,7 +1149,7 @@
 "tipo": "evita",
 "erro": "sobra",
 "msg": {
-"pt": "Ainda tem palavra de ofício ocupando o lugar da regra.",
+"pt": "Ainda tem palavra de carta oficial ocupando o lugar da regra.",
 "en": "There are still official words taking up the rule's space."
 },
 "fim": {
@@ -1129,6 +1172,39 @@
 "hereby",
 "settled",
 "pursuant"
+]
+}
+},
+{
+"id": "mudou",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "A regra mudou: é **mais de** 65 anos que não paga.",
+"en": "The rule has changed: it's people **over** 65 who don't pay."
+},
+"fim": {
+"pt": "Fiz 65 ontem e não paguei. Agora chegou a multa.",
+"en": "I turned 65 yesterday and didn't pay. Now I have a fine."
+},
+"p": {
+"pt": [
+"#65 anos ou mais",
+"#65 ou mais",
+"a partir de #65",
+"ate #65",
+"vale tambem",
+"menos de #65",
+"tambem paga*"
+],
+"en": [
+"#65 or over",
+"#65 or older",
+"#65 and over",
+"#65 and older",
+"from #65",
+"under #65",
+"also pay*"
 ]
 }
 },
@@ -1171,10 +1247,22 @@
 "a": "Pague a taxa do lixo até 10 de março. Quem tem mais de 65 anos não paga. Depois do prazo, a multa é de 2%."
 },
 {
-"a": "Taxa do lixo: vence em 10/3. Atraso: multa de 2%. Mais de 65 anos: isento."
+"a": "Taxa do lixo: vence em 10 de março. Atraso: multa de 2%. Quem tem mais de 65 anos não paga."
 }
 ],
 "ruins": [
+[
+{
+"a": "Pague a taxa do lixo até 10 de março. Quem tem 65 anos ou mais não paga. Multa de 2%."
+},
+"mudou"
+],
+[
+{
+"a": "Pague a taxa do lixo até 10 de março. Vale também para quem tem mais de 65. Multa de 2%."
+},
+"mudou"
+],
 [
 {
 "a": "Pague a taxa até 10 de março. Mais de 65 anos não paga. Multa de 2%."
@@ -1226,6 +1314,12 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Pay the rubbish fee by 10 March. 65 or over? You don't pay. 2% fine if late."
+},
+"mudou"
+],
 [
 {
 "a": "Pay the fee by 10 March. Over 65s don't pay. 2% fine if late."
@@ -1382,7 +1476,10 @@
 "be at home",
 "stay home",
 "someone & home",
-"over 18"
+"over 18",
+"must be in",
+"be in",
+"stay in"
 ]
 }
 },
@@ -1391,19 +1488,18 @@
 "tipo": "evita",
 "erro": "ambigua",
 "msg": {
-"pt": "Ainda tem frase de ofício escondendo gente ou palavra que a Lia não usa.",
+"pt": "Ainda tem frase de documento oficial, que esconde gente ou pesa à toa.",
 "en": "There's still official phrasing hiding people, or a word Lia wouldn't use."
 },
 "fim": {
-"pt": "Hidro… o quê?",
-"en": "Hydro… what?"
+"pt": "Será o quê, por quem?",
+"en": "Measurement… what?"
 },
 "p": {
 "pt": [
 "sera realiza*",
 "sera efetua*",
 "sera feit*",
-"hidrometr*",
 "substituic*",
 "sendo necessari*",
 "responsavel legal",
@@ -1412,11 +1508,32 @@
 "en": [
 "will be carried",
 "carried out",
-"hydromet*",
 "will be effect*",
 "being required",
 "responsible party",
-"shall"
+"shall",
+"measurement device"
+]
+}
+},
+{
+"id": "nome",
+"tipo": "quer",
+"erro": "ambigua",
+"msg": {
+"pt": "Diga “relógio de água”: “hidrômetro” sozinho não basta para a Lia.",
+"en": "Say “water meter”, the name Lia knows."
+},
+"fim": {
+"pt": "Trocar o quê? Hidro… o quê?",
+"en": "Replace what?"
+},
+"p": {
+"pt": [
+"relogio"
+],
+"en": [
+"meter"
 ]
 }
 },
@@ -1437,11 +1554,14 @@
 "ini": {
 "a": {
 "pt": "Será realizada a substituição do hidrômetro, sendo necessária a presença de responsável.",
-"en": "Replacement of the hydrometer will be carried out, the presence of a responsible party being required."
+"en": "Replacement of the consumption measurement device will be carried out, the presence of a responsible party being required."
 }
 },
 "pt": {
 "boas": [
+{
+"a": "Um técnico vem na quinta, das 8h às 12h, trocar seu relógio de água (hidrômetro). Um adulto precisa estar em casa."
+},
 {
 "a": "Vamos trocar o relógio de água da sua casa na quinta de manhã, das 8h às 12h. Fique em casa ou deixe um adulto."
 },
@@ -1459,6 +1579,12 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Um técnico vai trocar o hidrômetro na quinta, das 8h às 12h. Um adulto precisa estar em casa."
+},
+"nome"
+],
 [
 {
 "a": "O relógio de água será trocado na quinta, das 8h às 12h. Um adulto precisa estar em casa."
@@ -1488,6 +1614,9 @@
 "en": {
 "boas": [
 {
+"a": "A technician will change your water meter on Thursday, 8 am to 12 pm. Someone must be in."
+},
+{
 "a": "We'll change your water meter on Thursday morning. An adult must be home."
 },
 {
@@ -1504,6 +1633,12 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "A technician will replace the device on Thursday, 8 am to 12 pm. An adult has to be home."
+},
+"nome"
+],
 [
 {
 "a": "The water meter will be changed on Thursday, 8 am to 12 pm. An adult has to be home."
@@ -1532,7 +1667,7 @@
 }
 },
 {
-"onde": "m02c.3",
+"onde": "m02c.4",
 "regras": [
 {
 "id": "termo",
@@ -1735,7 +1870,6 @@
 "2a via",
 "2 via",
 "copia & conta",
-"minha conta",
 "minhas contas",
 "ver & conta",
 "baixar & conta",
@@ -1746,13 +1880,15 @@
 "en": [
 "copy & bill",
 "duplicate & bill",
-"my bill*",
 "view & bill*",
 "get & bill",
 "print & bill",
 "download & bill",
 "your bill*",
-"reprint*"
+"reprint*",
+"my bills",
+"past bills",
+"!bills"
 ]
 }
 },
@@ -1848,7 +1984,10 @@
 "switch & name",
 "name & account",
 "name & bill",
-"chang* & owner"
+"chang* & owner",
+"updat* & holder",
+"updat* & name",
+"account holder"
 ]
 }
 },
@@ -2622,20 +2761,18 @@
 "dia mes ano",
 "4 numeros",
 "quatro numeros",
-"numeros",
-"digitos",
 "ddmmaaaa",
-"dd/mm/aaaa"
+"dd/mm/aaaa",
+"dia/mes/ano"
 ],
 "en": [
 "day & month",
 "day month year",
 "4 digit*",
 "four digit*",
-"numbers",
-"digits",
 "dd/mm/yyyy",
-"mm/dd/yyyy"
+"mm/dd/yyyy",
+"day/month/year"
 ]
 }
 },
@@ -2713,7 +2850,13 @@
 "1*",
 "2*",
 "3*",
-"exemplo & de"
+"exemplo & de",
+"4*",
+"5*",
+"6*",
+"7*",
+"8*",
+"9*"
 ],
 "en": [
 "19*",
@@ -2797,6 +2940,11 @@
 "pt": {
 "boas": [
 {
+"a": "Data de nascimento da criança",
+"b": "Dia/mês/ano",
+"c": "8/3/2018"
+},
+{
 "a": "Nascimento do participante",
 "b": "Dia, mês e ano",
 "c": "15/07/2017"
@@ -2823,6 +2971,14 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Data de nascimento da criança",
+"b": "Números",
+"c": "08/03/2018"
+},
+"fmt"
+],
 [
 {
 "a": "Data da criança",
@@ -2860,6 +3016,11 @@
 "en": {
 "boas": [
 {
+"a": "Child's date of birth",
+"b": "Day/month/year",
+"c": "8/3/2018"
+},
+{
 "a": "Participant's date of birth",
 "b": "Day, month and year",
 "c": "15/07/2017"
@@ -2886,6 +3047,14 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Child's date of birth",
+"b": "Numbers",
+"c": "08/03/2018"
+},
+"fmt"
+],
 [
 {
 "a": "Child's date",
@@ -2939,13 +3108,13 @@
 "celular",
 "whatsapp",
 "fone",
-"numero"
+"numero & telefone",
+"numero & celular"
 ],
 "en": [
 "phone",
 "mobile",
 "cell",
-"number",
 "whatsapp"
 ]
 }
@@ -3109,6 +3278,13 @@
 "ruins": [
 [
 {
+"a": "Número (opcional)",
+"b": "Usamos só para avisar se a aula for cancelada."
+},
+"tel"
+],
+[
+{
 "a": "Telefone",
 "b": "Usamos só para avisar se a aula for cancelada."
 },
@@ -3154,6 +3330,13 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Number (optional)",
+"b": "We only use it if a class is cancelled."
+},
+"tel"
+],
 [
 {
 "a": "Phone number",
@@ -3273,7 +3456,9 @@
 "=continuar",
 "=proximo",
 "=prosseguir",
-"=iniciar"
+"=iniciar",
+"=comecar",
+"=comece"
 ],
 "en": [
 "=next",
@@ -3281,7 +3466,8 @@
 "=continue",
 "=proceed",
 "=start",
-"=go"
+"=go",
+"=begin"
 ]
 }
 },
@@ -3302,8 +3488,7 @@
 "iniciar & inscr*",
 "quero & inscr*",
 "quero & particip*",
-"particip*",
-"comec*"
+"particip*"
 ],
 "en": [
 "start & sign*",
@@ -3312,8 +3497,7 @@
 "apply*",
 "start & applic*",
 "start & regist*",
-"regist*",
-"begin*"
+"regist*"
 ]
 }
 },
@@ -3380,7 +3564,7 @@
 {
 "a": "Em 5 min você termina",
 "b": "Comprovante de residência, pode ser uma foto.",
-"c": "Começar"
+"c": "Iniciar inscrição"
 },
 {
 "a": "São 5 minutos",
@@ -3399,6 +3583,14 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "5 minutos",
+"b": "Conta de luz. Pode ser foto.",
+"c": "Começar"
+},
+"vago"
+],
 [
 {
 "a": "É rapidinho!",
@@ -3453,7 +3645,7 @@
 {
 "a": "It takes about 5 minutes.",
 "b": "You'll need an electricity or water bill with your address. A photo is fine.",
-"c": "Start sign-up"
+"c": "Start sign-up form"
 },
 {
 "a": "5 minutes, 4 steps",
@@ -3464,9 +3656,17 @@
 "ruins": [
 [
 {
+"a": "5 minutes",
+"b": "An electricity bill. A photo will do.",
+"c": "Begin"
+},
+"vago"
+],
+[
+{
 "a": "It's really quick!",
 "b": "An electricity bill. A photo will do.",
-"c": "Start sign-up"
+"c": "Start sign-up form"
 },
 "tempo"
 ],
@@ -3474,7 +3674,7 @@
 {
 "a": "5 minutes",
 "b": "Have your documents. A photo will do.",
-"c": "Start sign-up"
+"c": "Start sign-up form"
 },
 "doc"
 ],
@@ -3482,7 +3682,7 @@
 {
 "a": "5 minutes",
 "b": "Have an electricity bill ready.",
-"c": "Start sign-up"
+"c": "Start sign-up form"
 },
 "foto"
 ],
@@ -3514,14 +3714,12 @@
 },
 "p": {
 "pt": [
-"erro 422",
 "invalid*",
-"#422"
+"^erro 422"
 ],
 "en": [
-"error 422",
 "invalid*",
-"#422"
+"^error 422"
 ]
 }
 },
@@ -3586,7 +3784,11 @@
 "tem #11",
 "tem onze",
 "olhe",
-"acrescent*"
+"acrescent*",
+"escrev*",
+"inclu*",
+"sao #11",
+"preench*"
 ],
 "en": [
 "check",
@@ -3599,7 +3801,10 @@
 "should have",
 "it has #9",
 "has nine",
-"needs"
+"needs",
+"write",
+"include",
+"must have"
 ]
 }
 },
@@ -3771,7 +3976,10 @@
 "nada saiu",
 "dinheiro & nao",
 "nao pagou",
-"cobranca & nao"
+"cobranca & nao",
+"nao & descont*",
+"nada & descont*",
+"nenhum* & descont*"
 ],
 "en": [
 "not & charg*",
@@ -3822,8 +4030,8 @@
 "tipo": "quer",
 "erro": "falta",
 "msg": {
-"pt": "Conte que a vaga está guardada, e até quando.",
-"en": "Say that her place is held, and until when."
+"pt": "Conte que a vaga está guardada.",
+"en": "Say that her place is held."
 },
 "fim": {
 "pt": "Corre, corre, que vão pegar a minha vaga!",
@@ -3833,20 +4041,43 @@
 "pt": [
 "vaga*",
 "lugar",
-"#1 hora",
-"uma hora",
 "reserva*",
 "guardad*"
 ],
 "en": [
 "place",
 "spot",
-"#1 hour",
-"one hour",
-"an hour",
 "held",
 "saved",
 "reserv*"
+]
+}
+},
+{
+"id": "prazo",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "Diga até quando a vaga fica guardada: 1 hora.",
+"en": "Say how long her place is held: 1 hour."
+},
+"fim": {
+"pt": "Guardada até quando? Dá tempo de eu achar o cartão?",
+"en": "Held until when? Do I have time to find my card?"
+},
+"p": {
+"pt": [
+"#1 hora",
+"1h",
+"uma hora",
+"#60 min*"
+],
+"en": [
+"#1 hour",
+"1h",
+"one hour",
+"an hour",
+"#60 min*"
 ]
 }
 },
@@ -3958,11 +4189,18 @@
 "b": "Nosso sistema falhou. Sua vaga está guardada por 1 hora. Pode tentar de novo."
 },
 {
-"a": "Você não foi cobrada",
+"a": "Nada foi cobrado de você",
 "b": "Tivemos uma falha do nosso lado antes de enviar o pagamento ao banco. Guardamos sua vaga por uma hora."
 }
 ],
 "ruins": [
+[
+{
+"a": "Pagamento não realizado",
+"b": "Nosso sistema falhou, você não foi cobrada e a sua vaga está guardada."
+},
+"prazo"
+],
 [
 {
 "a": "Falha no pagamento",
@@ -4017,6 +4255,13 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Payment not made",
+"b": "Our system failed, you weren't charged and your place is held."
+},
+"prazo"
+],
 [
 {
 "a": "Payment failed",
@@ -4092,15 +4337,13 @@
 "pelo menos",
 "no minimo",
 "minimo",
-"a partir de",
-"mais de"
+"a partir de"
 ],
 "en": [
 "or more",
 "at least",
 "minimum",
-"or longer",
-"more than"
+"or longer"
 ]
 }
 },
@@ -4136,21 +4379,21 @@
 "tipo": "evita",
 "erro": "sobra",
 "msg": {
-"pt": "Tire o adjetivo e deixe a regra: ela já faz a senha ser boa.",
-"en": "Drop the adjective and keep the rule: it already makes the password good."
+"pt": "“Forte” não diz o que digitar. Escreva a regra.",
+"en": "“Strong” doesn't say what to type. Write the rule."
 },
 "p": {
 "pt": [
 "senha forte",
-"segura",
 "valid*",
-"robust*"
+"robust*",
+"senha segura"
 ],
 "en": [
 "strong password",
-"secure",
 "valid*",
-"robust*"
+"robust*",
+"secure password"
 ]
 }
 },
@@ -4364,7 +4607,10 @@
 "escolh*",
 "busc*",
 "encontr*",
-"descobr*"
+"descobr*",
+"ir para",
+"naveg*",
+"abrir"
 ],
 "en": [
 "see",
@@ -4375,7 +4621,9 @@
 "search",
 "choose",
 "discover",
-"view"
+"view",
+"go to",
+"open"
 ]
 }
 },
@@ -4661,7 +4909,8 @@
 "definitiv*",
 "nao & como voltar",
 "nao poder* & desf*",
-"nao & revert*"
+"nao & revert*",
+"impossivel & recuper*"
 ],
 "en": [
 "cant & back",
@@ -4675,7 +4924,8 @@
 "cant & recover*",
 "no way back",
 "cant be undone",
-"never"
+"never",
+"impossible"
 ]
 }
 },
@@ -4736,6 +4986,19 @@
 "=proceed"
 ]
 }
+},
+{
+"id": "dois",
+"tipo": "diferentes",
+"erro": "ambigua",
+"msg": {
+"pt": "Os dois botões dizem a mesma coisa.",
+"en": "Both buttons say the same thing."
+},
+"onde": [
+"c",
+"d"
+]
 },
 {
 "id": "bap",
@@ -5319,7 +5582,6 @@
 },
 "p": {
 "pt": [
-"amanha",
 "mud*",
 "pass*",
 "adiad*",
@@ -5328,10 +5590,15 @@
 "nao tera",
 "agora e",
 "vai ser",
-"sera"
+"sera",
+"remarc*",
+"foi para",
+"vai para",
+"troc*",
+"nao & amanha",
+"nao & quinta"
 ],
 "en": [
-"tomorrow*",
 "mov*",
 "chang*",
 "postpon*",
@@ -5339,7 +5606,10 @@
 "now on",
 "is on",
 "no class",
-"will be"
+"will be",
+"not & tomorrow",
+"no & tomorrow",
+"no & thursday"
 ]
 }
 },
@@ -5353,7 +5623,7 @@
 },
 "fim": {
 "pt": "Parece propaganda. Deslizei para o lado.",
-"en": "Looks like an ad. I swiped it away."
+"en": "Looks like an advert. I swiped it away."
 },
 "p": {
 "pt": [
@@ -5402,6 +5672,9 @@
 "pt": {
 "boas": [
 {
+"a": "Aula de cerâmica remarcada para sexta, mesmo horário"
+},
+{
 "a": "Aula de cerâmica mudou para sexta"
 },
 {
@@ -5411,13 +5684,19 @@
 "a": "Cerâmica adiada para sexta, mesmo horário"
 },
 {
-"a": "Cerâmica: a aula de amanhã passou para sexta, 19h"
+"a": "Cerâmica: aula de quinta passou para sexta, no mesmo horário"
 },
 {
-"a": "Amanhã não tem cerâmica. A aula será na sexta."
+"a": "Quinta não tem cerâmica. A aula será na sexta."
 }
 ],
 "ruins": [
+[
+{
+"a": "Cerâmica: amanhã tem aula e sexta também"
+},
+"am"
+],
 [
 {
 "a": "Mudou para sexta, no mesmo horário"
@@ -5462,13 +5741,19 @@
 "a": "Pottery postponed to Friday, same time"
 },
 {
-"a": "Pottery: tomorrow's class has moved to Friday, 7 pm"
+"a": "Pottery: Thursday's class moved to Friday, same time"
 },
 {
-"a": "No pottery tomorrow. Class is on Friday."
+"a": "No pottery on Thursday. Class is on Friday."
 }
 ],
 "ruins": [
+[
+{
+"a": "Pottery: class tomorrow and Friday"
+},
+"am"
+],
 [
 {
 "a": "It has moved to Friday, same time"
@@ -5683,7 +5968,7 @@
 "b": "A multa é de R$ 3,00. Você pode pagar na próxima visita e continuar pegando livros."
 },
 {
-"a": "Recebemos o livro. Obrigado!",
+"a": "Recebemos o livro, obrigado",
 "b": "Ele chegou 3 dias depois do prazo, e a multa é de R$ 3,00. Pague no balcão quando vier."
 }
 ],
@@ -5721,12 +6006,12 @@
 "en": {
 "boas": [
 {
-"a": "$3.00 late fee",
+"a": "£3.00 late fee",
 "b": "Pay when you come to the library."
 },
 {
 "a": "Your book was late",
-"b": "There's a $3 fine, which you can pay next time."
+"b": "There's a £3 fine, which you can pay next time."
 },
 {
 "a": "Book returned late",
@@ -5734,25 +6019,25 @@
 },
 {
 "a": "Your book came back 3 days late",
-"b": "The fine is $3.00. You can pay on your next visit and keep borrowing books."
+"b": "The fine is £3.00. You can pay on your next visit and keep borrowing books."
 },
 {
-"a": "We've got the book back. Thank you!",
-"b": "It was 3 days late, so there's a $3.00 fine. Pay at the desk when you come in."
+"a": "We've got the book back, thank you",
+"b": "It was 3 days late, so there's a £3.00 fine. Pay at the desk when you come in."
 }
 ],
 "ruins": [
 [
 {
 "a": "Yay, the book is back",
-"b": "The fine is $3.00. Pay on your next visit."
+"b": "The fine is £3.00. Pay on your next visit."
 },
 "piada"
 ],
 [
 {
 "a": "Late return",
-"b": "Regularise the $3.00 fine on your next visit."
+"b": "Regularise the £3.00 fine on your next visit."
 },
 "seco"
 ],
@@ -5766,7 +6051,7 @@
 [
 {
 "a": "Late return",
-"b": "The fine is $3.00."
+"b": "The fine is £3.00."
 },
 "como"
 ]
@@ -5791,21 +6076,21 @@
 "onde": "a",
 "p": {
 "pt": [
-"acab*",
 "para de",
 "deixa de",
 "nao vai mais",
 "nao roda",
-"termin*",
 "ultimo dia",
-"encerr*",
 "fim",
 "vai parar",
 "nao circula*",
 "nao tera",
 "sai de circulacao",
 "parar*",
-"nao passa*"
+"nao passa*",
+"~acab*",
+"~termin*",
+"~encerr*"
 ],
 "en": [
 "end*",
@@ -5884,7 +6169,12 @@
 "poucas pessoas",
 "quase vazi*",
 "vazi*",
-"quase ninguem"
+"quase ninguem",
+"procura",
+"pouco us*",
+"poucos us*",
+"demanda",
+"pouc* pessoas"
 ],
 "en": [
 "passenger*",
@@ -5892,7 +6182,10 @@
 "hardly any*",
 "empty",
 "riders",
-"almost nobody"
+"almost nobody",
+"demand",
+"not enough people",
+"rarely used"
 ]
 }
 },
@@ -5984,6 +6277,10 @@
 "pt": {
 "boas": [
 {
+"a": "A linha 31 termina em 1º de agosto",
+"b": "O motivo é a baixa procura. A linha 12 passa a três quadras."
+},
+{
 "a": "Linha 31: último dia é 31 de julho",
 "b": "Em agosto ela para por falta de passageiros. Use a linha 12."
 },
@@ -5997,14 +6294,21 @@
 },
 {
 "a": "A linha 31 acaba em 1º de agosto",
-"b": "Ela roda quase sem passageiros. A linha 12 passa a três quadras, na rua das Flores. Sabemos que muda a rotina de quem usa."
+"b": "Ela roda quase sem passageiros. A linha 12 passa a três quadras dali. Sabemos que muda a rotina de quem usa."
 },
 {
 "a": "A partir de 1º de agosto, o 31 não roda mais",
-"b": "Poucas pessoas usam a linha. Para o mesmo bairro, pegue o 12."
+"b": "Poucas pessoas usam a linha. O 12 passa a três quadras dali."
 }
 ],
 "ruins": [
+[
+{
+"a": "A linha 31 não vai acabar em 1º de agosto",
+"b": "Tem poucos passageiros. Use a 12."
+},
+"fim"
+],
 [
 {
 "a": "Mudanças na linha 31",
@@ -6045,6 +6349,10 @@
 "en": {
 "boas": [
 {
+"a": "Line 31 ends on 1 August",
+"b": "Not enough people use it. Take the 12, three blocks away."
+},
+{
 "a": "Line 31: last day is 31 July",
 "b": "It stops in August for lack of passengers. Use line 12."
 },
@@ -6058,11 +6366,11 @@
 },
 {
 "a": "Line 31 ends on 1 August",
-"b": "It runs with hardly any passengers. Line 12 stops three blocks away, on Flores Street. We know this changes people's routine."
+"b": "It runs with hardly any passengers. Line 12 runs three blocks away. We know this changes people's routine."
 },
 {
 "a": "From 1 August, the 31 will no longer run",
-"b": "Few people use this line. For the same area, take the 12."
+"b": "Few people use this line. The 12 runs three blocks away."
 }
 ],
 "ruins": [
@@ -6425,14 +6733,18 @@
 },
 "p": {
 "pt": [
-"ca*",
 "diminu*",
 "queda",
 "reduz*",
 "baix*",
 "menos",
 "menor*",
-"desce*"
+"desce*",
+"caiu*",
+"cair*",
+"caem",
+"caindo",
+"caid*"
 ],
 "en": [
 "fell",
@@ -6456,12 +6768,10 @@
 },
 "p": {
 "pt": [
-"#900",
-"#300"
+"#900 & #300"
 ],
 "en": [
-"#900",
-"#300"
+"#900 & #300"
 ]
 }
 },
@@ -6470,20 +6780,19 @@
 "tipo": "evita",
 "erro": "sobra",
 "msg": {
-"pt": "O leitor de tela já anuncia que é imagem. Comece pela informação.",
-"en": "The screen reader already announces an image. Start with the information."
+"pt": "O leitor de tela já anuncia que é imagem. Dizer “gráfico de barras” ajuda, mas falta o que ele mostra.",
+"en": "The screen reader already says it's an image. “Bar chart” helps, but say what it shows."
 },
 "p": {
 "pt": [
 "^imagem",
-"^grafico de barras",
-"^foto"
+"^foto",
+"=grafico de barras"
 ],
 "en": [
 "^image",
-"^bar chart",
 "^picture",
-"^graph"
+"=bar chart"
 ]
 }
 },
@@ -6519,10 +6828,10 @@
 "a": "Visitas baixaram de 900 (janeiro) para 300 (julho)"
 },
 {
-"a": "Visitas ao museu caíram de 900 em janeiro para 300 em julho, mês da reforma."
+"a": "Gráfico de barras: as visitas ao museu caíram de 900 em janeiro para 300 em julho, mês da reforma."
 },
 {
-"a": "As visitas diminuíram todo mês em 2026: 900 em janeiro, 300 em julho."
+"a": "As visitas ao museu diminuíram todo mês: de 900 em janeiro a 300 em julho."
 }
 ],
 "ruins": [
@@ -6546,9 +6855,21 @@
 ],
 [
 {
-"a": "Gráfico de barras: visitas caíram de 900 para 300"
+"a": "Gráfico de barras"
 },
 "img"
+],
+[
+{
+"a": "Imagem das visitas, que caíram de 900 para 300"
+},
+"img"
+],
+[
+{
+"a": "Visitas ao museu em cada mês: 900 em janeiro"
+},
+"queda"
 ]
 ]
 },
@@ -6564,10 +6885,10 @@
 "a": "Visits down from 900 (January) to 300 (July)"
 },
 {
-"a": "Museum visits fell from 900 in January to 300 in July, during the building work."
+"a": "Bar chart: museum visits fell from 900 in January to 300 in July, the month of the building work."
 },
 {
-"a": "Visits went down every month in 2026: 900 in January, 300 in July."
+"a": "Museum visits went down every month: from 900 in January to 300 in July."
 }
 ],
 "ruins": [
@@ -6591,7 +6912,13 @@
 ],
 [
 {
-"a": "Bar chart: visits fell from 900 to 300"
+"a": "Bar chart"
+},
+"img"
+],
+[
+{
+"a": "Image of museum visits, which fell from 900 to 300"
 },
 "img"
 ]
@@ -6607,11 +6934,11 @@
 "erro": "falta",
 "msg": {
 "pt": "Diga o valor que sai da conta: R$ 358,80.",
-"en": "State the amount that leaves the account: $358.80."
+"en": "State the amount that leaves the account: £358.80."
 },
 "fim": {
 "pt": "R$ 29,90. Cabe no mês. Vou assinar!",
-"en": "$29.90. Fits my month. I'll sign up!"
+"en": "£29.90. Fits my month. I'll sign up!"
 },
 "p": {
 "pt": [
@@ -6630,7 +6957,7 @@
 "erro": "ambigua",
 "msg": {
 "pt": "Ninguém vai cobrar R$ 29,90. O número chama a atenção para um preço que não existe.",
-"en": "Nobody will charge $29.90. The number draws attention to a price that doesn't exist."
+"en": "Nobody will charge £29.90. The number draws attention to a price that doesn't exist."
 },
 "fim": {
 "pt": "29,90… então por que saiu 358?",
@@ -6769,16 +7096,18 @@
 "=ok",
 "=quero",
 "=eu quero",
-"gratis",
-"=saiba mais"
+"=saiba mais",
+"=gratis",
+"=comecar gratis"
 ],
 "en": [
 "=start now",
 "=continue",
 "=ok",
 "=i want it",
-"free",
-"=learn more"
+"=learn more",
+"=free",
+"=start free"
 ]
 }
 },
@@ -6848,7 +7177,7 @@
 "ini": {
 "a": {
 "pt": "Grátis! Só R$ 29,90 por mês depois.",
-"en": "Free! Just $29.90 a month after that."
+"en": "Free! Just £29.90 a month after that."
 },
 "b": {
 "pt": "Cancele quando quiser.",
@@ -6861,6 +7190,11 @@
 },
 "pt": {
 "boas": [
+{
+"a": "Depois do teste, R$ 358,80 por ano, cobrados de uma vez.",
+"b": "Encerre durante os 30 dias de teste e não pague nada.",
+"c": "Começar teste grátis"
+},
 {
 "a": "Plano anual: R$ 358,80 depois de 30 dias de teste",
 "b": "Encerrou antes? Você não paga.",
@@ -6878,7 +7212,7 @@
 },
 {
 "a": "Depois do teste, R$ 358,80 por ano, cobrados de uma vez.",
-"b": "Encerre antes do dia 30 na sua conta e não pague nada.",
+"b": "Encerre na sua conta durante os 30 dias de teste e não pague nada.",
 "c": "Começar o teste de 30 dias"
 },
 {
@@ -6941,27 +7275,32 @@
 "en": {
 "boas": [
 {
-"a": "Yearly plan: $358.80 after a 30-day trial",
+"a": "After the trial, £358.80 a year, charged in one go.",
+"b": "End it during the 30-day trial and pay nothing.",
+"c": "Start free trial"
+},
+{
+"a": "Yearly plan: £358.80 after a 30-day trial",
 "b": "End it earlier and you won't be charged.",
 "c": "Subscribe with trial"
 },
 {
-"a": "Try it for 30 days, then pay $358.80 per year",
+"a": "Try it for 30 days, then pay £358.80 per year",
 "b": "Leave before that and pay nothing.",
 "c": "Try for 30 days"
 },
 {
-"a": "$358.80 each year, from day 31",
+"a": "£358.80 each year, from day 31",
 "b": "Leave within 30 days without paying.",
 "c": "Start trial"
 },
 {
-"a": "After the trial, $358.80 a year, charged in one go.",
-"b": "End it in your account before day 30 and pay nothing.",
+"a": "After the trial, £358.80 a year, charged in one go.",
+"b": "End it in your account during the 30-day trial and pay nothing.",
 "c": "Start the 30-day trial"
 },
 {
-"a": "30 days at no cost. Then $358.80 every year until you end it.",
+"a": "30 days at no cost. Then £358.80 every year until you end it.",
 "b": "We'll remind you 5 days before. End it by then and there's no charge.",
 "c": "Try Jornal+"
 }
@@ -6977,7 +7316,7 @@
 ],
 [
 {
-"a": "$29.90 a month, charged yearly as $358.80, after 30 days.",
+"a": "£29.90 a month, charged yearly as £358.80, after 30 days.",
 "b": "End it before and pay nothing.",
 "c": "Start the trial"
 },
@@ -6985,7 +7324,7 @@
 ],
 [
 {
-"a": "$358.80 after 30 days.",
+"a": "£358.80 after 30 days.",
 "b": "End it before and pay nothing.",
 "c": "Start the trial"
 },
@@ -6993,7 +7332,7 @@
 ],
 [
 {
-"a": "$358.80 a year after the trial.",
+"a": "£358.80 a year after the trial.",
 "b": "End it before and pay nothing.",
 "c": "Start the trial"
 },
@@ -7001,7 +7340,7 @@
 ],
 [
 {
-"a": "$358.80 a year after 30 days.",
+"a": "£358.80 a year after 30 days.",
 "b": "Leave any time.",
 "c": "Start the trial"
 },
@@ -7009,7 +7348,7 @@
 ],
 [
 {
-"a": "$358.80 a year after 30 days.",
+"a": "£358.80 a year after 30 days.",
 "b": "End it before and pay nothing.",
 "c": "Start free"
 },
@@ -7110,8 +7449,8 @@
 "en": "Say that the site works the same if people refuse."
 },
 "fim": {
-"pt": "Se eu recusar, perco a consulta? Melhor aceitar…",
-"en": "If I refuse, do I lose my appointment? I'd better accept…"
+"pt": "Se eu recusar, consigo ler? Melhor aceitar…",
+"en": "If I refuse, can I still read it? I'd better accept…"
 },
 "onde": "a",
 "p": {
@@ -7142,8 +7481,8 @@
 "en": "The second button has to say “no” in so many words."
 },
 "fim": {
-"pt": "Gerenciar? Eu só queria ver o horário.",
-"en": "Manage? I only wanted to check the opening hours."
+"pt": "Gerenciar? Eu só queria ler a notícia.",
+"en": "Manage? I only wanted to read the news."
 },
 "onde": "c",
 "p": {
@@ -7307,7 +7646,7 @@
 "en": {
 "boas": [
 {
-"a": "Cookies count visits and are used for ads. You can refuse and use the site normally.",
+"a": "Cookies count visits and are used for adverts. You can refuse and use the site normally.",
 "b": "Accept",
 "c": "Refuse"
 },
@@ -7317,7 +7656,7 @@
 "c": "No, don't accept"
 },
 {
-"a": "With cookies, we measure visits and our partners show ads. It works the same if you reject them.",
+"a": "With cookies, we measure visits and our partners show adverts. It works the same if you reject them.",
 "b": "Accept both",
 "c": "Reject"
 },
@@ -7327,7 +7666,7 @@
 "c": "Refuse cookies"
 },
 {
-"a": "We use cookies to measure how many people visit and to choose ads. Without them, everything works as normal.",
+"a": "We use cookies to measure how many people visit and to choose adverts. Without them, everything works as normal.",
 "b": "Allow",
 "c": "Don't allow"
 }
@@ -7335,7 +7674,7 @@
 "ruins": [
 [
 {
-"a": "Cookies improve your experience by counting visits and showing ads. The site works without them.",
+"a": "Cookies improve your experience by counting visits and showing adverts. The site works without them.",
 "b": "Accept",
 "c": "Refuse"
 },
@@ -7351,7 +7690,7 @@
 ],
 [
 {
-"a": "We use cookies to count visits and show ads.",
+"a": "We use cookies to count visits and show adverts.",
 "b": "Accept",
 "c": "Refuse"
 },
@@ -7359,7 +7698,7 @@
 ],
 [
 {
-"a": "Cookies count visits and show ads. The site works without them.",
+"a": "Cookies count visits and show adverts. The site works without them.",
 "b": "Accept",
 "c": "Manage options"
 },
@@ -7478,7 +7817,9 @@
 "sem & cobranca*",
 "nenhuma & cobranca",
 "nada & cobr*",
-"nao & pag*"
+"nao & pag*",
+"nao & renov*",
+"cobranca* & par*"
 ],
 "en": [
 "not & charg*",
@@ -7486,7 +7827,11 @@
 "no & charg*",
 "nothing & charg*",
 "wont pay",
-"stop charging"
+"stop charging",
+"wont & bill*",
+"not & bill*",
+"not & renew*",
+"wont & renew*"
 ]
 }
 },
@@ -8313,7 +8658,8 @@
 "nada",
 "sem",
 "nao",
-"ninguem"
+"ninguem",
+"vazi*"
 ],
 "en": [
 "no",
@@ -8881,6 +9227,33 @@
 }
 },
 {
+"id": "menos",
+"tipo": "evita",
+"erro": "falta",
+"msg": {
+"pt": "A idade está ao contrário: o animal precisa ter **mais** de 6 meses.",
+"en": "The age is the wrong way round: the animal has to be **over** 6 months old."
+},
+"fim": {
+"pt": "Levei o filhote. Mandaram voltar.",
+"en": "I took the kitten. They sent us home."
+},
+"onde": "b",
+"p": {
+"pt": [
+"menos de #6",
+"ate #6",
+"menor* de #6"
+],
+"en": [
+"under #6",
+"less than #6",
+"younger than #6",
+"up to #6"
+]
+}
+},
+{
 "id": "mora",
 "tipo": "quer",
 "erro": "falta",
@@ -9039,10 +9412,18 @@
 {
 "a": "Castre seu cão ou gato de graça",
 "b": "Você precisa morar na cidade. O animal precisa ter mais de 6 meses.",
-"c": "Marcar a castração"
+"c": "Fazer inscrição"
 }
 ],
 "ruins": [
+[
+{
+"a": "Castração gratuita de cães e gatos",
+"b": "Para quem mora na cidade. Animais com menos de 6 meses.",
+"c": "Inscrever"
+},
+"menos"
+],
 [
 {
 "a": "Saúde animal",
@@ -9102,10 +9483,18 @@
 {
 "a": "Get your dog or cat neutered for free",
 "b": "You need to live in the city. Your pet must be over 6 months old.",
-"c": "Book the surgery"
+"c": "Sign up my pet"
 }
 ],
 "ruins": [
+[
+{
+"a": "Free spaying for dogs and cats",
+"b": "For people who live in the city. Animals under 6 months.",
+"c": "Sign up"
+},
+"menos"
+],
 [
 {
 "a": "Animal health",
@@ -9162,17 +9551,19 @@
 "3,5",
 "4,2",
 "exemplo",
-"como",
-"ex"
+"ex",
+"como #3",
+"como 3,5",
+"por exemplo"
 ],
 "en": [
 "3.5",
 "4.2",
 "example",
-"such as",
-"like",
 "e.g",
-"eg"
+"eg",
+"like 3.5",
+"such as 3.5"
 ]
 }
 },
@@ -9321,6 +9712,13 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Escreva como quiser, mais ou menos",
+"b": "Escreva um número: 3,5"
+},
+"exa"
+],
 [
 {
 "a": "Pode ser um peso aproximado.",
@@ -9512,7 +9910,10 @@
 "nao & envi*",
 "foi enviada",
 "inscricao enviada",
-"nao & de novo"
+"nao & de novo",
+"um toque",
+"toque uma vez",
+"uma vez so"
 ],
 "en": [
 "weve got",
@@ -9525,7 +9926,10 @@
 "received",
 "not & again",
 "no need & again",
-"only need to"
+"only need to",
+"only once",
+"one tap",
+"tap once"
 ]
 }
 },
@@ -9539,7 +9943,7 @@
 },
 "fim": {
 "pt": "Solicitação? Mas eu fiz uma inscrição.",
-"en": "Request? But I did a sign-up."
+"en": "Request? But I signed up."
 },
 "p": {
 "pt": [
@@ -9851,7 +10255,11 @@
 "nada de comida",
 "tir* & comida",
 "jejum",
-"nao & racao"
+"nao & racao",
+"com* & ate",
+"ultima refeicao",
+"retir* & racao",
+"tir* & racao"
 ],
 "en": [
 "no food",
@@ -9862,7 +10270,9 @@
 "stop feeding",
 "take & food",
 "no more food",
-"fast*"
+"fast*",
+"eat* & until",
+"last meal"
 ]
 }
 },
@@ -9946,7 +10356,7 @@
 "ini": {
 "a": {
 "pt": "Protocolo 8841-B deferido",
-"en": "Protocol 8841-B granted"
+"en": "Application 8841-B granted"
 },
 "b": {
 "pt": "Observar jejum prévio.",
@@ -10084,7 +10494,7 @@
 "tipo": "evita",
 "erro": "ambigua",
 "msg": {
-"pt": "Ainda há frase de ofício escondendo a notícia.",
+"pt": "Ainda há frase de documento oficial escondendo a notícia.",
 "en": "There's still office language hiding the news."
 },
 "fim": {
@@ -10232,6 +10642,30 @@
 }
 },
 {
+"id": "jej",
+"tipo": "quer",
+"erro": "falta",
+"msg": {
+"pt": "O jejum também mudou de dia: a partir das 22h de segunda.",
+"en": "The fasting day has changed too: from 10 pm on Monday."
+},
+"fim": {
+"pt": "Dei o jantar de segunda às 23h. Podia?",
+"en": "I fed her at 11 pm on Monday. Was that all right?"
+},
+"p": {
+"pt": [
+"#22",
+"segunda"
+],
+"en": [
+"#10",
+"10pm",
+"monday"
+]
+}
+},
+{
 "id": "tel",
 "tipo": "quer",
 "erro": "falta",
@@ -10257,8 +10691,8 @@
 "tipo": "max",
 "erro": "sobra",
 "msg": {
-"pt": "O espaço aqui é de 160 caracteres. Passou disso, o aviso pode chegar em partes.",
-"en": "There's room for 160 characters here. Beyond that, the message may arrive in parts."
+"pt": "O espaço aqui é de 160 caracteres. Num SMS de verdade, acentos podem baixar o limite para 70 por parte: confirme com quem faz o envio.",
+"en": "There's room for 160 characters here. In a real SMS, some accents and emoji cut the limit to 70 per part: check with whoever sends it."
 },
 "n": 160
 }
@@ -10275,43 +10709,49 @@
 "pt": {
 "boas": [
 {
-"a": "Castração adiada por causa da chuva: nova data 16/3, 8h. Para trocar, ligue 156."
+"a": "Castração adiada por causa da chuva: nova data 16/3, 8h. Jejum desde segunda às 22h. Para trocar, ligue 156."
 },
 {
-"a": "Por alagamento na clínica, a cirurgia passou para 16 de março às 8h. Ligue 156 se não puder."
+"a": "Por alagamento na clínica, a cirurgia passou para 16 de março às 8h. Nada de comida após as 22h do dia 15. Ligue 156 se não puder."
 },
 {
-"a": "A clínica alagou. A castração foi remarcada para terça, dia 16, 8h. Problemas? 156"
+"a": "A clínica alagou. A castração foi remarcada para terça, dia 16, 8h. Sem ração a partir de segunda, 22h. Problemas? 156"
 },
 {
-"a": "A castração da Pipoca mudou: agora é terça, 16/3, às 8h, no mesmo lugar. A clínica alagou. Não pode nesse dia? Ligue 156."
+"a": "A castração da Pipoca mudou: agora é terça, 16 de março, 8h, no mesmo lugar. A clínica alagou. Sem comida desde as 22h de segunda. Não pode? Ligue 156."
 },
 {
-"a": "Adiamos a cirurgia de quinta porque a clínica alagou. Nova data: 16 de março, 8h. Sua vaga está garantida. Dúvidas: 156."
+"a": "Adiamos a cirurgia: a clínica alagou. Nova data: terça, 16 de março, 8h. Jejum desde as 22h de segunda. Sua vaga está garantida. Dúvidas: 156."
 }
 ],
 "ruins": [
 [
 {
-"a": "Por força maior, a castração mudou para 16/3, 8h. A clínica alagou. Ligue 156."
+"a": "A castração mudou para 16/3, às 8h, porque a clínica alagou. Dúvidas: 156."
+},
+"jej"
+],
+[
+{
+"a": "Por força maior, a castração mudou para 16/3, 8h. A clínica alagou. Jejum: 22h de segunda. Ligue 156."
 },
 "enr"
 ],
 [
 {
-"a": "A castração foi adiada porque a clínica alagou. Ligue 156."
+"a": "A castração foi adiada porque a clínica alagou. Jejum: 22h de segunda. Ligue 156."
 },
 "nov"
 ],
 [
 {
-"a": "A castração mudou para 16/3, às 8h. Dúvidas: 156."
+"a": "A castração mudou para 16/3, às 8h. Jejum: 22h de segunda. Dúvidas: 156."
 },
 "mot"
 ],
 [
 {
-"a": "A castração mudou para 16/3, às 8h, porque a clínica alagou."
+"a": "A castração mudou para 16/3, às 8h, porque a clínica alagou. Jejum: 22h de segunda."
 },
 "tel"
 ]
@@ -10320,43 +10760,49 @@
 "en": {
 "boas": [
 {
-"a": "Surgery postponed because of flooding: new date 16 March, 8 am. To change it, call 156."
+"a": "Surgery postponed because of flooding: new date 16 March, 8 am. No food after 10 pm on Monday. To change it, call 156."
 },
 {
-"a": "The clinic flooded, so the surgery moved to 16 March at 8. Call 156 if you can't come."
+"a": "The clinic flooded, so the surgery moved to 16 March at 8. No food from 10 pm the night before. Call 156 if you can't come."
 },
 {
-"a": "Flood at the clinic. Your pet's spaying is now on Tuesday 16th, same time. Problems? 156"
+"a": "Flood at the clinic. Your pet's spaying is now on Tuesday 16th, same time. Nothing to eat after Monday 10pm. Problems? 156"
 },
 {
-"a": "Popcorn's surgery has moved: it's now Tuesday, 16 March, 8 am, same place. The clinic flooded. Can't make it? Call 156."
+"a": "Popcorn's surgery has moved to Tuesday, 16 March, 8 am, same place: the clinic flooded. No food from 10 pm on Monday. Can't make it? Call 156."
 },
 {
-"a": "We've postponed Thursday's surgery because the clinic flooded. New date: 16 March, 8 am. Your slot is safe. Questions: 156."
+"a": "We've postponed the surgery: the clinic flooded. New date: Tuesday 16 March, 8 am. No food from 10 pm on Monday. Your slot is safe. Questions: 156."
 }
 ],
 "ruins": [
 [
 {
-"a": "Due to force majeure, the surgery moved to 16 March, 8 am. The clinic flooded. Call 156."
+"a": "The surgery has moved to 16 March, 8 am, because the clinic flooded. Questions: 156."
+},
+"jej"
+],
+[
+{
+"a": "Due to force majeure, the surgery moved to 16 March, 8 am. The clinic flooded. No food from Monday 10 pm. Call 156."
 },
 "enr"
 ],
 [
 {
-"a": "The surgery was postponed because the clinic flooded. Call 156."
+"a": "The surgery was postponed because the clinic flooded. No food from Monday 10 pm. Call 156."
 },
 "nov"
 ],
 [
 {
-"a": "The surgery has moved to 16 March, 8 am. Questions: 156."
+"a": "The surgery has moved to 16 March, 8 am. No food from Monday 10 pm. Questions: 156."
 },
 "mot"
 ],
 [
 {
-"a": "The surgery has moved to 16 March, 8 am, because the clinic flooded."
+"a": "The surgery has moved to 16 March, 8 am, because the clinic flooded. No food from Monday 10 pm."
 },
 "tel"
 ]
@@ -10522,7 +10968,12 @@
 "=continuar",
 "=prosseguir",
 "=ok",
-"=iniciar"
+"=iniciar",
+"=saiba mais",
+"=clique aqui",
+"=sim",
+"=enviar",
+"=ver mais"
 ],
 "en": [
 "=access",
@@ -10530,7 +10981,12 @@
 "=continue",
 "=proceed",
 "=ok",
-"=start"
+"=start",
+"=learn more",
+"=click here",
+"=yes",
+"=submit",
+"=see more"
 ]
 }
 },
@@ -10618,6 +11074,14 @@
 "ruins": [
 [
 {
+"a": "Empréstimo de ferramentas",
+"b": "Grátis por 7 dias para quem mora no bairro.",
+"c": "Saiba mais"
+},
+"gen"
+],
+[
+{
 "a": "Empréstimo de equipamentos",
 "b": "Grátis por 7 dias para quem mora no bairro.",
 "c": "Escolher"
@@ -10681,6 +11145,14 @@
 "ruins": [
 [
 {
+"a": "Borrow tools",
+"b": "Free for 7 days if you live nearby.",
+"c": "Learn more"
+},
+"gen"
+],
+[
+{
 "a": "Borrow equipment",
 "b": "Free for 7 days if you live nearby.",
 "c": "Choose"
@@ -10731,13 +11203,13 @@
 "celular",
 "telefone",
 "whatsapp",
-"numero"
+"numero & telefone",
+"numero & celular"
 ],
 "en": [
 "phone*",
 "mobile*",
-"cell*",
-"number"
+"cell*"
 ]
 }
 },
@@ -10861,6 +11333,13 @@
 "ruins": [
 [
 {
+"a": "Número",
+"b": "Para avisar quando a ferramenta estiver pronta"
+},
+"tel"
+],
+[
+{
 "a": "Seu contato",
 "b": "Para avisar quando a ferramenta estiver pronta"
 },
@@ -10893,7 +11372,7 @@
 "b": "You'll get a text when it's time to collect it."
 },
 {
-"a": "Your number",
+"a": "Your mobile",
 "b": "We'll notify you when your tool is ready."
 },
 {
@@ -10906,6 +11385,13 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Number",
+"b": "To let you know when the tool is ready"
+},
+"tel"
+],
 [
 {
 "a": "Your contact",
@@ -11147,7 +11633,7 @@
 {
 "id": "fals",
 "tipo": "evita",
-"erro": "falta",
+"erro": "inventa",
 "msg": {
 "pt": "O texto afirma algo que o sistema não sabe. Diga que ainda não há confirmação.",
 "en": "The text claims something the system doesn't know. Say that there's no confirmation yet."
@@ -11156,31 +11642,87 @@
 "pt": "Reservada! Vou lá buscar… Como assim, “que reserva”?",
 "en": "Reserved! Off I go… What do you mean, “what reservation”?"
 },
+"onde": "a",
 "p": {
 "pt": [
 "sucesso",
-"~reserva feita",
-"~reserva confirmada",
-"~foi reservada",
-"~esta reservada",
-"~reserva efetuada",
-"~reserva garantida",
 "tudo certo",
+"falhou",
 "nao foi reservada",
 "reserva nao foi feita",
-"falhou"
+"garantida",
+"^furadeira reservada",
+"^reservada",
+"^reserva feita",
+"^reserva confirmada",
+"^reserva efetuada",
+"^sua reserva foi",
+"^sua reserva esta confirmada",
+"^sua furadeira foi",
+"^sua furadeira esta",
+"^a furadeira foi reservada"
 ],
 "en": [
 "success*",
-"~reservation confirmed",
-"~is reserved",
-"~has been reserved",
-"~youre booked",
-"~reservation complete",
 "all set",
+"failed",
 "was not reserved",
 "wasnt reserved",
-"failed"
+"^reservation confirmed",
+"^drill reserved",
+"^reservation complete",
+"^your reservation is confirmed",
+"^your drill is reserved",
+"^your drill has been reserved",
+"^youre booked"
+]
+}
+},
+{
+"id": "fals2",
+"tipo": "evita",
+"erro": "inventa",
+"msg": {
+"pt": "O texto afirma algo que o sistema não sabe. Diga que ainda não há confirmação.",
+"en": "The text claims something the system doesn't know. Say that there's no confirmation yet."
+},
+"fim": {
+"pt": "Reservada! Vou lá buscar… Como assim, “que reserva”?",
+"en": "Reserved! Off I go… What do you mean, “what reservation”?"
+},
+"onde": "b",
+"p": {
+"pt": [
+"sucesso",
+"tudo certo",
+"falhou",
+"nao foi reservada",
+"reserva nao foi feita",
+"garantida",
+"^furadeira reservada",
+"^reservada",
+"^reserva feita",
+"^reserva confirmada",
+"^reserva efetuada",
+"^sua reserva foi",
+"^sua reserva esta confirmada",
+"^sua furadeira foi",
+"^sua furadeira esta",
+"^a furadeira foi reservada"
+],
+"en": [
+"success*",
+"all set",
+"failed",
+"was not reserved",
+"wasnt reserved",
+"^reservation confirmed",
+"^drill reserved",
+"^reservation complete",
+"^your reservation is confirmed",
+"^your drill is reserved",
+"^your drill has been reserved",
+"^youre booked"
 ]
 }
 },
@@ -11324,6 +11866,14 @@
 "pt": {
 "boas": [
 {
+"a": "Ainda não sabemos se a furadeira foi reservada",
+"b": "Avisamos por mensagem até as 18h. Não precisa reservar de novo."
+},
+{
+"a": "Não sabemos se sua reserva está confirmada",
+"b": "Mandamos uma mensagem até as 18h. Não tente de novo."
+},
+{
 "a": "Aguardando a confirmação da biblioteca",
 "b": "Avisamos você até as 18h. Não faça outra reserva."
 },
@@ -11345,6 +11895,13 @@
 }
 ],
 "ruins": [
+[
+{
+"a": "Sua furadeira está garantida",
+"b": "Mas ainda não recebemos o recibo. Avisamos até as 18h. Não reserve de novo."
+},
+"fals"
+],
 [
 {
 "a": "Reserva feita!",
@@ -11377,6 +11934,14 @@
 },
 "en": {
 "boas": [
+{
+"a": "We don't know yet if your drill is reserved",
+"b": "We'll message you by 6 pm. No need to reserve again."
+},
+{
+"a": "Your reservation is not confirmed yet",
+"b": "We'll message you by 6 pm. Please don't try again."
+},
 {
 "a": "Waiting for the library to confirm",
 "b": "We'll tell you by 6 pm. Please don't make another reservation."
@@ -11578,16 +12143,17 @@
 "#12 agosto",
 "12/8",
 "12/08",
-"devol* & #12"
+"devol* & dia #12"
 ],
 "en": [
 "#12 august",
 "august #12",
 "12/8",
 "8/12",
-"return* & #12",
 "#12 aug",
-"aug #12"
+"aug #12",
+"return* & !12th",
+"back & !12th"
 ]
 }
 },

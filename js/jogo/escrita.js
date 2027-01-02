@@ -12,7 +12,7 @@ import { medir } from './regua.js';
 
 let serie = 0;
 const novoId = p => `${p}-e${++serie}`;
-const ERROS = { falta: ['Falta informação', 'Something is missing'], sobra: ['Sobra texto', 'Too much text'], ambigua: ['Ação ambígua', 'Ambiguous action'], tom: ['O tom não combina', 'The tone is off'] };
+const ERROS = { falta: ['Falta informação', 'Something is missing'], sobra: ['Sobra texto', 'Too much text'], ambigua: ['Ação ambígua', 'Ambiguous action'], tom: ['O tom não combina', 'The tone is off'], inventa: ['Certeza sem prova', 'Certainty without proof'] };
 export const nomeErro = k => L(...(ERROS[k] || ERROS.falta));
 const vira = (el, cls) => { el.classList.remove('entra'); void el.offsetWidth; el.className = cls; el.classList.add('entra'); };
 
@@ -37,8 +37,8 @@ const campoDe = (c, rg, aoMudar, ini) => {
   return { c, inp, el: h('div', { class: 'campo' }, h('label', { for: id }, tx(c.rot)), c.nota ? h('p', { class: 'small campo-nota' }, tx(c.nota)) : null, inp, rg.el) };
 };
 // o quarto quadrinho: a pessoa da história depois de ler a tela
-const FINAL = { ok: ['raios-vd', 'feliz'], falta: ['raios-az', 'confusa'], sobra: ['raios-am', 'neutra'], ambigua: ['raios-co', 'susto'], tom: ['raios-co', 'brava'] };
-const MODO = { ok: 'macio', falta: 'treme', sobra: 'treme', ambigua: 'grito', tom: 'grito' }; // a forma do balão acompanha o tom
+const FINAL = { ok: ['raios-vd', 'feliz'], falta: ['raios-az', 'confusa'], sobra: ['raios-am', 'neutra'], ambigua: ['raios-co', 'susto'], tom: ['raios-co', 'brava'], inventa: ['raios-co', 'susto'] };
+const MODO = { ok: 'macio', falta: 'treme', sobra: 'treme', ambigua: 'grito', tom: 'grito', inventa: 'grito' }; // a forma do balão acompanha o tom
 const ROSTO = { lia: { feliz: 'feliz', confusa: 'confusa', neutra: 'neutra', susto: 'susto', brava: 'brava', triste: 'triste' }, tatu: { feliz: 'feliz', confusa: 'preocupa', neutra: 'normal', susto: 'preocupa', brava: 'preocupa', triste: 'preocupa' }, garca: { feliz: 'feliz', confusa: 'severa', neutra: 'normal', susto: 'severa', brava: 'severa', triste: 'severa' } };
 const NOME = { lia: 'Lia', tatu: 'Seu Protocolo', garca: 'Dona Vírgula' };
 export function painelFinal(leitor = 'lia') {

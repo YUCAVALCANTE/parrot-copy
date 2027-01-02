@@ -65,7 +65,7 @@ def numero(enunciado, resposta, explica, pistas, contexto=None, unidade=None, to
 # ---- escrever: campos, regras e a tira ----
 def campo(id, rot, ini, max=None, linhas=1, nota=None): return {"id": id, "rot": rot, "ini": ini, **({"max": max} if max else {}), "linhas": linhas, **({"nota": nota} if nota else {})}
 def _r(tipo, id, erro, msg, fim, onde, **e):
-    assert erro in ("falta", "sobra", "ambigua", "tom"), id
+    assert erro in ("falta", "sobra", "ambigua", "tom", "inventa"), id
     return {"id": id, "tipo": tipo, "erro": erro, "msg": msg, **({"fim": fim} if fim else {}), **({"onde": onde} if onde else {}), **e}
 def quer(id, pt, en, erro, msg, fim=None, onde=None): return _r("quer", id, erro, msg, fim, onde, p={"pt": pt, "en": en})
 def evita(id, pt, en, erro, msg, fim=None, onde=None): return _r("evita", id, erro, msg, fim, onde, p={"pt": pt, "en": en})
@@ -131,7 +131,7 @@ MUNDOS = [
     (3, "Labels", L("Nomes, termos, menus e busca", "Names, terms, menus and search")),
     (4, "Form", L("Perguntas, ajuda, formatos e motivo do pedido", "Questions, help, formats and why you ask")),
     (5, "Oops", L("Mensagens de erro que ajudam", "Error messages that help")),
-    (6, "Moments", L("Tela vazia, espera, sucesso e ação sem volta", "Empty screens, waiting, success and no way back")),
+    (6, "Moments", L("Tela vazia, espera, sucesso e ação sem volta", "Empty screens, waiting, success and actions you can't undo")),
     (7, "Voice", L("Voz, tom, inclusão e texto alternativo", "Voice, tone, inclusion and alt text")),
     (8, "Honest", L("Preço, consentimento e padrões enganosos", "Price, consent and deceptive patterns")),
     (9, "Second Edition", L("Guia de escrita, variáveis, tradução e teste", "Style guide, variables, translation and testing")),

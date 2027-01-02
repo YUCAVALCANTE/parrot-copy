@@ -1,4 +1,4 @@
-// Parrot.copy: projeto final, "Edição especial". Onze passos sem dica: a pessoa reescreve um serviço inteiro, uma regra muda no meio
+// Parrot.copy: projeto final, "Edição especial". Doze passos sem dica: a pessoa reescreve um serviço inteiro, uma regra muda no meio
 // e o texto passa por um teste com leitores. No parecer, cada passo que voltou mostra o que faltou, e dá para refazer só ele.
 // Aprovado, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado). Os textos ficam só neste aparelho.
 import { t, tx, L } from './i18n.js';
@@ -62,11 +62,12 @@ export function telaProjeto(C, raiz) {
     return pend.length ? h('ul', { class: 'pendencias' }, juntar(pend)) : rico(d.porque_nao);
   }
   function parecer() {
-    F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Edição pronta', 'Edition finished') }); F.pedirConfirmacao(false);
+    const faltam = todos().filter(k => !feitos[k].ok);
+    F.progresso(1, { atual: N, total: N, fim: true, faltam, concluido: L('Passos certos', 'Steps right') }); F.pedirConfirmacao(false);
     const pts = (d, k) => (feitos[k].ok ? d.pontos : 0), nota = P.decisoes.reduce((s, d, k) => s + pts(d, k), 0), essenciais = P.decisoes.every((d, k) => !d.essencial || feitos[k].ok), ok = nota >= P.minimo && essenciais;
     ev('resposta', { licao: 'projeto-final', acertou: ok, detalhe: `nota ${nota}` });
     if (ok) { const m = E.missao('projeto-final'); m.nota = Math.max(m.nota || 0, nota); E.concluirMissao('projeto-final'); E.registrarAtividade(); E.salvar(); guardarRascunho('edicao', { t: textos }); som.fim(); }
-    const voltam = todos().filter(k => !feitos[k].ok);
+    const voltam = faltam;
     guardarRascunho('projeto', voltam.length ? { e: feitos, t: textos, fila: voltam, segunda: true } : null); // quem sai daqui também pode voltar só ao que faltou
     G.reagir(ok ? 'feliz' : 'preocupa');
     const novas = novasDesde(C, E.estado(), antes), D = DIM(); antes = idsGanhas(C, E.estado());
@@ -88,7 +89,7 @@ export function telaProjeto(C, raiz) {
     F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Edição pronta', 'Edition finished') }); F.pedirConfirmacao(false); G.reagir(null);
     const campos = lista.map(({ d, k, c }, i) => { const rg = regua(), a = h('textarea', { id: `pj-r${i}`, rows: '3', class: 'campo-tx', autocomplete: 'off' }); a.value = t0[k][c.id]; rg.medir(a.value, c.max); a.addEventListener('input', () => rg.medir(a.value, c.max)); return { k, c, a, el: h('div', { class: 'campo' }, h('label', { for: `pj-r${i}` }, `${tx(d.tema)}: ${tx(c.rot)}`), a, rg.el) }; }), ret = h('div', { class: 'retorno nao', hidden: true, role: 'status' });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, L('Falta atualizar os seus textos', 'Your own texts need updating')), h('p', { class: 'sub' }, L('Você escreveu isto quando o empréstimo era de 7 dias. Agora são 14: quem retira na quinta, 5 de agosto, devolve até 19 de agosto. Troque a regra antiga antes de imprimir.', 'You wrote this when loans lasted 7 days. Now it is 14: whoever picks up on Thursday 5 August returns it by 19 August. Replace the old rule before printing.')), campos.map(c => c.el), ret);
-    dizer(L('A regra antiga também mora nos textos bons.', 'The old rule lives in good texts too.'));
+    dizer(L('A regra antiga também mora nos textos bons.', 'The old rule lives in good copy too.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn tinta', onclick: () => {
       const falta = campos.filter(c => VELHA.test(c.a.value) || !NOVA.test(c.a.value)); ret.hidden = !falta.length;
       if (falta.length) { limpar(ret).append(h('p', { class: 'retorno-tit' }, t('ainda')), h('ul', { class: 'pendencias' }, falta.map(c => h('li', {}, h('b', {}, `${tx(c.c.rot)}: `), VELHA.test(c.a.value) ? L('ainda traz o prazo antigo.', 'still has the old period.') : L('diga o prazo novo, 14 dias ou 19 de agosto.', 'state the new period, 14 days or 19 August.'))))); G.reagir('preocupa'); som.erro(); anunciar(ret.textContent); return; }
@@ -99,7 +100,7 @@ export function telaProjeto(C, raiz) {
   function edicao() {
     F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Edição pronta', 'Edition finished') }); F.pedirConfirmacao(false); G.reagir('feliz');
     const g = lerRascunho('edicao')?.t || textos, guiaK = P.decisoes.findIndex(d => d.edicao === 'guia');
-    const dados = () => ({ titulo: L('Biblioteca de ferramentas', 'Tool library'), sub: L('Os textos do serviço, antes e depois.', 'The service\'s texts, before and after.'), quadros: quadrosDoProjeto({ ...P, decisoes: P.decisoes.map(d => (d.edicao === 'guia' ? { ...d, edicao: null } : d)) }, g), regras: g?.[guiaK] ? Object.values(g[guiaK]) : [] });
+    const dados = () => ({ titulo: L('Biblioteca de ferramentas', 'Tool library'), sub: L('Os textos do serviço, antes e depois.', 'The service\'s copy, before and after.'), quadros: quadrosDoProjeto({ ...P, decisoes: P.decisoes.map(d => (d.edicao === 'guia' ? { ...d, edicao: null } : d)) }, g), regras: g?.[guiaK] ? Object.values(g[guiaK]) : [] });
     limpar(F.corpo).append(h('div', { class: 'fim-cena' }, cena(10, 'pronto')), h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, L('Primeira página', 'Front page')), h('p', { class: 'sub' }, L('O serviço inteiro, com as suas palavras. Serve de portfólio: mostre o antes, o depois e explique uma decisão.', 'The whole service, in your words. It works as a portfolio piece: show the before, the after, and explain one decision.')),
       folhaEdicao(dados()), h('p', { class: 'acoes' }, botoesEdicao(dados, 'parrot-copy-edicao.md')),
       h('section', { class: 'despedida', 'aria-label': L('A despedida', 'The farewell') }, fala('tatu', h('p', {}, L('Li tudo. De pé. E entendi. Não conte a ninguém.', 'I read all of it. Standing up. And I understood. Don\'t tell anyone.'))), fala('garca', h('p', {}, L('Nenhuma vírgula fora do lugar. Quase chorei.', 'Not one comma out of place. I nearly cried.'))), fala('lia', h('p', {}, L('O quadro está na parede. Agora reescreva um serviço de verdade: a oficina tem um modelo em branco.', 'The picture is on the wall. Now rewrite a real service: the workshop has a blank template.')))));

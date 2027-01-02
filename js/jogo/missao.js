@@ -70,7 +70,7 @@ export function telaMissao(C, raiz, id) {
     // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
     if (certezaEl) ['change', 'input', 'click'].forEach(e => x.el.addEventListener(e, () => { if (!resolvido) certezaEl.hidden = false; }));
     reagir(null);
-    dizer(transf ? L('Situação nova, mesma ideia. Você consegue.', 'New situation, same idea. You can do it.') : ex.tipo === 'tira' ? L('Escreva e rode a tira. Pode rodar quantas vezes quiser.', 'Write and run the strip. Run it as many times as you like.') : ex.tipo === 'montar' ? L('Troque os textos e veja como a história termina.', 'Swap the texts and see how the story ends.')
+    dizer(transf ? L('Situação nova, mesma ideia. Você consegue.', 'New situation, same idea. You can do it.') : ex.tipo === 'tira' ? L('Escreva e rode a tira. Pode rodar quantas vezes quiser.', 'Write and run the strip. Run it as many times as you like.') : ex.tipo === 'montar' ? L('Troque os textos e veja como a história termina.', 'Swap the words and see how the story ends.')
       : ex.tipo === 'cortar' ? L('Tire até doer. Se fizer falta, a Lia vai sentir.', 'Cut until it hurts. If it was needed, Lia will notice.') : ex.tipo === 'banca' ? L('Pergunte, escute e só depois conclua.', 'Ask, listen, and only then conclude.') : ex.tipo === 'achar' ? L('Se você lesse só isto, o que faria?', 'If you read only this, what would you do?') : L('Leia com calma. A dica está logo abaixo, se precisar.', 'Take your time. There\'s a hint just below if you need it.'));
 
     const rotDica = () => (pista < n ? `${t('pedirDica')} ${pista + 1}/${n + 1}` : t('exemplo'));
@@ -122,7 +122,7 @@ export function telaMissao(C, raiz, id) {
 
   function regra() {
     limpar(F.corpo).append(kicker(), h('h1', { tabindex: '-1', class: 'letreiro' }, t('regraDiario')), h('div', { class: 'regra-cartao' }, h('p', { class: 'rc-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'rc-regra' })));
-    dizer(L('Esta vai para o guia. Serve para os seus textos também.', 'This one goes in the guide. It works for your own texts too.')); reagir('feliz');
+    dizer(L('Esta vai para o guia. Serve para os seus textos também.', 'This one goes in the guide. It works for your own writing too.')); reagir('feliz');
     limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'tinta', concluir));
     focarTitulo();
   }

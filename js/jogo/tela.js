@@ -27,7 +27,7 @@ export function montarTela(tela, { valores = {}, parte: envolve } = {}) {
       case 'vazio': return h('span', { class: 'tl-vazio', 'aria-hidden': 'true' });
       case 'item': return h('p', { class: 'tl-item' }, t('span', ''), h('b', {}, tx(p.v)));
       case 'checa': return h('p', { class: 'tl-ch' }, h('i', { class: p.on ? 'on' : '', 'aria-hidden': 'true' }, p.on ? '✓' : ''), t('span', ''), h('span', { class: 'visualmente-oculto' }, p.on ? L(' (já vem marcada)', ' (ticked by default)') : L(' (desmarcada)', ' (not ticked)')));
-      case 'campo': return h('div', { class: `tl-c${p.erro ? ' com-erro' : ''}` }, p.rot ? t('span', 'tl-rot', p.rot) : null, p.ajuda ? t('span', 'tl-aj', p.ajuda) : null, h('span', { class: `tl-in${p.dica ? ' dica' : ''}` }, p.dica ? t('span', '', p.dica) : p.val ? t('span', '', p.val) : '\u00a0'), p.erro ? t('span', 'tl-erro', p.erro) : null);
+      case 'campo': return h('div', { class: `tl-c${p.erro ? ' com-erro' : ''}` }, p.rot ? t('span', 'tl-rot', p.rot) : null, p.ajuda ? t('span', 'tl-aj', p.ajuda) : null, p.dica ? t('span', 'tl-aj tl-ex', p.dica) : null, h('span', { class: 'tl-in' }, p.val ? t('span', '', p.val) : '\u00a0'), p.erro ? t('span', 'tl-erro', p.erro) : null);
       case 'sms': return h('div', { class: 'tl-sms' }, h('b', {}, tx(p.de)), t('p', ''));
       default: throw new Error(`parte de tela desconhecida: ${p.k}`);
     }
